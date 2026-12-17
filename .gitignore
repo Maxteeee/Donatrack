@@ -56,3 +56,6 @@ logistica-service/src/main/resources/application-local.properties
 .env
 ## Fotos de recepciones subidas desde el frontend ##
 uploads/
+
+## Contexto local para agentes ##
+.agents-context/

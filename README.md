@@ -183,7 +183,6 @@ publicar los puertos de bases de datos y brokers.
 ├── gateway/                   # NGINX + njs, :8088
 ├── discovery-integration-tests/   # Pruebas de service discovery
 ├── infra/                     # MinIO, monitoreo y observabilidad
-├── scripts/migrations/        # SQL de migración usado por un test
 └── docker-compose.yml
 ```
 
