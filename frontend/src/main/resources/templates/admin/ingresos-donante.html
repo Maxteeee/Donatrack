@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#adminIngresosContent})}">
+<head>
+    <title>Ingresos · Administrador</title>
+</head>
+<body>
+
+<div id="adminIngresosContent">
+    <!-- Encabezado -->
+    <div th:replace="~{fragments/admin/page-header :: header('Ingresos', 'Registrá nuevos donantes y donaciones')}"></div>
+
+    <!-- Feedback del alta -->
+    <div class="dt-alert dt-alert--success" th:if="${mensajeExito != null}">
+        <i class="bi bi-check-circle"></i>
+        <span th:text="${mensajeExito}">Mensaje de éxito</span>
+    </div>
+
+    <!-- Credenciales de la cuenta recién creada: se muestran una sola vez, hay que
+         comunicárselas al donante antes de que el recargue las borre. -->
+    <div class="dt-alert dt-alert--warning" th:if="${contrasenaTemporal != null}">
+        <i class="bi bi-key"></i>
+        <div class="dt-alert__body">
+            <p class="fw-semibold mb-1">Cuenta creada para que el donante pueda iniciar sesión</p>
+            <p class="mb-2">
+                Comunicá estas credenciales al donante: la contraseña
+                <strong>se muestra una sola vez</strong> y después no se puede volver a consultar.
+            </p>
+            <div class="dt-form-group mb-2">
+                <label>Correo de acceso</label>
+                <input type="text" class="dt-input dt-input-full" readonly
+                       th:value="${emailTitular}" data-credencial>
+            </div>
+            <div class="dt-form-group mb-2">
+                <label>Contraseña temporal</label>
+                <input type="text" class="dt-input dt-input-full" readonly
+                       th:value="${contrasenaTemporal}" data-credencial>
+            </div>
+            <button type="button" class="dt-btn-link" data-copiar-credenciales>
+                <i class="bi bi-clipboard"></i> Copiar credenciales
+            </button>
+        </div>
+    </div>
+
+    <!-- Errores de integración (cuenta duplicada, servicio caído, etc.) -->
+    <div class="dt-alert dt-alert--danger" th:if="${mensajeError != null}">
+        <i class="bi bi-exclamation-triangle"></i>
+        <span th:text="${mensajeError}">Mensaje de error</span>
+    </div>
+    <!-- Acción: Importar CSV -->
+    <div class="mb-4">
+        <div th:replace="~{fragments/admin/import-donantes-csv :: form}"></div>
+    </div>
+
+    <!-- Selector de Pestañas -->
+    <div th:replace="~{fragments/admin/ingresos-tabs :: tabs('donante')}"></div>
+
+    <!-- Tarjeta del Formulario -->
+    <div class="dt-card">
+        <div th:replace="~{fragments/admin/form-title :: title('Registro de Nuevo donante', 'Ingresá la información del donante')}"></div>
+
+        <!-- Tipo de donante -->
+        <div class="dt-form-group mb-4">
+            <label for="tipoDonante">Tipo de donante</label>
+            <select id="tipoDonante" class="dt-input dt-input-full">
+                <option value="humano" th:selected="${tipoDonanteInicial == 'humano'}">Persona humana</option>
+                <option value="juridico" th:selected="${tipoDonanteInicial == 'juridico'}">Persona jurídica</option>
+            </select>
+        </div>
+
+        <!-- Persona humana -->
+        <form data-tipo-panel="humano" data-no-ux th:action="@{/admin/ingresos/donante}" th:object="${nuevoDonante}"
+              method="post" novalidate>
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+            <h3 class="dt-form-section-title">Datos personales</h3>
+            <div class="dt-form-grid mb-4">
+                <div th:replace="~{fragments/forms/text-field :: textField('nombre', 'Nombre', 'text', 'nombre', null)}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('apellido', 'Apellido', 'text', 'apellido', null)}"></div>
+                <div class="form-group">
+                    <label class="form-label">Fecha de nacimiento (dd/mm/aaaa)</label>
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{fechaNacimiento}"
+                           th:errorclass="is-invalid"
+                           placeholder="dd/mm/aaaa"
+                           inputmode="numeric"
+                           autocomplete="bday"
+                           data-mask-fecha/>
+                    <div class="invalid-feedback" th:errors="*{fechaNacimiento}"></div>
+                </div>
+                <div class="dt-form-group">
+                    <label for="genero">Género</label>
+                    <select id="genero" class="dt-input dt-input-full" th:field="*{genero}" th:errorclass="is-invalid">
+                        <option value="" hidden>Seleccioná una opción</option>
+                        <option value="FEMININO">Femenino</option>
+                        <option value="MASCULINO">Masculino</option>
+                        <option value="OTRO">Otro</option>
+                    </select>
+                    <span class="dt-form-error" th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}"></span>
+                </div>
+                <div class="dt-form-group">
+                    <label for="tipoDocumento">Tipo de documento</label>
+                    <select id="tipoDocumento" class="dt-input dt-input-full" th:field="*{tipoDocumento}" th:errorclass="is-invalid">
+                        <option value="" hidden>Seleccioná una opción</option>
+                        <option value="DNI">DNI</option>
+                        <option value="CUIL">CUIL</option>
+                        <option value="CUIT">CUIT</option>
+                    </select>
+                    <span class="dt-form-error" th:if="${#fields.hasErrors('tipoDocumento')}" th:errors="*{tipoDocumento}"></span>
+                </div>
+                <div th:replace="~{fragments/forms/text-field :: textField('documento', 'Número de documento', 'text', 'documento', null)}"></div>
+            </div>
+
+            <h3 class="dt-form-section-title">Contacto</h3>
+            <div class="dt-form-grid mb-4">
+                <div th:replace="~{fragments/forms/text-field :: textField('email', 'Email', 'email', 'email', null)}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('telefono', 'Teléfono (opcional)', 'tel', 'telefono', null)}"></div>
+            </div>
+
+            <h3 class="dt-form-section-title">Dirección</h3>
+            <div class="dt-form-grid mb-4">
+                <div th:replace="~{fragments/forms/text-field :: textField('calle', 'Calle', 'text', 'calle', null)}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('altura', 'Altura', 'text', 'altura', null)}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('ciudad', 'Ciudad', 'text', 'ciudad', null)}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('provincia', 'Provincia', 'text', 'provincia', null)}"></div>
+            </div>
+
+            <!-- Botón de Envío -->
+            <button type="submit" class="btn-primary btn-block">Registrar donante</button>
+        </form>
+
+        <!-- Persona jurídica -->
+        <form data-tipo-panel="juridico" data-no-ux th:action="@{/admin/ingresos/donante/juridico}" th:object="${nuevoDonanteJuridico}"
+              method="post" novalidate hidden>
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+            <h3 class="dt-form-section-title">Datos de la organización</h3>
+            <div class="dt-form-grid mb-4">
+                <div class="dt-form-group">
+                    <label for="jur-razonSocial">Razón social</label>
+                    <input type="text" id="jur-razonSocial" class="dt-input dt-input-full"
+                           th:field="*{razonSocial}" th:errorclass="is-invalid">
+                    <span class="dt-form-error" th:errors="*{razonSocial}"></span>
+                </div>
+                <div class="dt-form-group">
+                    <label for="jur-rubro">Rubro (opcional)</label>
+                    <input type="text" id="jur-rubro" class="dt-input dt-input-full"
+                           th:field="*{rubro}" th:errorclass="is-invalid">
+                    <span class="dt-form-error" th:errors="*{rubro}"></span>
+                </div>
+                <div class="dt-form-group">
+                    <label for="jur-tipoJuridico">Tipo de organización</label>
+                    <select id="jur-tipoJuridico" class="dt-input dt-input-full" th:field="*{tipoJuridico}" th:errorclass="is-invalid">
+                        <option value="" hidden>Seleccioná una opción</option>
+                        <option value="EMPRESA">Empresa</option>
+                        <option value="ONG">ONG</option>
+                        <option value="INSTITUCION">Institución</option>
+                        <option value="GUBERNAMENTAL">Gubernamental</option>
+                    </select>
+                    <span class="dt-form-error" th:errors="*{tipoJuridico}"></span>
+                </div>
+                <div class="dt-form-group">
+                    <label for="jur-tipoDocumento">Tipo de documento</label>
+                    <select id="jur-tipoDocumento" class="dt-input dt-input-full" th:field="*{tipoDocumento}" th:errorclass="is-invalid">
+                        <option value="" hidden>Seleccioná una opción</option>
+                        <option value="DNI">DNI</option>
+                        <option value="CUIL">CUIL</option>
+                        <option value="CUIT">CUIT</option>
+                    </select>
+                    <span class="dt-form-error" th:errors="*{tipoDocumento}"></span>
+                </div>
+                <div class="dt-form-group">
+                    <label for="jur-documento">Número de documento</label>
+                    <input type="text" id="jur-documento" class="dt-input dt-input-full"
+                           th:field="*{documento}" th:errorclass="is-invalid">
+                    <span class="dt-form-error" th:errors="*{documento}"></span>
+                </div>
+            </div>
+
+            <h3 class="dt-form-section-title">Contacto de la organización</h3>
+            <div class="dt-form-grid mb-4">
+                <div class="dt-form-group">
+                    <label for="jur-email">Email</label>
+                    <input type="email" id="jur-email" class="dt-input dt-input-full"
+                           th:field="*{email}" th:errorclass="is-invalid">
+                    <span class="dt-form-error" th:errors="*{email}"></span>
+                </div>
+                <div class="dt-form-group">
+                    <label for="jur-telefono">Teléfono (opcional)</label>
+                    <input type="tel" id="jur-telefono" class="dt-input dt-input-full"
+                           th:field="*{telefono}" th:errorclass="is-invalid">
+                    <span class="dt-form-error" th:errors="*{telefono}"></span>
+                </div>
+            </div>
+
+            <h3 class="dt-form-section-title">Dirección</h3>
+            <div class="dt-form-grid mb-4">
+                <div th:replace="~{fragments/forms/text-field :: textField('jur-calle', 'Calle', 'text', 'calle', null)}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('jur-altura', 'Altura', 'text', 'altura', null)}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('jur-ciudad', 'Ciudad', 'text', 'ciudad', null)}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('jur-provincia', 'Provincia', 'text', 'provincia', null)}"></div>
+            </div>
+
+            <!-- Representantes (lista dinámica, ver ingresos-donante.js) -->
+            <h3 class="dt-form-section-title">Representantes</h3>
+            <p class="dt-form-error mb-2">
+                La cuenta de acceso se crea a nombre del <strong>primer representante</strong>
+                cargado y su contraseña se muestra al terminar el registro.
+            </p>
+            <span class="dt-form-error" th:if="${#fields.hasErrors('representantes')}" th:errors="*{representantes}"></span>
+
+            <div data-representantes-container>
+                <div class="dt-bien-card" data-representante th:each="rep, st : *{representantes}">
+                    <div class="dt-bien-card__header">
+                        <span class="dt-bien-card__title" data-representante-titulo th:text="'Representante ' + ${st.count}">Representante 1</span>
+                        <button type="button" class="dt-btn-link" data-quitar-representante>
+                            <i class="bi bi-trash"></i> Quitar
+                        </button>
+                    </div>
+                    <div class="dt-form-grid">
+                        <div class="dt-form-group">
+                            <label>Email del representante</label>
+                            <input type="email" class="dt-input dt-input-full"
+                                   th:field="*{representantes[__${st.index}__].email}" th:errorclass="is-invalid">
+                            <span class="dt-form-error" th:errors="*{representantes[__${st.index}__].email}"></span>
+                        </div>
+                        <div class="dt-form-group">
+                            <label>Teléfono del representante (opcional)</label>
+                            <input type="tel" class="dt-input dt-input-full"
+                                   th:field="*{representantes[__${st.index}__].telefono}" th:errorclass="is-invalid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <button type="button" class="dt-btn-link" data-agregar-representante>
+                    <i class="bi bi-plus-lg"></i> Agregar representante
+                </button>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Registrar donante jurídico</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

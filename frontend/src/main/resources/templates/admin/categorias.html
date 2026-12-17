@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#adminCategoriasContent})}">
+<head>
+    <title>Categorías · Administrador</title>
+</head>
+<body>
+
+<!--
+  La edición de cada fila se arma con un <form> por fila, ubicado en la última celda, y los campos
+  de las celdas anteriores se le asocian con el atributo `form="..."` de HTML5. Es la única forma
+  válida de tener un formulario que abarque varias celdas: un <form> no puede envolver <td>, y varios
+  <form> anidados en una misma celda tampoco.
+-->
+<div id="adminCategoriasContent">
+    <!-- Encabezado de la página -->
+    <div th:replace="~{fragments/admin/page-header :: header('Categorías', 'Administrá las categorías y subcategorías del catálogo de donaciones')}"></div>
+
+    <!-- Feedback de las altas y ediciones -->
+    <div class="dt-alert dt-alert--success" th:if="${mensajeExito != null}">
+        <i class="bi bi-check-circle"></i>
+        <span th:text="${mensajeExito}">Mensaje de éxito</span>
+    </div>
+    <div class="dt-alert dt-alert--danger" th:if="${mensajeError != null}">
+        <i class="bi bi-exclamation-circle"></i>
+        <span th:text="${mensajeError}">Mensaje de error</span>
+    </div>
+
+    <!--
+      Los dos paneles van apilados a ancho completo, no en una grilla de tarjetas: dt-card-grid está
+      pensado para colecciones de tarjetas de contenido y con minmax(230px, 1fr) dejaba los
+      formularios y las tablas demasiado estrechos.
+    -->
+    <div class="dt-catalogo-secciones">
+        <!-- Alta de categoría -->
+        <div class="dt-card dt-form-panel">
+            <h2 class="dt-form-section-title">Nueva categoría</h2>
+
+            <form th:action="@{/admin/categorias/nueva}" th:object="${nuevaCategoria}" method="post" novalidate>
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+
+                <div class="dt-form-group">
+                    <label for="nombreCategoria">Nombre</label>
+                    <input type="text" id="nombreCategoria" class="dt-input dt-input-full"
+                           th:field="*{nombre}" th:errorclass="is-invalid"
+                           placeholder="Ej: Alimentos">
+                    <span class="dt-form-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                </div>
+
+                <div class="dt-form-actions">
+                    <button type="submit" class="btn btn-primary">Crear categoría</button>
+                </div>
+            </form>
+
+            <h2 class="dt-form-section-title mt-4">Categorías cargadas</h2>
+
+            <p class="dt-page__subtitle" th:if="${#lists.isEmpty(categorias)}">
+                Todavía no hay categorías cargadas.
+            </p>
+
+            <div class="table-responsive" th:if="${!#lists.isEmpty(categorias)}">
+                <table class="dt-table dt-catalogo-table dt-table--stack">
+                    <caption class="visually-hidden">Categorías del catálogo</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Guardar</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="categoria : ${categorias}">
+                        <td data-label="Nombre">
+                            <label class="visually-hidden" th:for="'nombreCat_' + ${categoria.id}"
+                                   th:text="'Renombrar ' + ${categoria.nombre}"></label>
+                            <input type="text" class="dt-input" th:id="'nombreCat_' + ${categoria.id}"
+                                   name="nombre" th:value="${categoria.nombre}"
+                                   th:attr="form=${'editarCat_' + categoria.id}">
+                        </td>
+                        <td data-label="Guardar">
+                            <form th:id="${'editarCat_' + categoria.id}"
+                                  th:action="@{/admin/categorias/{id}/editar(id=${categoria.id})}" method="post">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Alta de subcategoría -->
+        <div class="dt-card dt-form-panel">
+            <h2 class="dt-form-section-title">Nueva subcategoría</h2>
+
+            <form th:action="@{/admin/categorias/subcategorias/nueva}" th:object="${nuevaSubcategoria}"
+                  method="post" novalidate>
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+
+                <div class="dt-form-group">
+                    <label for="nombreSubcategoria">Nombre</label>
+                    <input type="text" id="nombreSubcategoria" class="dt-input dt-input-full"
+                           th:field="*{nombre}" th:errorclass="is-invalid"
+                           placeholder="Ej: Arroz">
+                    <span class="dt-form-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                </div>
+
+                <div class="dt-form-group">
+                    <label for="categoriaSubcategoria">Categoría</label>
+                    <select id="categoriaSubcategoria" class="dt-input dt-input-full"
+                            th:field="*{categoriaId}" th:errorclass="is-invalid">
+                        <option value="">Elegí una categoría</option>
+                        <option th:each="categoria : ${categorias}" th:value="${categoria.id}"
+                                th:text="${categoria.nombre}"></option>
+                    </select>
+                    <span class="dt-form-error" th:if="${#fields.hasErrors('categoriaId')}" th:errors="*{categoriaId}"></span>
+                </div>
+
+                <div class="dt-form-grid--compact">
+                    <div class="dt-form-group">
+                        <label for="tipoSubcategoria">Tipo de bien</label>
+                        <select id="tipoSubcategoria" class="dt-input" th:field="*{tipo}"
+                                th:errorclass="is-invalid">
+                            <option value="">Elegí</option>
+                            <option th:each="tipo : ${tiposBien}" th:value="${tipo}" th:text="${tipo}"></option>
+                        </select>
+                        <span class="dt-form-error" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}"></span>
+                    </div>
+
+                    <div class="dt-form-group">
+                        <label for="unidadSubcategoria">Unidad de medida</label>
+                        <select id="unidadSubcategoria" class="dt-input" th:field="*{unidad}"
+                                th:errorclass="is-invalid">
+                            <option value="">Elegí</option>
+                            <option th:each="unidad : ${unidadesMedida}" th:value="${unidad}" th:text="${unidad}"></option>
+                        </select>
+                        <span class="dt-form-error" th:if="${#fields.hasErrors('unidad')}" th:errors="*{unidad}"></span>
+                    </div>
+                </div>
+
+                <div class="dt-form-actions">
+                    <button type="submit" class="btn btn-primary">Crear subcategoría</button>
+                </div>
+            </form>
+
+            <h2 class="dt-form-section-title mt-4">Subcategorías cargadas</h2>
+
+            <p class="dt-page__subtitle" th:if="${#lists.isEmpty(subcategorias)}">
+                Todavía no hay subcategorías cargadas.
+            </p>
+
+            <div class="table-responsive" th:if="${!#lists.isEmpty(subcategorias)}">
+                <table class="dt-table dt-catalogo-table dt-table--stack">
+                    <caption class="visually-hidden">Subcategorías del catálogo</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Unidad</th>
+                        <th scope="col">Guardar</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="subcategoria : ${subcategorias}">
+                        <td data-label="Nombre">
+                            <label class="visually-hidden" th:for="'nombreSub_' + ${subcategoria.id}"
+                                   th:text="'Renombrar ' + ${subcategoria.nombre}"></label>
+                            <input type="text" class="dt-input" th:id="'nombreSub_' + ${subcategoria.id}"
+                                   name="nombre" th:value="${subcategoria.nombre}"
+                                   th:attr="form=${'editarSub_' + subcategoria.id}">
+                        </td>
+                        <!-- La categoría no se edita: mover una subcategoría dejaría las necesidades
+                             ya cargadas apuntando a otra clasificación. -->
+                        <td data-label="Categoría" th:text="${subcategoria.categoriaNombre}">Categoría</td>
+                        <td data-label="Tipo">
+                            <label class="visually-hidden" th:for="'tipoSub_' + ${subcategoria.id}">Tipo de bien</label>
+                            <select class="dt-input" th:id="'tipoSub_' + ${subcategoria.id}" name="tipo"
+                                    th:attr="form=${'editarSub_' + subcategoria.id}">
+                                <option th:each="tipo : ${tiposBien}" th:value="${tipo}" th:text="${tipo}"
+                                        th:selected="${tipo == subcategoria.tipo}"></option>
+                            </select>
+                        </td>
+                        <td data-label="Unidad">
+                            <label class="visually-hidden" th:for="'unidadSub_' + ${subcategoria.id}">Unidad de medida</label>
+                            <select class="dt-input" th:id="'unidadSub_' + ${subcategoria.id}" name="unidad"
+                                    th:attr="form=${'editarSub_' + subcategoria.id}">
+                                <option th:each="unidad : ${unidadesMedida}" th:value="${unidad}" th:text="${unidad}"
+                                        th:selected="${unidad == subcategoria.unidad}"></option>
+                            </select>
+                        </td>
+                        <td data-label="Guardar">
+                            <form th:id="${'editarSub_' + subcategoria.id}"
+                                  th:action="@{/admin/categorias/subcategorias/{id}/editar(id=${subcategoria.id})}"
+                                  method="post">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="publicScripts">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script th:src="@{/js/landing.js}"></script>
+    <!-- El navbar de las páginas públicas también renderiza el logout en el offcanvas mobile, así
+         que el modal de confirmación tiene que estar disponible acá también. -->
+    <script th:src="@{/js/interacciones.js}"></script>
+</th:block>

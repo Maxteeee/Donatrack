@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Cambiar contraseña · DonaTrack</title>
+</head>
+<body>
+<section class="dt-page">
+    <header class="dt-page__header">
+        <h1>Cambiar contraseña</h1>
+        <p class="dt-page__subtitle">Si entrás con una contraseña temporal, reemplazala por una propia.</p>
+    </header>
+
+    <div class="dt-alert dt-alert--success" th:if="${mensajeExito != null}">
+        <i class="bi bi-check-circle"></i>
+        <span th:text="${mensajeExito}">Mensaje de éxito</span>
+    </div>
+
+    <div class="dt-card dt-form-panel">
+        <form th:action="@{/cuenta/contrasena}" th:object="${form}" method="post" novalidate>
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+
+            <div class="dt-alert dt-alert--danger" th:if="${#fields.hasGlobalErrors()}">
+                <i class="bi bi-exclamation-circle"></i>
+                <span th:each="error : ${#fields.globalErrors()}" th:text="${error}">Error</span>
+            </div>
+
+            <div class="dt-form-group">
+                <label for="actual">Contraseña actual</label>
+                <input type="password" id="actual" class="dt-input dt-input-full"
+                       th:field="*{actual}" th:errorclass="is-invalid" autocomplete="current-password">
+                <span class="dt-form-error" th:if="${#fields.hasErrors('actual')}" th:errors="*{actual}"></span>
+            </div>
+
+            <div class="dt-form-group">
+                <label for="nueva">Nueva contraseña</label>
+                <input type="password" id="nueva" class="dt-input dt-input-full"
+                       th:field="*{nueva}" th:errorclass="is-invalid" autocomplete="new-password"
+                       placeholder="Mínimo 8 caracteres">
+                <span class="dt-form-error" th:if="${#fields.hasErrors('nueva')}" th:errors="*{nueva}"></span>
+            </div>
+
+            <div class="dt-form-group">
+                <label for="confirmacion">Confirmar nueva contraseña</label>
+                <input type="password" id="confirmacion" class="dt-input dt-input-full"
+                       th:field="*{confirmacion}" th:errorclass="is-invalid" autocomplete="new-password"
+                       placeholder="Repetí la nueva contraseña">
+                <span class="dt-form-error" th:if="${#fields.hasErrors('confirmacion')}" th:errors="*{confirmacion}"></span>
+            </div>
+
+            <div class="dt-form-actions">
+                <button type="submit" class="btn btn-primary">Guardar contraseña</button>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

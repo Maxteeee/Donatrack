@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Métrica chica: ícono + etiqueta + valor apilados. Se usa en cualquier card que
+  necesite mostrar un dato puntual con contexto visual (donaciones totales, impacto, etc).
+-->
+<div th:fragment="iconStat(icon, label, value)" class="dt-icon-stat">
+    <i th:class="'bi ' + ${icon} + ' dt-icon-stat__icon'"></i>
+    <div class="dt-icon-stat__texto">
+        <span class="dt-icon-stat__label" th:text="${label}">Label</span>
+        <span class="dt-icon-stat__value" th:text="${value}">Value</span>
+    </div>
+</div>
+
+</body>
+</html>

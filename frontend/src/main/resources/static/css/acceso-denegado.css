@@ -1,0 +1,93 @@
+/* ============================================================
+   Página de acceso denegado — DonaTrack
+   Prefijo BEM: dt-acceso-denegado-
+   ============================================================ */
+
+.dt-acceso-denegado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 0 64px;
+    min-height: calc(100vh - var(--dt-navbar-height));
+}
+
+.dt-acceso-denegado__card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-lg);
+    box-shadow: var(--dt-shadow-sm);
+    padding: 48px;
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.dt-acceso-denegado__mascota {
+    margin-bottom: 24px;
+}
+
+.dt-acceso-denegado__mascota img {
+    width: 180px;
+    height: auto;
+}
+
+.dt-acceso-denegado__titulo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dt-text-primary);
+    margin-bottom: 16px;
+}
+
+.dt-acceso-denegado__texto {
+    color: var(--dt-text-secondary);
+    margin-bottom: 28px;
+}
+
+.dt-acceso-denegado__acciones {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.dt-acceso-denegado__form {
+    margin: 0;
+}
+
+.dt-acceso-denegado__ayuda {
+    color: var(--dt-text-muted);
+    font-size: .9rem;
+    margin: 0;
+}
+
+.dt-acceso-denegado__referencia {
+    display: block;
+    margin-top: 8px;
+    font-family: monospace;
+}
+
+@media (max-width: 767.98px) {
+    .dt-acceso-denegado {
+        padding: 24px 0 40px;
+    }
+
+    .dt-acceso-denegado__card {
+        padding: 24px 20px;
+    }
+
+    .dt-acceso-denegado__acciones {
+        flex-direction: column;
+    }
+
+    .dt-acceso-denegado__acciones .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* La página general de error también funciona sin navbar, sesión ni servicios externos. */
+.dt-acceso-denegado.dt-error-page {
+    min-height: 100vh;
+    padding: 24px;
+}

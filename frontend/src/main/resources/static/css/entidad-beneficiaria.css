@@ -1,0 +1,1026 @@
+/* ================================================
+   ENTIDAD BENEFICIARIA - Estilos generales
+   ================================================ */
+
+/* Boton principal */
+.eb-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--dt-surface);
+    border: 2px solid var(--dt-primary);
+    color: var(--dt-primary-dark);
+    font-size: .95rem;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: var(--dt-radius-lg);
+    cursor: pointer;
+    transition: background .2s, color .2s;
+    margin-bottom: 24px;
+}
+
+.eb-btn-primary:hover {
+    background: var(--dt-primary-light);
+}
+
+.eb-btn-icon {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dt-primary);
+}
+
+/* Banner de feedback */
+.eb-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: var(--dt-radius-md);
+    margin-bottom: 20px;
+    font-size: .88rem;
+    font-weight: 500;
+}
+
+.eb-banner--exito {
+    background: var(--dt-primary-light);
+    color: var(--dt-primary-dark);
+    border: 1px solid var(--dt-primary);
+}
+
+.eb-banner--error {
+    background: #FBE8E5;
+    color: #B5453A;
+    border: 1px solid var(--dt-danger);
+}
+
+.eb-banner__icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.eb-banner__text {
+    flex: 1;
+}
+
+.eb-banner__close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: inherit;
+    opacity: .6;
+    padding: 4px;
+    min-width: 48px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eb-banner__close:hover {
+    opacity: 1;
+}
+
+/* Formulario */
+.eb-form-card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    box-shadow: var(--dt-shadow-sm);
+}
+
+.eb-form-card__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dt-primary-dark);
+    margin: 0 0 4px;
+}
+
+.eb-form-card__subtitle {
+    font-size: .85rem;
+    color: var(--dt-text-secondary);
+    margin: 0 0 20px;
+}
+
+.eb-form__row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.eb-form__group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.eb-form__group--full {
+    flex: 1 1 100%;
+}
+
+.eb-form__label {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+    margin-bottom: 6px;
+}
+
+.eb-form__input,
+.eb-form__select {
+    padding: 10px 14px;
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-sm);
+    font-size: .9rem;
+    color: var(--dt-text-primary);
+    background: var(--dt-surface);
+    outline: none;
+    transition: border-color .2s;
+}
+
+.eb-form__input:focus,
+.eb-form__select:focus {
+    border-color: var(--dt-primary);
+    outline: 2px solid var(--dt-primary-light);
+    outline-offset: 1px;
+}
+
+.eb-form__input:focus-visible,
+.eb-form__select:focus-visible,
+.eb-btn-primary:focus-visible,
+.eb-btn-outline:focus-visible,
+.eb-btn-cancel:focus-visible,
+.eb-form__submit:focus-visible {
+    outline: 2px solid var(--dt-primary);
+    outline-offset: 2px;
+}
+
+.eb-form__submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--dt-primary);
+    color: var(--dt-primary-contrast);
+    border: none;
+    border-radius: var(--dt-radius-sm);
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+    margin-top: 8px;
+}
+
+.eb-form__submit:hover {
+    background: var(--dt-primary-dark);
+}
+
+/* Secciones */
+.eb-section {
+    margin-bottom: 32px;
+}
+
+.eb-section__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.eb-section__icon {
+    font-size: 1.1rem;
+}
+
+/* Tarjeta de necesidad */
+.eb-card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 18px 24px;
+    box-shadow: var(--dt-shadow-sm);
+    margin-bottom: 12px;
+}
+
+.eb-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.eb-card__info {
+    flex: 1;
+}
+
+.eb-card__name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 2px;
+}
+
+.eb-card__desc {
+    font-size: .85rem;
+    color: var(--dt-text-secondary);
+    margin: 0;
+}
+
+.eb-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eb-action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: .7;
+    transition: opacity .2s;
+}
+
+.eb-action-btn:focus-visible {
+    outline: 2px solid var(--dt-primary);
+    outline-offset: 2px;
+    border-radius: var(--dt-radius-sm);
+}
+
+.eb-action-btn:hover {
+    opacity: 1;
+}
+
+.eb-action-btn--delete {
+    color: var(--dt-danger);
+}
+
+.eb-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: .8rem;
+    color: var(--dt-text-secondary);
+}
+
+.eb-card__meta strong {
+    color: var(--dt-text-primary);
+}
+
+/* Información de recepción y renovación de necesidades */
+.eb-card__aviso {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--dt-primary);
+    background: var(--dt-surface);
+    color: var(--dt-text-secondary);
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+}
+
+.eb-card__aviso p {
+    margin: 0 0 8px;
+}
+
+.eb-card__aviso p:last-child {
+    margin-bottom: 0;
+}
+
+.eb-card__enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--dt-primary);
+    font-weight: 600;
+}
+
+.eb-card__enlace:focus-visible {
+    outline: 2px solid var(--dt-primary);
+    outline-offset: 3px;
+}
+
+/* ── Tarjeta de donacion asignada ── */
+.eb-donacion-card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 20px 24px;
+    box-shadow: var(--dt-shadow-sm);
+    margin-bottom: 16px;
+}
+
+.eb-donacion-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 38px;
+    margin-bottom: 12px;
+}
+
+.eb-donacion-card__title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.eb-donacion-card__name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.eb-donacion-card__titulo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+}
+
+.eb-link-mapa {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--dt-primary-dark);
+    text-decoration: none;
+}
+
+.eb-link-mapa:hover {
+    text-decoration: underline;
+}
+
+.eb-donacion-card__meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px 24px;
+    font-size: .82rem;
+    color: var(--dt-text-secondary);
+}
+
+.eb-donacion-card__meta strong {
+    color: var(--dt-text-primary);
+}
+
+/* Las donaciones de una entrega comparten tarjeta, acciones y fotos. */
+.eb-entrega-donaciones {
+    display: grid;
+    gap: 16px;
+}
+
+.eb-entrega-donacion {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.eb-entrega-donacion + .eb-entrega-donacion {
+    border-top: 1px solid var(--dt-border);
+    padding-top: 16px;
+}
+
+.eb-entrega-donacion .eb-donacion-card__title-row {
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+/* Boton outline */
+.eb-btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--dt-primary);
+    color: var(--dt-primary-dark);
+    font-size: .85rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: var(--dt-radius-sm);
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.eb-btn-outline:hover {
+    background: var(--dt-primary-light);
+}
+
+/* Boton primario relleno */
+.eb-btn-primary--fill {
+    background: var(--dt-primary);
+    color: var(--dt-primary-contrast);
+    border: none;
+    margin-bottom: 0;
+}
+
+.eb-btn-primary--fill:hover {
+    background: var(--dt-primary-dark);
+}
+
+/* Boton cancelar */
+.eb-btn-cancel {
+    background: transparent;
+    border: 1px solid var(--dt-border);
+    color: var(--dt-text-secondary);
+    font-size: .85rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: var(--dt-radius-sm);
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.eb-btn-cancel:hover {
+    background: var(--dt-bg);
+}
+
+/* Panel de confirmacion expandido */
+.eb-confirm-panel {
+    background: var(--dt-primary-light);
+    border: 1px solid var(--dt-primary);
+    border-radius: var(--dt-radius-md);
+    padding: 20px 24px;
+    margin-top: 16px;
+}
+
+/* Panel para informar una entrega no recibida*/
+.eb-confirm-panel--fallo {
+    background: var(--dt-surface);
+    border-color: var(--dt-danger);
+}
+
+.eb-confirm-panel--fallo .eb-confirm-panel__title {
+    color: var(--dt-status-failure-text);
+    margin-bottom: 4px;
+}
+
+.eb-confirm-panel--fallo .eb-form__input:focus,
+.eb-confirm-panel--fallo .eb-form__input:focus-visible {
+    border-color: var(--dt-text-secondary);
+    outline: none;
+}
+
+.eb-confirm-panel--fallo .eb-btn-cancel {
+    color: var(--dt-text-primary);
+    border-color: var(--dt-text-secondary);
+}
+
+.eb-confirm-panel--fallo .eb-btn-fallo {
+    background: var(--dt-danger);
+    border-color: var(--dt-danger);
+    color: #fff;
+}
+
+.eb-confirm-panel--fallo .eb-btn-fallo:hover {
+    background: var(--dt-status-failure-text);
+}
+
+.eb-confirm-panel__title {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--dt-primary-dark);
+    margin: 0 0 16px;
+}
+
+.eb-confirm-panel__field {
+    margin-bottom: 16px;
+}
+
+.eb-confirm-panel__field .eb-form__input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.eb-confirm-panel__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Zona de upload */
+.eb-upload-zone {
+    position: relative;
+    border: 2px dashed var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 32px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+.eb-upload-zone:hover {
+    border-color: var(--dt-primary);
+    background: var(--dt-surface);
+}
+
+.eb-upload-zone__icon {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.eb-upload-zone__text {
+    font-size: .85rem;
+    color: var(--dt-text-secondary);
+    margin: 0 0 4px;
+}
+
+.eb-upload-zone__hint {
+    font-size: .75rem;
+    color: var(--dt-text-muted);
+    margin: 0;
+}
+
+/* ── Mapa ── */
+.eb-map {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 20px 24px;
+    box-shadow: var(--dt-shadow-sm);
+    margin-bottom: 32px;
+}
+
+.eb-map__legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-sm);
+    padding: 6px 14px;
+    margin-bottom: 16px;
+}
+
+.eb-map__legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dt-primary);
+}
+
+.eb-map__placeholder {
+    background: #E8ECEA;
+    border-radius: var(--dt-radius-sm);
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.eb-map__placeholder-icon {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    opacity: .5;
+}
+
+.eb-map__placeholder-text {
+    font-size: .9rem;
+    color: var(--dt-text-secondary);
+    margin: 0 0 4px;
+}
+
+.eb-map__placeholder-hint {
+    font-size: .75rem;
+    color: var(--dt-text-muted);
+    margin: 0;
+}
+
+/* ── Timeline ── */
+.eb-timeline-section {
+    margin-top: 8px;
+}
+
+.eb-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.eb-timeline__item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.eb-timeline__item:last-child {
+    padding-bottom: 0;
+}
+
+.eb-timeline__item::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 14px;
+    bottom: 0;
+    width: 2px;
+    background: var(--dt-border);
+}
+
+.eb-timeline__item:last-child::before {
+    display: none;
+}
+
+.eb-timeline__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--dt-primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.eb-timeline__content {
+    display: flex;
+    flex-direction: column;
+}
+
+.eb-timeline__time {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+}
+
+.eb-timeline__text {
+    font-size: .82rem;
+    color: var(--dt-text-secondary);
+    margin: 2px 0 0;
+}
+
+/* ── Notificaciones ── */
+.eb-notif-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--dt-shadow-sm);
+}
+
+.eb-notif-banner__info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.eb-notif-banner__icon {
+    font-size: 1.3rem;
+}
+
+.eb-notif-banner__title {
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+    margin: 0 0 2px;
+}
+
+.eb-notif-banner__hint {
+    font-size: .78rem;
+    color: var(--dt-text-secondary);
+    margin: 0;
+}
+
+/* Tarjeta de notificacion */
+.eb-notif-card {
+    display: flex;
+    gap: 16px;
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 18px 24px;
+    margin-bottom: 12px;
+    box-shadow: var(--dt-shadow-sm);
+}
+
+.eb-notif-card__content {
+    flex: 1;
+}
+
+.eb-notif-card__title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eb-notif-card__title {
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+    margin: 0;
+}
+
+.eb-notif-card__text {
+    font-size: .82rem;
+    color: var(--dt-text-secondary);
+    margin: 4px 0 6px;
+}
+
+.eb-notif-card__date {
+    font-size: .75rem;
+    color: var(--dt-text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .eb-form__row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .eb-form-card {
+        padding: 20px 16px;
+    }
+
+    .eb-necessity-card__meta,
+    .eb-card__meta,
+    .eb-donacion-card__meta {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .eb-card {
+        padding: 14px 16px;
+    }
+
+    .eb-donacion-card {
+        padding: 16px;
+    }
+
+    .eb-donacion-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .eb-confirm-panel {
+        padding: 16px;
+    }
+
+    .eb-confirm-panel__actions {
+        flex-direction: column;
+    }
+
+    .eb-confirm-panel__actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .eb-btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .eb-card__header {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .eb-card__actions {
+        align-self: flex-end;
+    }
+
+    .eb-upload-zone {
+        padding: 20px 12px;
+    }
+
+    .eb-map {
+        padding: 16px;
+    }
+
+    .eb-map__placeholder {
+        height: 200px;
+    }
+
+    .eb-notif-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .eb-notif-card {
+        padding: 14px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .eb-notif-banner__info {
+        gap: 10px;
+    }
+
+    .eb-notif-banner__title {
+        font-size: .85rem;
+    }
+}
+
+/* ── Skeleton screen ── */
+.eb-skeleton {
+    background: linear-gradient(90deg, var(--dt-border) 25%, #f0f3f1 50%, var(--dt-border) 75%);
+    background-size: 200% 100%;
+    animation: eb-shimmer 1.5s infinite;
+    border-radius: var(--dt-radius-sm);
+}
+
+.eb-skeleton--text {
+    height: 14px;
+    margin-bottom: 8px;
+}
+
+.eb-skeleton--title {
+    height: 20px;
+    width: 60%;
+    margin-bottom: 12px;
+}
+
+.eb-skeleton--card {
+    height: 120px;
+    border-radius: var(--dt-radius-md);
+    margin-bottom: 16px;
+}
+
+@keyframes eb-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ── Spinner ── */
+.eb-spinner {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--dt-border);
+    border-top-color: var(--dt-primary);
+    border-radius: 50%;
+    animation: eb-spin .7s linear infinite;
+}
+
+.eb-spinner--lg {
+    width: 40px;
+    height: 40px;
+    border-width: 4px;
+}
+
+@keyframes eb-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Spinner centrado en página */
+.eb-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 60px 0;
+    color: var(--dt-text-secondary);
+    font-size: .88rem;
+}
+
+.eb-notif-banner__icon {
+    color: var(--dt-primary-dark);
+}
+
+/* Deja achicar los campos de una fila en lugar de desbordar la tarjeta */
+.eb-form__group {
+    min-width: 0;
+}
+
+.eb-form--inline {
+    margin-top: 12px;
+}
+
+.eb-form__error {
+    font-size: .78rem;
+    font-weight: 600;
+    color: #B5453A;
+    margin: 4px 0 0;
+}
+
+/* En pantallas angostas el botón ocupa todo el ancho: el texto va centrado como en los demás */
+.eb-confirm-panel__actions .eb-btn-primary {
+    justify-content: center;
+}
+
+.eb-confirm-panel__nota {
+    font-size: .82rem;
+    color: var(--dt-text-primary);
+    margin: 0 0 14px;
+}
+
+/* La zona de subida es un <label>: sus textos son <span> y el selector de archivos queda a la vista */
+.eb-upload-zone,
+.eb-upload-zone__text,
+.eb-upload-zone__hint {
+    display: block;
+}
+
+.eb-upload-zone__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.eb-upload-lista {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.eb-upload-lista__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-sm);
+    padding: 8px 12px;
+}
+
+.eb-upload-lista__img {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    object-fit: cover;
+    border-radius: var(--dt-radius-sm);
+}
+
+.eb-upload-lista__nombre {
+    flex: 1;
+    min-width: 0;
+    font-size: .85rem;
+    color: var(--dt-text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.eb-upload-lista__tamanio {
+    font-size: .75rem;
+    color: var(--dt-text-muted);
+}
+
+.eb-fotos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+}
+
+.eb-fotos__img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: var(--dt-radius-sm);
+    border: 1px solid var(--dt-border);
+}
+
+.eb-fotos--mini {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0;
+}
+
+.eb-fotos--mini .eb-fotos__img {
+    display: block;
+    width: 36px;
+    height: 36px;
+}
+
+.eb-upload-lista__quitar {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: var(--dt-text-secondary);
+    cursor: pointer;
+}
+
+.eb-upload-lista__quitar:hover {
+    background: var(--dt-primary-light);
+    color: var(--dt-danger);
+}

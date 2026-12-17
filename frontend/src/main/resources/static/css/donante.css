@@ -1,0 +1,872 @@
+/* DONANTE - Entidades beneficiarias */
+
+.dt-entidad-filtro__busqueda {
+    flex: 1 1 320px;
+    max-width: 420px;
+    min-width: 0;
+}
+
+.dt-entidad-filtro__busqueda .dt-input {
+    width: 100%;
+    min-width: 0;
+}
+
+.dt-entidad-filtro__categoria .dt-select-sm {
+    padding: 10px 14px;
+    font-size: 1rem;
+    min-width: 220px;
+    max-width: 100%;
+}
+
+.dt-entidad-card__nombre {
+    margin: 0 0 32px;
+    font-size: 1.05rem;
+}
+
+.dt-entidad-card__categoria {
+    color: var(--dt-text-muted);
+    font-size: .85rem;
+    margin: 0 0 16px;
+}
+
+.dt-entidad-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.dt-entidad-card__mas-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--dt-primary-dark);
+    font-weight: 600;
+    font-size: .85rem;
+    text-decoration: none;
+}
+
+.dt-icon-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dt-icon-stat__icon {
+    color: var(--dt-primary-dark);
+    font-size: 1rem;
+}
+
+.dt-icon-stat__texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.dt-icon-stat__label {
+    font-size: .72rem;
+    color: var(--dt-text-muted);
+}
+
+.dt-icon-stat__value {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+}
+
+.dt-entidad-detalle__volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    color: var(--dt-primary-dark);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dt-entidad-detalle__resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-bottom: 28px;
+}
+
+.dt-entidad-detalle__grupo {
+    margin-bottom: 28px;
+}
+
+.dt-entidad-detalle__necesidad h3 {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.dt-entidad-detalle__subcategoria {
+    color: var(--dt-text-muted);
+    font-size: .8rem;
+    margin: 0 0 8px;
+}
+
+/* DONANTE - Incentivos y logros */
+
+.dt-resumen-incentivos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--dt-primary);
+    color: var(--dt-primary-contrast);
+    border-radius: var(--dt-radius-lg);
+    padding: 20px 24px;
+}
+
+.dt-resumen-incentivos__insignias {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+}
+
+.dt-resumen-incentivos__categoria {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+    padding-right: 24px;
+    border-right: 1px solid rgba(255, 255, 255, .3);
+    font-size: 1.1rem;
+}
+
+.dt-resumen-incentivos__categoria > i {
+    font-size: 1.4rem;
+}
+
+.dt-resumen-incentivos__insignias i {
+    font-size: 1.4rem;
+}
+
+.dt-resumen-incentivos__label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 400;
+}
+
+.dt-resumen-incentivos__value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.dt-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dt-primary-dark);
+    font-size: 1.1rem;
+    margin: 0 0 16px;
+}
+
+.dt-stack-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dt-mision-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.dt-mision-card__nombre {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.dt-mision-card__descripcion {
+    color: var(--dt-text-secondary);
+    font-size: .85rem;
+    margin: 0 0 12px;
+}
+
+.dt-mision-card__recompensa {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dt-text-secondary);
+    font-size: .85rem;
+    margin: 0 0 14px;
+}
+
+.dt-progress-bar__header {
+    display: flex;
+    justify-content: space-between;
+    font-size: .78rem;
+    color: var(--dt-text-muted);
+    margin-bottom: 6px;
+}
+
+.dt-progress-bar__track {
+    background: var(--dt-border);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.dt-progress-bar__fill {
+    background: var(--dt-primary);
+    height: 100%;
+    border-radius: 999px;
+    transition: width .3s ease;
+}
+
+.dt-insignias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.dt-insignia-card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-lg);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.dt-insignia-card__icono {
+    font-size: 2rem;
+    color: var(--dt-text-muted);
+}
+
+.dt-insignia-card__nombre {
+    font-weight: 600;
+    color: var(--dt-text-muted);
+}
+
+.dt-insignia-card__fecha {
+    font-size: .78rem;
+    color: var(--dt-text-muted);
+}
+
+.dt-insignia-card--ganada {
+    border-color: var(--dt-primary);
+    background: var(--dt-primary-light);
+}
+
+.dt-insignia-card--ganada .dt-insignia-card__icono,
+.dt-insignia-card--ganada .dt-insignia-card__nombre {
+    color: var(--dt-primary-dark);
+}
+
+.dt-timeline__pagination { display: flex; gap: 10px; margin-top: 16px; }
+
+.dt-map__placeholder {
+    background: #E8ECEA;
+    border-radius: var(--dt-radius-sm);
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.dt-map__placeholder-icon {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    color: var(--dt-text-muted);
+}
+
+.dt-map__placeholder-text {
+    font-size: .9rem;
+    color: var(--dt-text-secondary);
+    margin: 0 0 4px;
+}
+
+.dt-map__placeholder-hint {
+    font-size: .75rem;
+    color: var(--dt-text-muted);
+    margin: 0;
+}
+
+.dt-timeline-section {
+    margin-top: 8px;
+}
+
+.dt-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.dt-timeline__item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.dt-timeline__item:last-child {
+    padding-bottom: 0;
+}
+
+.dt-timeline__item::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 14px;
+    bottom: 0;
+    width: 2px;
+    background: var(--dt-border);
+}
+
+.dt-timeline__item:last-child::before {
+    display: none;
+}
+
+.dt-timeline__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--dt-primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.dt-timeline__content {
+    display: flex;
+    flex-direction: column;
+}
+
+.dt-timeline__time {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+}
+
+.dt-timeline__text {
+    font-size: .82rem;
+    color: var(--dt-text-secondary);
+    margin: 2px 0 0;
+}
+
+/* DONANTE - Notificaciones */
+
+.dt-notif-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--dt-shadow-sm);
+}
+
+.dt-notif-banner__info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.dt-notif-banner__icon {
+    font-size: 1.3rem;
+    color: var(--dt-primary-dark);
+}
+
+.dt-notif-banner__title {
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+    margin: 0 0 2px;
+}
+
+.dt-notif-banner__hint {
+    font-size: .78rem;
+    color: var(--dt-text-secondary);
+    margin: 0;
+}
+
+.dt-notif-card {
+    display: flex;
+    gap: 16px;
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 18px 24px;
+    margin-bottom: 12px;
+    box-shadow: var(--dt-shadow-sm);
+}
+
+.dt-notif-card__content {
+    flex: 1;
+}
+
+.dt-notif-card__title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dt-notif-card__title {
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+    margin: 0;
+}
+
+.dt-notif-card__text {
+    font-size: .82rem;
+    color: var(--dt-text-secondary);
+    margin: 4px 0 6px;
+}
+
+.dt-notif-card__date {
+    font-size: .75rem;
+    color: var(--dt-text-muted);
+}
+
+@media (max-width: 480px) {
+
+    .dt-map__placeholder {
+        height: 200px;
+    }
+
+    .dt-map__canvas {
+        height: 200px;
+    }
+
+    .dt-notif-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .dt-notif-card {
+        padding: 14px 16px;
+    }
+}
+
+.dt-list-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dt-list-stack > .dt-card {
+    padding: 16px 24px;
+}
+
+.dt-list-stack .dt-entidad-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.dt-list-stack .dt-entidad-card__nombre {
+    margin: 0;
+    flex: 1 1 auto;
+}
+
+.dt-list-stack .dt-entidad-card__footer {
+    flex: 0 1 auto;
+    gap: 48px;
+    flex-wrap: nowrap;
+}
+
+.dt-list-stack .dt-donacion-card {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) 220px 130px 170px;
+    align-items: center;
+    column-gap: 24px;
+}
+
+.dt-list-stack .dt-donacion-card__header,
+.dt-list-stack .dt-donacion-card__footer {
+    display: contents;
+}
+
+.dt-list-stack .dt-donacion-card__categoria { grid-column: 1; grid-row: 1; }
+.dt-list-stack .dt-donacion-card__titulo    { grid-column: 2; grid-row: 1; margin: 0; font-size: 1rem; }
+.dt-list-stack .dt-donacion-card__footer > span:nth-child(1) { grid-column: 3; grid-row: 1; }
+.dt-list-stack .dt-donacion-card__footer > span:nth-child(2) { grid-column: 4; grid-row: 1; }
+.dt-list-stack .dt-donacion-card .dt-badge  { grid-column: 5; grid-row: 1; justify-self: end; }
+.dt-donacion-card__toggle {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+    margin-top: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--dt-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+.dt-donacion-card__toggle i {
+    display: inline-block;
+    transition: transform .22s ease;
+    transform: rotate(0deg);
+    transform-origin: center;
+}
+.dt-donacion-card__toggle-label {
+    display: inline-block;
+}
+.dt-donacion-card__toggle.is-open i,
+.dt-donacion-card__toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+.dt-donacion-card__detalle { grid-column: 1 / -1; grid-row: 3; margin-top: 16px; }
+.dt-donacion-card__detalle.collapse:not(.show) {
+    display: none;
+}
+.dt-donacion-card__detalle.collapsing {
+    display: block;
+    height: auto;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+        height .28s ease,
+        opacity .22s ease,
+        transform .28s ease;
+}
+.dt-donacion-card__detalle.collapse.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity .22s ease,
+        transform .28s ease;
+}
+.dt-donacion-card__detalle-grid {
+    transition: filter .22s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    .dt-donacion-card__detalle.collapsing,
+    .dt-donacion-card__detalle.collapse.show {
+        transition: none;
+        transform: none;
+    }
+}
+.dt-donacion-card__detalle-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr);
+    gap: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--dt-border);
+}
+.dt-donacion-card__detalle-titulo { margin: 0 0 12px; font-weight: 700; }
+.dt-donacion-card__bienes,
+.dt-donacion-card__galeria {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.dt-donacion-card__bienes { display: grid; gap: 10px; }
+.dt-donacion-card__bienes li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+}
+.dt-donacion-card__bien-info { display: grid; gap: 3px; }
+.dt-donacion-card__bien-info span { color: var(--dt-text-secondary); font-size: .85rem; }
+.dt-donacion-card__bien-info small { color: var(--dt-text-muted); }
+.dt-donacion-card__foto,
+.dt-donacion-card__foto-placeholder {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.dt-donacion-card__foto-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: var(--dt-bg);
+    color: var(--dt-text-muted);
+    font-size: 1.35rem;
+}
+.dt-donacion-card__foto-placeholder span {
+    font-size: .65rem;
+    line-height: 1;
+}
+.dt-donacion-card__foto-link {
+    display: block;
+    line-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+.dt-foto-modal__content {
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--dt-radius-lg);
+}
+.dt-foto-modal__header {
+    align-items: center;
+    border-bottom: 1px solid var(--dt-border);
+}
+.dt-foto-modal__header .modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+}
+.dt-foto-modal__body {
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+    max-height: calc(100vh - 160px);
+    padding: 16px;
+    background: #111827;
+}
+.dt-foto-modal__imagen {
+    max-width: 100%;
+    max-height: calc(100vh - 192px);
+    border-radius: 8px;
+    object-fit: contain;
+    box-shadow: 0 12px 36px rgb(0 0 0 / 28%);
+}
+.dt-donacion-card__galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 82px);
+    gap: 8px;
+}
+.dt-donacion-card__galeria .dt-donacion-card__foto {
+    width: 82px;
+    height: 82px;
+}
+.dt-donacion-card__sin-fotos {
+    margin: 0;
+    color: var(--dt-text-muted);
+    font-size: .88rem;
+}
+
+@media (max-width: 900px) {
+    .dt-list-stack .dt-entidad-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .dt-list-stack .dt-donacion-card {
+        grid-template-columns: 1fr auto;
+        row-gap: 8px;
+    }
+
+    .dt-list-stack .dt-donacion-card__categoria { grid-column: 1; grid-row: 1; }
+    .dt-list-stack .dt-donacion-card .dt-badge  { grid-column: 2; grid-row: 1; }
+    .dt-list-stack .dt-donacion-card__titulo    { grid-column: 1 / -1; grid-row: 2; }
+    .dt-list-stack .dt-donacion-card__footer > span:nth-child(1) { grid-column: 1 / -1; grid-row: 3; }
+    .dt-list-stack .dt-donacion-card__footer > span:nth-child(2) { grid-column: 1 / -1; grid-row: 4; }
+    .dt-donacion-card__toggle { grid-column: 1 / -1; grid-row: 5; }
+    .dt-donacion-card__detalle { grid-row: 6; }
+    .dt-donacion-card__detalle-grid { grid-template-columns: 1fr; }
+    .dt-donacion-card__bienes li { grid-template-columns: 64px minmax(0, 1fr); }
+    .dt-donacion-card__foto,
+    .dt-donacion-card__foto-placeholder { width: 64px; height: 64px; }
+}
+
+.dt-entidades-sin-resultados {
+    margin-top: 16px;
+}
+
+.dt-impacto-entidades {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid #d9ebe1;
+    border-radius: var(--dt-radius-lg);
+    background: linear-gradient(125deg, #f0faf4 0%, #fbfdfb 62%, #f5faf7 100%);
+}
+
+.dt-impacto-entidades::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--dt-primary);
+    content: "";
+}
+
+.dt-impacto-entidades__encabezado {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.dt-impacto-entidades__titulo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.dt-impacto-entidades__titulo h2,
+.dt-impacto-entidades__titulo p,
+.dt-impacto-entidades__total {
+    margin: 0;
+}
+
+.dt-impacto-entidades__icono,
+.dt-impacto-entidades__entidad-icono {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    color: var(--dt-primary-dark);
+    background: #dff2e6;
+}
+
+.dt-impacto-entidades__icono {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    font-size: 1.35rem;
+}
+
+.dt-impacto-entidades__sobretitulo {
+    margin-bottom: 3px !important;
+    color: var(--dt-primary-dark);
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.dt-impacto-entidades__titulo h2 {
+    color: var(--dt-text-primary);
+    font-size: 1.18rem;
+    line-height: 1.3;
+}
+
+.dt-impacto-entidades__bajada {
+    margin-top: 5px !important;
+    color: var(--dt-text-secondary);
+    font-size: .9rem;
+}
+
+.dt-impacto-entidades__total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 132px;
+    min-height: 86px;
+    padding: 10px 16px;
+    border: 1px solid #d9ebe1;
+    border-radius: 18px;
+    color: var(--dt-primary-dark);
+    background: rgba(255, 255, 255, .78);
+    text-align: center;
+}
+
+.dt-impacto-entidades__total strong {
+    font-size: 2rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.dt-impacto-entidades__total span {
+    margin-top: 6px;
+    color: var(--dt-text-secondary);
+    font-size: .72rem;
+    line-height: 1.2;
+}
+
+.dt-impacto-entidades__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dt-impacto-entidades__lista li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #e5eee8;
+    border-radius: 14px;
+    color: var(--dt-text-primary);
+    background: rgba(255, 255, 255, .86);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.dt-impacto-entidades__entidad-icono {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    font-size: 1rem;
+}
+
+.dt-impacto-entidades__lista li > span:nth-child(2) {
+    flex: 1 1 auto;
+}
+
+.dt-impacto-entidades__check {
+    flex: 0 0 auto;
+    color: var(--dt-status-success-text);
+}
+
+.dt-impacto-entidades__vacio {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 20px 0 0;
+    padding: 14px 16px;
+    border: 1px dashed #b9d4c3;
+    border-radius: 14px;
+    color: var(--dt-text-secondary);
+    background: rgba(255, 255, 255, .58);
+}
+
+@media (max-width: 600px) {
+    .dt-impacto-entidades {
+        padding: 20px 16px 18px 20px;
+    }
+
+    .dt-impacto-entidades__encabezado {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .dt-impacto-entidades__total {
+        flex-direction: row;
+        gap: 8px;
+        min-width: 0;
+        min-height: 0;
+        padding: 9px 12px;
+        border-radius: 12px;
+    }
+
+    .dt-impacto-entidades__total strong {
+        font-size: 1.25rem;
+    }
+
+    .dt-impacto-entidades__total span {
+        margin-top: 0;
+    }
+
+    .dt-impacto-entidades__lista {
+        grid-template-columns: 1fr;
+    }
+}

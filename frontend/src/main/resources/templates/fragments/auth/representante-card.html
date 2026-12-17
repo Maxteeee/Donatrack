@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Tarjeta de un representante dentro de los formularios jurídicos.
+  `index` es la posición en la lista `representantes` del formulario.
+  El backend guarda del representante sus medios de contacto (no el nombre), así que se piden
+  correo y teléfono: alcanza con uno de los dos.
+-->
+<div th:fragment="representanteCard(index)"
+     class="dt-auth-representante"
+     data-representante>
+
+    <div class="dt-auth-representante__header">
+        <span class="dt-auth-representante__title">
+            <i class="bi bi-person"></i> Representante
+        </span>
+        <button type="button"
+                class="dt-auth-btn-remove"
+                data-remove-representante
+                aria-label="Quitar representante">
+            <i class="bi bi-x-lg"></i> Quitar
+        </button>
+    </div>
+
+    <div class="dt-form-grid">
+        <div class="dt-form-group">
+            <label class="dt-auth-label"><span>Correo electrónico</span></label>
+            <input type="email"
+                   class="dt-input dt-input-full"
+                   th:field="*{representantes[__${index}__].email}"
+                   th:errorclass="is-invalid"
+                   autocomplete="email"
+                   inputmode="email"
+                   data-rep-email/>
+            <div class="dt-auth-error" th:errors="*{representantes[__${index}__].email}"></div>
+        </div>
+        <div class="dt-form-group">
+            <label class="dt-auth-label"><span>Teléfono (opcional)</span></label>
+            <input type="tel"
+                   class="dt-input dt-input-full"
+                   th:field="*{representantes[__${index}__].telefono}"
+                   th:errorclass="is-invalid"
+                   placeholder="+54 9 11 0000 0000"
+                   autocomplete="tel"
+                   inputmode="tel"
+                   data-rep-telefono
+                   data-mask-telefono/>
+            <div class="dt-auth-error" th:errors="*{representantes[__${index}__].telefono}"></div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,649 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--dt-font-family);
+    background: var(--dt-bg);
+    color: var(--dt-text-primary);
+    margin: 0;
+}
+
+.dt-app-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.dt-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 40px;
+    background: var(--dt-bg);
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.dt-content > :not(.dt-mobile-topbar) {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 991.98px) {
+    .dt-content {
+        padding: 16px 20px 24px;
+    }
+}
+
+.dt-page__header {
+    margin-bottom: 24px;
+}
+
+.dt-page__header h1 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+}
+
+.dt-page__subtitle {
+    color: var(--dt-text-secondary);
+    margin: 0;
+}
+
+.dt-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.dt-card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-lg);
+    padding: 20px;
+    box-shadow: var(--dt-shadow-sm);
+}
+
+.dt-donacion-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.dt-donacion-card__categoria {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--dt-text-muted);
+}
+
+.dt-donacion-card__titulo {
+    font-size: 1.05rem;
+    margin: 0 0 14px;
+}
+
+.dt-donacion-card__footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: .85rem;
+    color: var(--dt-text-secondary);
+}
+
+.dt-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: .75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.4;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.dt-estado--pendiente { background: var(--dt-status-pending-bg); color: var(--dt-status-pending-text); }
+.dt-estado--progreso { background: var(--dt-status-progress-bg); color: var(--dt-status-progress-text); }
+.dt-estado--exito { background: var(--dt-status-success-bg); color: var(--dt-status-success-text); }
+.dt-estado--fallo { background: var(--dt-status-failure-bg); color: var(--dt-status-failure-text); }
+.dt-estado--neutral { background: var(--dt-status-neutral-bg); color: var(--dt-status-neutral-text); }
+
+.dt-notif-evento {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: .95rem;
+}
+
+.dt-notif-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dt-status-progress-text);
+    flex-shrink: 0;
+}
+
+.dt-empty-state {
+    color: var(--dt-text-muted);
+    text-align: center;
+    padding: 40px 0;
+}
+
+.btn-primary {
+    background-color: var(--dt-primary);
+    border-color: var(--dt-primary);
+    color: var(--dt-primary-contrast);
+}
+
+.btn-primary:hover {
+    background-color: var(--dt-primary-dark);
+    border-color: var(--dt-primary-dark);
+    color: #fff;
+}
+
+.btn-outline-primary {
+    background-color: var(--dt-primary-light);
+    border: 1px solid var(--dt-primary);
+    color: var(--dt-primary-contrast);
+    padding: 8px 16px;
+    border-radius: var(--dt-radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.dt-btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--dt-primary);
+    color: var(--dt-primary-dark);
+    font-size: .85rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: var(--dt-radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.dt-btn-outline:hover {
+    background: var(--dt-primary-light);
+}
+
+.btn-block {
+    width: 100%;
+    padding: 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.mb-4 { margin-bottom: 24px; }
+.p-0 { padding: 0 !important; }
+
+.dt-filter-body {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.dt-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dt-form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+}
+
+/* Inputs y Selects base */
+.dt-input, .dt-select-sm {
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-sm);
+    background-color: var(--dt-surface);
+    color: var(--dt-text-primary);
+    font-family: var(--dt-font-family);
+}
+
+.dt-input {
+    padding: 10px 14px;
+    min-width: 200px;
+    max-width: 100%;
+}
+
+.dt-select-sm {
+    padding: 4px 8px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+    .dt-input {
+        min-width: 100%;
+    }
+}
+
+/* --- Formularios en Grilla --- */
+.dt-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+    .dt-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dt-input-full {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dt-input.is-invalid {
+    border-color: var(--dt-danger);
+}
+
+/* --- Combobox de búsqueda (ej.: donante) --- */
+.dt-combobox {
+    position: relative;
+}
+
+.dt-combobox__lista {
+    position: absolute;
+    z-index: 1050;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-sm);
+    box-shadow: var(--dt-shadow-sm);
+}
+
+.dt-combobox__lista[hidden] {
+    display: none;
+}
+
+.dt-combobox__opcion {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: var(--dt-radius-sm);
+    cursor: pointer;
+    color: var(--dt-text-primary);
+    font-size: 0.9rem;
+}
+
+.dt-combobox__opcion--activa,
+.dt-combobox__opcion:hover {
+    background: var(--dt-primary-light);
+}
+
+.dt-combobox__nombre {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dt-combobox__doc {
+    flex-shrink: 0;
+    color: var(--dt-text-secondary);
+    font-size: 0.82rem;
+}
+
+.dt-combobox__estado {
+    padding: 8px 10px;
+    color: var(--dt-text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* ADMIN - Gestión de depósito  */
+
+.table-responsive {
+    position: relative;
+    overflow-x: auto;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dt-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 600px;
+}
+
+.dt-table th {
+    background-color: #EBEBEB;
+    color: var(--dt-text-primary);
+    font-weight: 600;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+}
+
+.dt-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--dt-border);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.dt-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+    .dt-table th,
+    .dt-table td {
+        padding: 10px 12px;
+        font-size: 0.82rem;
+    }
+}
+
+/* En pantallas chicas cada fila pasa a ser una tarjeta apilada. */
+@media (max-width: 991.98px) {
+    .dt-table--stack {
+        /* Anula los 600px de .dt-table para que no reaparezca el scroll horizontal. */
+        min-width: 0;
+    }
+
+    .dt-table--stack thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .dt-table--stack,
+    .dt-table--stack tbody {
+        display: block;
+        width: 100%;
+    }
+
+    /* :not(.collapse) deja que Bootstrap siga manejando las filas desplegables. */
+    .dt-table--stack tbody tr:not(.collapse) {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--dt-border);
+    }
+
+    .dt-table--stack tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .dt-table--stack td {
+        display: block;
+        width: auto !important;
+        padding: 0;
+        border: 0;
+        white-space: normal;
+        text-align: left;
+    }
+
+    /* Reutiliza el data-label que ya lleva cada celda para nombrar el campo. */
+    .dt-table--stack td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 4px;
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--dt-text-muted);
+    }
+
+    .dt-table--stack td:not([data-label])::before {
+        content: none;
+    }
+
+    .dt-table--stack td[colspan] {
+        grid-column: 1 / -1;
+    }
+
+    /* La fila de carga de logística conserva su padding al desplegarse. */
+    .dt-table--stack tbody tr.collapse > td {
+        padding: 16px 20px;
+        border-top: 1px solid var(--dt-border);
+    }
+}
+
+/* Título de sección dentro de un formulario largo (ej: "Datos de la Donación") */
+.dt-form-section-title {
+    font-size: 1rem;
+    color: var(--dt-primary-dark);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--dt-border);
+    padding-bottom: 8px;
+}
+
+/* DONANTE - Entidades beneficiarias */
+
+.dt-entidad-card__nombre {
+    margin: 0 0 32px;
+    font-size: 1.05rem;
+}
+
+.dt-entidad-card__categoria {
+    color: var(--dt-text-muted);
+    font-size: .85rem;
+    margin: 0 0 16px;
+}
+
+.dt-entidad-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.dt-entidad-card__mas-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--dt-primary-dark);
+    font-weight: 600;
+    font-size: .85rem;
+    text-decoration: none;
+}
+
+.dt-icon-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dt-icon-stat__icon {
+    color: var(--dt-primary-dark);
+    font-size: 1rem;
+}
+
+.dt-icon-stat__texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.dt-icon-stat__label {
+    font-size: .72rem;
+    color: var(--dt-text-muted);
+}
+
+.dt-icon-stat__value {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+}
+
+/* DONANTE - Incentivos y logros */
+
+.dt-resumen-incentivos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--dt-primary);
+    color: var(--dt-primary-contrast);
+    border-radius: var(--dt-radius-lg);
+    padding: 20px 24px;
+}
+
+.dt-resumen-incentivos__insignias {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+}
+
+.dt-resumen-incentivos__insignias i {
+    font-size: 1.4rem;
+}
+
+.dt-resumen-incentivos__label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 400;
+}
+
+.dt-resumen-incentivos__value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.dt-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dt-primary-dark);
+    font-size: 1.1rem;
+    margin: 0 0 16px;
+}
+
+.dt-stack-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dt-mision-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.dt-mision-card__nombre {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.dt-mision-card__descripcion {
+    color: var(--dt-text-secondary);
+    font-size: .85rem;
+    margin: 0 0 12px;
+}
+
+.dt-mision-card__recompensa {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dt-text-secondary);
+    font-size: .85rem;
+    margin: 0 0 14px;
+}
+
+.dt-progress-bar__header {
+    display: flex;
+    justify-content: space-between;
+    font-size: .78rem;
+    color: var(--dt-text-muted);
+    margin-bottom: 6px;
+}
+
+.dt-progress-bar__track {
+    background: var(--dt-border);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.dt-progress-bar__fill {
+    background: var(--dt-primary);
+    height: 100%;
+    border-radius: 999px;
+    transition: width .3s ease;
+}
+
+.dt-insignias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.dt-insignia-card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-lg);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.dt-insignia-card__icono {
+    font-size: 2rem;
+    color: var(--dt-text-muted);
+}
+
+.dt-insignia-card__nombre {
+    font-weight: 600;
+    color: var(--dt-text-muted);
+}
+
+.dt-insignia-card__fecha {
+    font-size: .78rem;
+    color: var(--dt-text-muted);
+}
+
+.dt-insignia-card--ganada {
+    border-color: var(--dt-primary);
+    background: var(--dt-primary-light);
+}
+
+.dt-insignia-card--ganada .dt-insignia-card__icono,
+.dt-insignia-card--ganada .dt-insignia-card__nombre {
+    color: var(--dt-primary-dark);
+}

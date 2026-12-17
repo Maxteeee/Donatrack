@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Selector genérico. `options` es un Map<valor, etiqueta>. -->
+<div th:fragment="select(label, expr, options, required)" class="dt-form-group">
+    <label class="dt-auth-label">
+        <span th:text="${label}">Campo</span>
+        <span th:if="${required}" class="dt-auth-required">*</span>
+    </label>
+    <select class="dt-input dt-input-full"
+            th:field="*{__${expr}__}"
+            th:errorclass="is-invalid"
+            th:required="${required}">
+        <option value="" hidden>Seleccioná una opción</option>
+        <option th:each="opcion : ${options}"
+                th:value="${opcion.key}"
+                th:text="${opcion.value}">Opción</option>
+    </select>
+    <div class="dt-auth-error" th:errors="*{__${expr}__}"></div>
+</div>
+
+</body>
+</html>

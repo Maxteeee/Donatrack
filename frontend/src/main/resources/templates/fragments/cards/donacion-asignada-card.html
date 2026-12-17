@@ -1,0 +1,135 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="grupoDonacionesCard(grupo, maximoFotos)" class="eb-donacion-card">
+    <div class="eb-donacion-card__header">
+        <div class="eb-donacion-card__titulo">
+            <h2 class="eb-donacion-card__name"
+                th:text="${grupo.entregaId != null} ? 'Entrega #' + ${grupo.entregaId} : 'Donación #' + ${grupo.donaciones.get(0).id}">Entrega</h2>
+            <a th:if="${grupo.puedeConfirmar()}" class="eb-link-mapa" th:href="@{/entidad-beneficiaria/mapa-seguimiento}">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i> Ver en el mapa</a>
+        </div>
+
+        <!-- Entrega en camino: avisar que no llegó o confirmar la recepción -->
+        <div class="eb-card__actions" th:if="${grupo.puedeConfirmar()}">
+            <button type="button" class="eb-btn-cancel" data-bs-toggle="collapse" aria-expanded="false"
+                    th:attr="data-bs-target='#no-recibida-entrega-' + ${grupo.entregaId}, aria-controls='no-recibida-entrega-' + ${grupo.entregaId}">
+                No recibí esta entrega</button>
+            <button type="button" class="eb-btn-outline" data-bs-toggle="collapse" aria-expanded="false"
+                    th:attr="data-bs-target='#confirmar-entrega-' + ${grupo.entregaId}, aria-controls='confirmar-entrega-' + ${grupo.entregaId}">
+                Confirmar recepción</button>
+        </div>
+
+        <!-- Entrega ya recibida: miniaturas de las fotos y sumar más -->
+        <div class="eb-card__actions" th:if="${grupo.puedeCargarFotos()}">
+            <ul class="eb-fotos eb-fotos--mini" th:if="${!#lists.isEmpty(grupo.fotos)}" aria-label="Fotos de la recepción">
+                <li th:each="foto, estado : ${grupo.fotos}">
+                    <a th:href="@{${foto}}" target="_blank" rel="noopener">
+                        <img class="eb-fotos__img" loading="lazy" th:src="@{${foto}}"
+                             th:alt="'Foto ' + ${estado.count} + ' de la recepción de la entrega #' + ${grupo.entregaId}">
+                    </a>
+                </li>
+            </ul>
+            <button type="button" class="eb-btn-outline" data-bs-toggle="collapse" aria-expanded="false"
+                    th:attr="data-bs-target='#fotos-entrega-' + ${grupo.entregaId}, aria-controls='fotos-entrega-' + ${grupo.entregaId}"
+                    th:text="${#lists.isEmpty(grupo.fotos)} ? 'Cargar fotos' : 'Agregar fotos'">Cargar fotos</button>
+        </div>
+    </div>
+    <div class="eb-entrega-donaciones">
+        <section class="eb-entrega-donacion" th:each="donacion : ${grupo.donaciones}">
+            <div class="eb-donacion-card__title-row">
+                <h3 class="eb-donacion-card__name" th:text="${donacion.nombreBien}">Nombre</h3>
+                <span th:replace="~{fragments/ui/estado :: badge(${@estados.donacion(donacion.estado)})}"></span>
+            </div>
+            <div class="eb-donacion-card__meta">
+                <span><strong>Donante:</strong> <span th:text="${donacion.donante}">Donante</span></span>
+                <span><strong>Cantidad:</strong> <span th:text="${donacion.cantidad}">Cantidad</span></span>
+                <span><strong>Donada:</strong> <span th:text="${donacion.fechaDonacion}">Fecha</span></span>
+                <span th:if="${!#strings.isEmpty(donacion.fechaAsignada)}"><strong>Asignada:</strong>
+                    <span th:text="${donacion.fechaAsignada}">Fecha</span></span>
+            </div>
+        </section>
+    </div>
+
+    <!-- Paneles de una entrega en camino: se abre uno por vez -->
+    <div th:if="${grupo.puedeConfirmar()}" th:id="'acciones-entrega-' + ${grupo.entregaId}">
+
+    <!-- Panel para informar que no se recibio la entrega -->
+    <div class="collapse" th:id="'no-recibida-entrega-' + ${grupo.entregaId}"
+         th:attr="data-bs-parent='#acciones-entrega-' + ${grupo.entregaId}">
+        <form class="eb-confirm-panel eb-confirm-panel--fallo" method="post"
+              th:action="@{/entidad-beneficiaria/entregas/{id}/no-recibida(id=${grupo.entregaId})}">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+            <p class="eb-confirm-panel__title">Informar que no recibiste la entrega</p>
+            <p class="eb-confirm-panel__nota">La donación vuelve a Asignada para un nuevo intento.</p>
+            <div class="eb-confirm-panel__field">
+                <label class="eb-form__label" th:for="'motivo-no-recibida-' + ${grupo.entregaId}">Motivo</label>
+                <textarea name="motivo" rows="3" required maxlength="255" class="eb-form__input"
+                          th:id="'motivo-no-recibida-' + ${grupo.entregaId}"
+                          placeholder="Ej.: El camión no llegó a nuestra sede"></textarea>
+            </div>
+            <div class="eb-confirm-panel__actions">
+                <button type="button" class="eb-btn-cancel" data-bs-toggle="collapse"
+                        th:attr="data-bs-target='#no-recibida-entrega-' + ${grupo.entregaId}">Cancelar</button>
+                <button type="submit" class="eb-btn-cancel eb-btn-fallo">Informar que no la recibí</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Panel de confirmación de recepción -->
+    <div class="collapse" th:id="'confirmar-entrega-' + ${grupo.entregaId}"
+         th:attr="data-bs-parent='#acciones-entrega-' + ${grupo.entregaId}">
+        <form class="eb-confirm-panel" method="post" enctype="multipart/form-data"
+              th:action="@{/entidad-beneficiaria/entregas/{id}/confirmar(id=${grupo.entregaId})}">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+            <p class="eb-confirm-panel__title">Confirmar recepción de entrega</p>
+            <p class="eb-confirm-panel__nota" th:if="${grupo.donacionesEnEntrega > 1}"
+               th:text="'Esta entrega trae ' + ${grupo.donacionesEnEntrega} + ' donaciones: se confirman todas juntas.'">
+                Esta entrega trae varias donaciones.</p>
+            <div class="eb-confirm-panel__field">
+                <label class="eb-upload-zone" th:for="'fotos-confirmar-entrega-' + ${grupo.entregaId}">
+                    <i class="bi bi-camera eb-upload-zone__icon" aria-hidden="true"></i>
+                    <span class="eb-upload-zone__text">Hacé clic para subir fotos de lo que recibiste</span>
+                    <span class="eb-upload-zone__hint"
+                          th:text="'JPG, PNG o WEBP · hasta ' + ${maximoFotos} + ' fotos de 8 MB (opcional)'">JPG o PNG</span>
+                    <input type="file" name="fotos" multiple accept="image/jpeg,image/png,image/webp"
+                           class="eb-upload-zone__input" th:id="'fotos-confirmar-entrega-' + ${grupo.entregaId}">
+                </label>
+            </div>
+            <div class="eb-confirm-panel__actions">
+                <button type="button" class="eb-btn-cancel" data-bs-toggle="collapse"
+                        th:attr="data-bs-target='#confirmar-entrega-' + ${grupo.entregaId}">Cancelar</button>
+                <button type="submit" class="eb-btn-primary eb-btn-primary--fill">Confirmar recepción</button>
+            </div>
+        </form>
+    </div>
+
+    </div>
+
+    <!-- Fotos de una entrega ya recibida -->
+    <th:block th:if="${grupo.puedeCargarFotos()}">
+        <div class="collapse" th:id="'fotos-entrega-' + ${grupo.entregaId}">
+            <form class="eb-confirm-panel" method="post" enctype="multipart/form-data"
+                  th:action="@{/entidad-beneficiaria/entregas/{id}/fotos(id=${grupo.entregaId})}">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                <p class="eb-confirm-panel__title">Fotos de la recepción</p>
+                <div class="eb-confirm-panel__field">
+                    <label class="eb-upload-zone" th:for="'fotos-agregar-entrega-' + ${grupo.entregaId}">
+                        <i class="bi bi-camera eb-upload-zone__icon" aria-hidden="true"></i>
+                        <span class="eb-upload-zone__text">Hacé clic para elegir las fotos</span>
+                        <span class="eb-upload-zone__hint"
+                              th:text="'JPG, PNG o WEBP · hasta ' + ${maximoFotos} + ' fotos de 8 MB'">JPG o PNG</span>
+                        <input type="file" name="fotos" multiple required accept="image/jpeg,image/png,image/webp"
+                               class="eb-upload-zone__input" th:id="'fotos-agregar-entrega-' + ${grupo.entregaId}">
+                    </label>
+                </div>
+                <div class="eb-confirm-panel__actions">
+                    <button type="button" class="eb-btn-cancel" data-bs-toggle="collapse"
+                            th:attr="data-bs-target='#fotos-entrega-' + ${grupo.entregaId}">Cancelar</button>
+                    <button type="submit" class="eb-btn-primary eb-btn-primary--fill">Guardar fotos</button>
+                </div>
+            </form>
+        </div>
+    </th:block>
+</div>
+</body>
+</html>

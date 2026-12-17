@@ -1,0 +1,17 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Banner de feedback: resultado de la última acción de la entidad (alta, edición, confirmación, etc.). -->
+<th:block th:fragment="feedback">
+    <div class="eb-banner eb-banner--exito" role="status" th:if="${exito != null}">
+        <i class="bi bi-check-circle-fill eb-banner__icon" aria-hidden="true"></i>
+        <span class="eb-banner__text" th:text="${exito}">Necesidad registrada correctamente.</span>
+        <button class="eb-banner__close" type="button" aria-label="Cerrar" onclick="this.parentElement.remove()">&times;</button>
+    </div>
+    <div class="eb-banner eb-banner--error" role="alert" th:if="${error != null}">
+        <i class="bi bi-exclamation-triangle-fill eb-banner__icon" aria-hidden="true"></i>
+        <span class="eb-banner__text" th:text="${error}">No se pudo completar la acción.</span>
+        <button class="eb-banner__close" type="button" aria-label="Cerrar" onclick="this.parentElement.remove()">&times;</button>
+    </div>
+</th:block>
+</body>
+</html>

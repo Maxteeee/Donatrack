@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#adminAdministrarCamionContent})}">
+<head>
+    <title>Administrar camión · Administrador</title>
+</head>
+<body>
+
+<div id="adminAdministrarCamionContent">
+    <div th:replace="~{fragments/admin/page-header :: header(
+        ${camionId != null} ? 'Administrar camión' : 'Registrar camión',
+        ${camionId != null} ? 'Editá los datos del camión seleccionado' : 'Cargá los datos del camión nuevo')}">
+    </div>
+
+    <div class="dt-card dt-form-panel">
+        <h2 class="dt-form-section-title">Datos del camión</h2>
+
+        <form th:action="${camionId != null} ? @{/admin/logistica/{id}/administrar(id=${camionId})} : @{/admin/logistica/nuevo}"
+              th:object="${camionForm}" method="post" novalidate>
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+
+            <div class="dt-form-grid--compact">
+                <div th:replace="~{fragments/forms/text-field :: textField('patente', 'Patente', 'text', 'patente', null)}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('volumen', 'Volumen (m³)', 'number', 'volumen', '0.1')}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('altura', 'Altura (m)', 'number', 'altura', '0.1')}"></div>
+                <div th:replace="~{fragments/forms/text-field :: textField('capacidadCarga', 'Capacidad de carga (kg)', 'number', 'capacidadCarga', '1')}"></div>
+                <div class="dt-form-grid__full">
+                    <div th:replace="~{fragments/forms/text-field :: textField('choferId', 'ID de usuario del chofer', 'text', 'choferId', null)}"></div>
+                </div>
+            </div>
+
+            <div class="dt-form-actions">
+                <button type="submit"
+                        class="btn btn-primary"
+                        th:text="${camionId != null} ? 'Guardar cambios' : 'Registrar Camión'">
+                    Guardar cambios
+                </button>
+
+                <a th:href="@{/admin/logistica}" class="btn btn-primary">Cancelar</a>
+
+                <button th:if="${camionId != null}" type="submit" form="eliminarCamionForm" class="dt-btn-link ms-auto">
+                    <i class="bi bi-trash"></i> Eliminar
+                </button>
+            </div>
+        </form>
+
+        <form th:if="${camionId != null}" id="eliminarCamionForm" method="post"
+              th:action="@{/admin/logistica/{id}/eliminar(id=${camionId})}"
+              onsubmit="return confirm('¿Eliminar este camión?');">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block></form>
+    </div>
+</div>
+
+</body>
+</html>

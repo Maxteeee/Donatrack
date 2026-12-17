@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Acceso denegado · DonaTrack</title>
+</head>
+<body>
+
+<!--
+  Página de acceso denegado: el usuario está autenticado pero su rol no le da acceso a la sección
+  que intentó abrir.
+
+  A propósito no se muestra ni el rol real ni la ruta pedida: son detalles internos del sistema.
+  Lo único que se expone es el código de referencia, que no sirve para obtener información pero sí
+  para que soporte pueda buscar el detalle en el log del servidor.
+-->
+<section class="dt-acceso-denegado">
+    <div class="dt-acceso-denegado__card">
+        <div class="dt-acceso-denegado__mascota">
+            <img th:src="@{/images/mascots/robot-preocupado.svg}"
+                 src="/images/mascots/robot-preocupado.svg"
+                 alt="T-R4CK, la mascota de DonaTrack, con cara de preocupación"
+                 width="512" height="432" loading="lazy" decoding="async"/>
+        </div>
+
+        <h1 class="dt-acceso-denegado__titulo">No tenés permisos para ver esta sección</h1>
+
+        <p class="dt-acceso-denegado__texto">
+            Tu cuenta está activa, pero el tipo de cuenta que tenés no incluye esta sección.
+            Desde el menú lateral podés seguir usando las partes de DonaTrack que sí tenés
+            habilitadas.
+        </p>
+
+        <div class="dt-acceso-denegado__acciones">
+            <a th:href="@{${homePath}}" class="btn btn-primary">
+                <i class="bi bi-house-door" aria-hidden="true"></i> Ir a mi inicio
+            </a>
+            <form th:action="@{/logout}" method="post" class="dt-acceso-denegado__form">
+                <th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                <button type="submit" class="btn btn-outline-primary">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cambiar de cuenta
+                </button>
+            </form>
+        </div>
+
+        <p class="dt-acceso-denegado__ayuda">
+            Si creés que es un error, contactá al administrador de DonaTrack.
+            <span class="dt-acceso-denegado__referencia" th:if="${referencia != null}">
+                Referencia: <span th:text="${referencia}">ACC-000000</span>
+            </span>
+        </p>
+    </div>
+</section>
+
+</body>
+</html>

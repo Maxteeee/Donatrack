@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/public-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Recuperar contraseña · DonaTrack</title>
+</head>
+<body>
+
+<section class="dt-auth-page">
+    <div class="container">
+        <div class="dt-auth-card dt-auth-card--compact">
+            <th:block th:replace="~{fragments/auth/head :: authHead}"></th:block>
+            <th:block th:replace="~{fragments/auth/back-link :: backLink}"></th:block>
+
+            <div class="dt-auth-header">
+                <h1 class="dt-auth-header__title">Dona<span>Track</span></h1>
+                <p class="dt-auth-header__subtitle">Recuperar contraseña</p>
+                <p class="dt-auth-header__guide">Ingresá tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña</p>
+            </div>
+
+            <form th:object="${form}" th:action="@{/recuperar-contrasenia}" method="POST">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                <div th:replace="~{fragments/auth/alerts :: errorSummary}"></div>
+
+                <div class="dt-form-grid">
+                    <div th:replace="~{fragments/auth/field-input :: input('Correo electrónico', 'email', 'email', '', true)}"></div>
+                </div>
+
+                <div th:replace="~{fragments/auth/form-actions :: actions('Enviar enlace', '/login', 'Volver a iniciar sesión')}"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

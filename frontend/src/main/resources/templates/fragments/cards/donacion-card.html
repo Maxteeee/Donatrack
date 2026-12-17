@@ -1,0 +1,86 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<article th:fragment="donacionCard(donacion)" class="dt-card dt-donacion-card">
+    <div class="dt-donacion-card__header">
+        <span class="dt-donacion-card__categoria" th:text="${donacion.categoria}">Categoría</span>
+        <span th:replace="~{fragments/ui/estado :: badge(${@estados.donacion(donacion.estado)})}"></span>
+    </div>
+    <h3 class="dt-donacion-card__titulo" th:text="${donacion.descripcion}">Descripción</h3>
+    <div class="dt-donacion-card__footer">
+        <span><i class="bi bi-building"></i> <span th:text="${donacion.entidadDestino}">Entidad</span></span>
+        <span><i class="bi bi-calendar3"></i> <span th:text="${#temporals.format(donacion.fecha, 'dd/MM/yyyy')}">Fecha</span></span>
+    </div>
+    <button type="button"
+            class="dt-donacion-card__toggle"
+            data-bs-toggle="collapse"
+            th:attr="data-bs-target='#donacion-detalle-' + ${donacion.id},
+                     aria-controls='donacion-detalle-' + ${donacion.id}"
+            aria-expanded="false">
+        <span class="dt-donacion-card__toggle-label">Ver detalle</span>
+        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="collapse dt-donacion-card__detalle"
+         th:id="'donacion-detalle-' + ${donacion.id}">
+        <div class="dt-donacion-card__detalle-grid">
+            <section class="dt-donacion-card__bien">
+                <p class="dt-donacion-card__detalle-titulo">Lo que donaste</p>
+                <ul th:if="${!#lists.isEmpty(donacion.bienes)}" class="dt-donacion-card__bienes">
+                    <li th:each="bien : ${donacion.bienes}">
+                        <button th:if="${bien.foto != null && !bien.foto.isBlank()}"
+                                type="button"
+                                class="dt-donacion-card__foto-link"
+                                data-dt-abrir-foto
+                                th:attr="data-foto-src=${bien.foto},
+                                         data-foto-alt='Foto de ' + ${bien.nombre},
+                                         data-foto-titulo=${bien.nombre},
+                                         aria-label='Ampliar foto de ' + ${bien.nombre}">
+                            <img th:src="${bien.foto}"
+                                 th:alt="'Foto de ' + ${bien.nombre}"
+                                 class="dt-donacion-card__foto"
+                                 loading="lazy">
+                        </button>
+                        <div th:unless="${bien.foto != null && !bien.foto.isBlank()}"
+                             class="dt-donacion-card__foto-placeholder"
+                             aria-hidden="true">
+                            <i class="bi bi-box-seam"></i>
+                            <span>Sin foto</span>
+                        </div>
+                        <div class="dt-donacion-card__bien-info">
+                            <strong th:text="${bien.nombre}">Bien</strong>
+                            <span th:text="${bien.cantidad + ' ' + #strings.toLowerCase(#strings.replace(bien.unidad, '_', ' '))}">Cantidad</span>
+                            <small th:if="${bien.descripcion != null && !bien.descripcion.isBlank()}"
+                                   th:text="${bien.descripcion}">Descripción</small>
+                        </div>
+                    </li>
+                </ul>
+                <p th:if="${#lists.isEmpty(donacion.bienes)}" class="dt-donacion-card__sin-fotos">
+                    No hay bienes registrados para mostrar.
+                </p>
+            </section>
+
+            <section class="dt-donacion-card__entrega">
+                <p class="dt-donacion-card__detalle-titulo">Fotos de la entrega</p>
+                <ul th:if="${!#lists.isEmpty(donacion.fotosEntrega)}" class="dt-donacion-card__galeria">
+                    <li th:each="foto : ${donacion.fotosEntrega}">
+                        <button type="button"
+                                class="dt-donacion-card__foto-link"
+                                data-dt-abrir-foto
+                                th:attr="data-foto-src=${foto},
+                                         data-foto-alt='Foto de la recepción',
+                                         data-foto-titulo='Foto de la recepción',
+                                         aria-label='Ampliar foto de la recepción'">
+                            <img th:src="${foto}" alt="Foto de la recepción"
+                                 class="dt-donacion-card__foto" loading="lazy">
+                        </button>
+                    </li>
+                </ul>
+                <p th:if="${#lists.isEmpty(donacion.fotosEntrega)}"
+                   class="dt-donacion-card__sin-fotos">
+                    Todavía no hay fotos de esta entrega.
+                </p>
+            </section>
+        </div>
+    </div>
+</article>
+</body>
+</html>

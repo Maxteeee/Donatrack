@@ -1,0 +1,85 @@
+<th:block th:fragment="navbar" xmlns:th="http://www.thymeleaf.org">
+<nav class="dt-landing-navbar" aria-label="Navegación principal">
+    <!-- mismo header en todas las pantallas -->
+    <div class="container-fluid dt-landing-navbar__wide d-flex align-items-center justify-content-between">
+
+        <th:block th:replace="~{fragments/nav/menu-toggle :: menuToggle('d-lg-none dt-landing-navbar__toggler--mobile')}"></th:block>
+
+        <a th:href="@{/}" class="dt-landing-navbar__brand" aria-label="DonaTrack, ir al inicio">
+            <span class="dt-landing-navbar__logo" aria-hidden="true">DT</span>
+            <span class="dt-landing-navbar__name">DonaTrack</span>
+        </a>
+
+        <!-- enlaces públicos, visibles fuera de los portales -->
+        <ul th:if="${conSidebar != true}" class="dt-landing-navbar__nav d-none d-lg-flex">
+            <li><a th:href="@{/}" class="dt-landing-navbar__link"
+                   th:classappend="${rutaActual == '/'} ? 'dt-landing-navbar__link--active'">Inicio</a></li>
+            <li><a th:href="@{/#donaciones}" class="dt-landing-navbar__link">Donaciones</a></li>
+            <li><a th:href="@{/#mapa}" class="dt-landing-navbar__link">Mapa</a></li>
+            <li><a th:href="@{/#galeria}" class="dt-landing-navbar__link">Galería</a></li>
+        </ul>
+
+        <div class="dt-landing-navbar__actions">
+            <div th:unless="${usuarioActual != null}" class="dt-landing-navbar__session d-none d-lg-flex">
+                <a th:href="@{/login}" class="dt-landing-navbar__btn-login">Ingresar</a>
+                <span class="dt-landing-navbar__separator" aria-hidden="true">|</span>
+                <a th:href="@{/registro}" class="dt-landing-navbar__btn-register">Registrarse</a>
+            </div>
+
+            <div th:if="${usuarioActual != null}" class="dt-landing-navbar__profile d-none d-lg-flex">
+                <img th:if="${usuarioActual.avatarUrl != null}" th:src="${usuarioActual.avatarUrl}"
+                     alt="" class="dt-landing-navbar__avatar"/>
+                <span th:unless="${usuarioActual.avatarUrl != null}" class="dt-landing-navbar__avatar"
+                      aria-hidden="true" th:text="${usuarioActual.iniciales()}">DT</span>
+                <span class="dt-landing-navbar__profile-info">
+                    <span class="dt-landing-navbar__profile-name" th:text="${usuarioActual.nombreCompleto()}">Nombre Apellido</span>
+                    <span class="dt-landing-navbar__profile-role"
+                          th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(usuarioActual.rol, '_', ' ')))}">Rol</span>
+                </span>
+            </div>
+
+            <th:block th:if="${usuarioActual != null and conSidebar != true}">
+                <th:block th:replace="~{fragments/nav/menu-toggle :: menuToggle('d-none d-lg-flex')}"></th:block>
+            </th:block>
+        </div>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-start dt-nav-drawer" tabindex="-1" id="dtLandingMenu" aria-labelledby="dtLandingMenuLabel">
+    <div class="offcanvas-header d-lg-none">
+        <h5 class="offcanvas-title" id="dtLandingMenuLabel">DonaTrack</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body">
+        <!-- en mobile el navbar oculta los links y el usuario -->
+        <div class="d-lg-none">
+            <th:block th:if="${conSidebar != true}">
+                <a th:href="@{/}" class="dt-landing-offcanvas__link">Inicio</a>
+                <a th:href="@{/#donaciones}" class="dt-landing-offcanvas__link">Donaciones</a>
+                <a th:href="@{/#mapa}" class="dt-landing-offcanvas__link">Mapa</a>
+                <a th:href="@{/#galeria}" class="dt-landing-offcanvas__link">Galería</a>
+                <div class="dt-landing-offcanvas__divider"></div>
+            </th:block>
+
+            <th:block th:unless="${usuarioActual != null}">
+                <a th:href="@{/login}" class="dt-landing-offcanvas__link">Ingresar</a>
+                <a th:href="@{/registro}" class="dt-landing-offcanvas__link">Registrarse</a>
+            </th:block>
+
+            <div th:if="${usuarioActual != null}" class="dt-landing-offcanvas__user">
+                <span class="dt-landing-offcanvas__avatar" aria-hidden="true" th:text="${usuarioActual.iniciales()}">DT</span>
+                <span class="dt-landing-offcanvas__user-info">
+                    <span class="dt-landing-offcanvas__user-name" th:text="${usuarioActual.nombreCompleto()}">Nombre Apellido</span>
+                    <span class="dt-landing-offcanvas__user-role"
+                          th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(usuarioActual.rol, '_', ' ')))}">Rol</span>
+                </span>
+            </div>
+        </div>
+
+        <th:block th:if="${usuarioActual != null}">
+            <div th:replace="~{fragments/sidebar/sidebar-menu :: menu(${menuItems})}"></div>
+            <div th:replace="~{fragments/sidebar/sidebar-logout :: logout}"></div>
+        </th:block>
+    </div>
+</div>
+</th:block>

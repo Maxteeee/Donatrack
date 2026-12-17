@@ -1,0 +1,12 @@
+package ar.edu.utn.frba.ddsi.autenticacion.models.entities.enums;
+
+public enum Permiso {
+    GESTIONAR_DONANTES,
+    GESTIONAR_ENTIDADES_BENEFICIARIAS,
+    GESTIONAR_DONACIONES,
+    GESTIONAR_NECESIDADES,
+    GESTIONAR_ASIGNACIONES,
+    GESTIONAR_INCENTIVOS,
+    GESTIONAR_USUARIOS,
+    VER_ESTADISTICAS
+}

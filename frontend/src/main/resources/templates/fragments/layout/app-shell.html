@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html th:fragment="shell(title, content)" xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <th:block th:replace="~{fragments/common/head :: head}"></th:block>
+  <title th:replace="${title}">DonaTrack</title>
+</head>
+<body class="dt-app-body">
+<th:block th:with="conSidebar=true">
+  <th:block th:replace="~{fragments/nav/navbar :: navbar}"></th:block>
+</th:block>
+<div class="dt-app-shell">
+  <div th:replace="~{fragments/sidebar/sidebar :: sidebar}"></div>
+  <main class="dt-content">
+    <div th:replace="${content}"></div>
+  </main>
+</div>
+<div th:replace="~{fragments/modals/confirmar-logout :: confirmarLogout}"></div>
+<div class="modal fade dt-foto-modal" id="dtFotoModal" tabindex="-1"
+     aria-labelledby="dtFotoModalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content dt-foto-modal__content">
+            <div class="modal-header dt-foto-modal__header">
+                <h2 class="modal-title" id="dtFotoModalTitulo">Foto</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Cerrar imagen"></button>
+            </div>
+            <div class="modal-body dt-foto-modal__body">
+                <img id="dtFotoModalImagen" class="dt-foto-modal__imagen" src="" alt="">
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/footer/footer :: footer}"></th:block>
+<th:block th:replace="~{fragments/common/scripts :: scripts}"></th:block>
+</body>
+</html>

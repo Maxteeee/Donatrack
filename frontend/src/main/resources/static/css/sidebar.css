@@ -1,0 +1,255 @@
+.dt-app-shell {
+    display: flex;
+    flex: 1;
+}
+
+.dt-sidebar {
+    background: var(--dt-sidebar-bg);
+    border-right: 1px solid var(--dt-sidebar-border);
+    padding: 24px 16px;
+    box-sizing: border-box;
+    display: none;
+    flex-direction: column;
+}
+
+@media (min-width: 992px) {
+    .dt-sidebar {
+        display: flex;
+        position: sticky;
+        top: var(--dt-navbar-height);
+        align-self: flex-start;
+        width: var(--dt-sidebar-width);
+        height: calc(100vh - var(--dt-navbar-height));
+        flex-shrink: 0;
+    }
+}
+
+
+.dt-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    padding: 0 8px;
+    text-decoration: none;
+}
+
+.dt-sidebar-brand:focus-visible {
+    outline: 2px solid var(--dt-sidebar-active-text);
+    outline-offset: 4px;
+    border-radius: var(--dt-radius-sm);
+}
+
+.dt-sidebar-brand__logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--dt-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .85rem;
+}
+
+.dt-sidebar-brand__name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--dt-text-primary);
+}
+
+.dt-sidebar-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.dt-sidebar-menu__item {
+    margin-bottom: 4px;
+}
+
+.dt-sidebar-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--dt-radius-md);
+    color: var(--dt-text-secondary);
+    text-decoration: none;
+    font-size: .95rem;
+    transition: background .15s ease, color .15s ease;
+}
+
+.dt-sidebar-menu__link:hover {
+    background: var(--dt-primary-light);
+    color: var(--dt-primary-dark);
+}
+
+.dt-sidebar-menu__item--active .dt-sidebar-menu__link {
+    background: var(--dt-sidebar-active-bg);
+    color: var(--dt-sidebar-active-text);
+    font-weight: 600;
+}
+
+.dt-sidebar-menu__link:focus-visible {
+    outline: 2px solid var(--dt-sidebar-active-text);
+    outline-offset: 2px;
+}
+
+/* Cerrar sesión. margin-top:auto lo ancla al piso de la sidebar, cuyo menú ya tiene flex:1.
+   En el offcanvas mobile el contenedor no es flex, así que cae como último ítem con separador. */
+.dt-sidebar-logout {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--dt-border);
+}
+
+.dt-sidebar-logout__boton {
+    width: 100%;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.dt-sidebar-logout__boton:disabled {
+    opacity: .6;
+    cursor: progress;
+}
+
+/* Modal de confirmación de logout. Bootstrap ya resuelve el z-index (modal 1055 > offcanvas 1045),
+   así que acá solo se ajusta la superficie al tema. */
+.dt-modal-confirmar .modal-content {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    box-shadow: var(--dt-shadow-sm);
+}
+
+.dt-modal-confirmar .modal-header,
+.dt-modal-confirmar .modal-footer {
+    border-color: var(--dt-border);
+}
+
+.dt-modal-confirmar .modal-title {
+    color: var(--dt-text-primary);
+    font-weight: 600;
+}
+
+.dt-modal-confirmar__texto {
+    color: var(--dt-text-secondary);
+    margin: 0;
+}
+
+/* La mascota preocupada va arriba del texto: el modal se lee "T-R4CK no quiere que te vayas". */
+.dt-modal-confirmar__mascota {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.dt-modal-confirmar__mascota img {
+    width: 150px;
+    height: auto;
+    filter: drop-shadow(0 10px 14px rgba(31, 42, 36, .16));
+}
+
+@media (max-width: 575.98px) {
+    .dt-modal-confirmar__mascota img {
+        width: 120px;
+    }
+}
+
+.dt-modal-confirmar .btn-danger {
+    background-color: var(--dt-danger);
+    border-color: var(--dt-danger);
+    color: #fff;
+}
+
+.dt-modal-confirmar .btn-danger:hover {
+    background-color: #C9523F;
+    border-color: #C9523F;
+    color: #fff;
+}
+
+.dt-modal-confirmar__confirmar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dt-user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 8px 0;
+    border-top: 1px solid var(--dt-border);
+}
+
+.dt-user-card__avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--dt-primary-light);
+    color: var(--dt-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .8rem;
+    flex-shrink: 0;
+}
+
+.dt-user-card__info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    overflow: hidden;
+}
+
+.dt-user-card__name {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dt-user-card__role {
+    font-size: .72rem;
+    color: var(--dt-text-muted);
+    text-transform: capitalize;
+}
+
+.dt-mobile-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 4px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--dt-border);
+}
+
+.dt-mobile-topbar__toggle {
+    border: none;
+    background: var(--dt-primary-light);
+    color: var(--dt-primary-dark);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--dt-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.dt-mobile-topbar__brand {
+    font-weight: 700;
+    color: var(--dt-text-primary);
+}

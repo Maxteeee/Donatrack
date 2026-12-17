@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Barra de progreso reutilizable en base a cantidad actual / objetivo. -->
+<div th:fragment="progressBar(actual, objetivo)" class="dt-progress-bar">
+    <div class="dt-progress-bar__header">
+        <span>Progreso</span>
+        <span th:text="${actual} + '/' + ${objetivo}">0/0</span>
+    </div>
+    <div class="dt-progress-bar__track">
+        <div class="dt-progress-bar__fill" th:style="'width: ' + ${actual * 100 / objetivo} + '%'"></div>
+    </div>
+</div>
+
+</body>
+</html>

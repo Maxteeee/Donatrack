@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="entidadCard(entidad)"
+     class="dt-card dt-entidad-card"
+     th:attr="data-nombre=${entidad.razonSocial},data-categorias=${entidad.categoriasFiltro()}">
+
+  <h3 class="dt-entidad-card__nombre" th:text="${entidad.razonSocial}">Nombre</h3>
+
+  <div class="dt-entidad-card__footer">
+    <div th:replace="~{fragments/ui/icon-stat :: iconStat('bi-graph-up-arrow', 'Donaciones totales', ${entidad.donacionesTotales})}"></div>
+    <a th:href="@{/donante/entidades-beneficiarias/{id}(id=${entidad.id})}" class="dt-entidad-card__mas-info">
+      <i class="bi bi-plus-circle"></i> Más información
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

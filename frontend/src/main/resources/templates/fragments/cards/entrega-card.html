@@ -1,0 +1,25 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="entregaCard(entrega)" class="dt-landing-entrega-card">
+    <div class="dt-landing-entrega-card__gallery">
+        <img th:if="${!entrega.fotos.isEmpty()}"
+             th:src="${entrega.fotos[0]}"
+             th:alt="'Entrega a ' + ${entrega.entidad}"
+             class="dt-landing-entrega-card__img"/>
+        <div th:if="${entrega.fotos.size() > 1}" class="dt-landing-entrega-card__badge">
+            <i class="bi bi-images"></i> <span th:text="${entrega.fotos.size()}">2</span>
+        </div>
+    </div>
+    <div class="dt-landing-entrega-card__body">
+        <h3 class="dt-landing-entrega-card__title" th:text="${entrega.entidad}">Entidad</h3>
+        <p class="dt-landing-entrega-card__address">
+            <i class="bi bi-geo-alt"></i> <span th:text="${entrega.direccion}">Dirección</span>
+        </p>
+        <span class="dt-landing-entrega-card__count">
+            <i class="bi bi-box2-heart"></i>
+            <span th:text="${entrega.cantidadDonaciones} + ' donaciones'">3 donaciones</span>
+        </span>
+    </div>
+</div>
+</body>
+</html>

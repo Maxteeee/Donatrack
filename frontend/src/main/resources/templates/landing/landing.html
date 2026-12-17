@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/public-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>DonaTrack</title>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="dt-landing-hero">
+    <div class="container">
+        <div class="dt-landing-hero__inner">
+            <div class="dt-landing-hero__content">
+                <h1 class="dt-landing-hero__title">Dona<span>Track</span></h1>
+                <p class="dt-landing-hero__text">
+                    Bienvenido a Dona Track, la plataforma que conecta donantes con organizaciones
+                    que lo necesitan. Facilitamos la gestión, el seguimiento y la verificación de
+                    donaciones de principio a fin, brindando transparencia y confianza tanto a
+                    donantes como a entidades beneficiarias. Cada aporte puede ser monitoreado en
+                    tiempo real, asegurando que llegue a destino y generando un impacto real.
+                </p>
+                <div class="dt-landing-hero__actions">
+                    <a th:href="@{/login}" class="dt-landing-hero__btn-primary">Iniciar sesión</a>
+                    <a th:href="@{/registro}" class="dt-landing-hero__btn-secondary">Registrarse</a>
+                </div>
+                <div class="dt-landing-hero__stats">
+                    <div class="dt-landing-hero__stat">
+                        <span class="dt-landing-hero__stat-value"
+                              th:text="${#numbers.formatInteger(estadisticas.totalDonaciones, 1, 'COMMA')}">3,857</span>
+                        <span class="dt-landing-hero__stat-label">Donaciones realizadas</span>
+                    </div>
+                    <div class="dt-landing-hero__stat">
+                        <span class="dt-landing-hero__stat-value"
+                              th:text="'+' + ${estadisticas.totalEntidades}">+85</span>
+                        <span class="dt-landing-hero__stat-label">Entidades beneficiarias</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dt-landing-hero__aside">
+                <img class="dt-landing-hero__mascot"
+                     th:src="@{/images/mascots/robot.svg}"
+                     src="/images/mascots/robot.svg"
+                     alt="T-R4CK, la mascota de DonaTrack"
+                     width="512" height="431" loading="eager" decoding="async"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Donaciones destacadas del último mes -->
+<section id="donaciones" class="dt-landing-section">
+    <div class="container">
+        <div th:replace="~{fragments/common/section-header :: sectionHeader('Donaciones destacadas del último mes', 'Aportes entregados, seleccionados por nuestro equipo y registrados en los últimos 30 días.')}"></div>
+        <p th:if="${errorDestacadas == true}" role="status">No pudimos cargar las donaciones destacadas</p>
+        <p th:if="${errorDestacadas != true and #lists.isEmpty(donacionesDestacadas)}" class="dt-empty-state">Todavía no hay donaciones destacadas este mes</p>
+        <!-- Carrusel horizontal con flechas -->
+        <div th:unless="${#lists.isEmpty(donacionesDestacadas)}" class="dt-carousel" data-carousel role="group" aria-roledescription="carrusel" aria-label="Donaciones destacadas del último mes">
+            <button type="button" class="dt-carousel__btn dt-carousel__btn--prev" data-carousel-prev
+                    aria-label="Ver donaciones anteriores" disabled>
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="dt-carousel__track" data-carousel-track tabindex="0">
+                <th:block th:each="donacion : ${donacionesDestacadas}">
+                    <div class="dt-landing-donacion-card dt-carousel__item">
+                        <div class="dt-landing-donacion-card__categoria" th:text="${donacion.categoria}">Categoría</div>
+                        <h3 class="dt-landing-donacion-card__titulo" th:text="${donacion.titulo}">Título</h3>
+                        <div class="dt-landing-donacion-card__footer">
+                            <span><i class="bi bi-building" aria-hidden="true"></i> <span th:text="${donacion.entidad}">Entidad</span></span>
+                            <span><i class="bi bi-calendar3" aria-hidden="true"></i> <span th:text="${donacion.fecha}">Fecha</span></span>
+                        </div>
+                    </div>
+                </th:block>
+            </div>
+            <button type="button" class="dt-carousel__btn dt-carousel__btn--next" data-carousel-next
+                    aria-label="Ver donaciones siguientes">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Mapa de Donaciones Entregadas -->
+<section id="mapa" class="dt-landing-section dt-landing-section--alt">
+    <div class="container">
+        <div th:replace="~{fragments/common/section-header :: sectionHeader('Mapa de Donaciones Entregadas', 'Visualiza las donaciones verificadas que han llegado a organizaciones en toda Argentina.')}"></div>
+        <p id="dt-mapa-estado" role="status"></p>
+        <div class="dt-mapa-layout">
+            <div id="dt-landing-map" class="dt-landing-map" aria-label="Mapa de donaciones entregadas"></div>
+            <aside id="dt-mapa-panel" class="dt-mapa-panel" aria-label="Detalle de donaciones entregadas" tabindex="-1">
+                <p>Seleccioná un marcador para ver las donaciones entregadas</p>
+            </aside>
+        </div>
+        <script th:inline="javascript">
+            window.donaTrackEntregasMapa = JSON.parse(/*[[${entregasMapaJson}]]*/ '{}');
+        </script>
+    </div>
+</section>
+
+<!-- Donaciones Entregadas (Galería) -->
+<section id="galeria" class="dt-landing-section">
+    <div class="container">
+        <div th:replace="~{fragments/common/section-header :: sectionHeader('Donaciones Entregadas', 'Momentos que reflejan el impacto de nuestra comunidad solidaria.')}"></div>
+        <div class="dt-carousel" data-carousel role="group" aria-roledescription="carrusel" aria-label="Donaciones entregadas">
+            <button type="button" class="dt-carousel__btn dt-carousel__btn--prev" data-carousel-prev
+                    aria-label="Ver entregas anteriores" disabled>
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="dt-carousel__track" data-carousel-track tabindex="0">
+                <th:block th:each="entrega : ${entregas}">
+                    <div class="dt-carousel__item">
+                        <div th:replace="~{fragments/cards/entrega-card :: entregaCard(${entrega})}"></div>
+                    </div>
+                </th:block>
+            </div>
+            <button type="button" class="dt-carousel__btn dt-carousel__btn--next" data-carousel-next
+                    aria-label="Ver entregas siguientes">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+</section>

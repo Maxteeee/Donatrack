@@ -1,0 +1,49 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Confirmación de cierre de sesión.
+
+  El modal se renderiza una sola vez, desde app-shell, y no dentro de sidebar-logout: ese fragment
+  se incluye dos veces (sidebar de escritorio y offcanvas mobile), así que un id fijo acá duplicado
+  rompería el HTML y Bootstrap siempre abriría el primero.
+
+  El botón que confirma no tiene form asociado a propósito: el JS recuerda cuál de los dos forms de
+  logout se clickeó y lo envía, porque hay dos.
+-->
+<div th:fragment="confirmarLogout" th:if="${usuarioActual != null}"
+     class="modal fade dt-modal-confirmar" id="dtLogoutModal" tabindex="-1"
+     aria-labelledby="dtLogoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dtLogoutModalLabel">¿Cerrar sesión?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="dt-modal-confirmar__mascota">
+                    <img th:src="@{/images/mascots/robot-preocupado.svg}"
+                         src="/images/mascots/robot-preocupado.svg"
+                         alt="T-R4CK con cara de preocupación"
+                         width="512" height="432" loading="lazy" decoding="async"/>
+                </div>
+                <p class="dt-modal-confirmar__texto">
+                    Vas a salir de tu cuenta. Para volver a ver tus donaciones vas a tener que
+                    iniciar sesión otra vez.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal"
+                        autofocus>Cancelar</button>
+                <button type="button" class="btn btn-danger dt-modal-confirmar__confirmar"
+                        data-confirmar-logout-aceptar>
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

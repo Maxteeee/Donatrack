@@ -1,0 +1,59 @@
+/* Mapa de seguimiento: compartido por donante, entidad beneficiaria y administrador */
+
+.dt-map__canvas { height: 280px; border-radius: var(--dt-radius-sm); z-index: 0; }
+.dt-map__status { margin: 12px 0 0; font-size: .85rem; }
+.dt-map__warning { color: #9a6700; font-size: .85rem; margin: 10px 0 0; }
+.dt-map__warning:empty { display: none; }
+.dt-map__marker { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+    color: white; border: 2px solid white; border-radius: 50%; background: #2563eb; box-shadow: 0 1px 5px #0005; }
+.dt-map__marker--destino { background: #15803d; }
+
+.dt-map {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 20px 24px;
+    box-shadow: var(--dt-shadow-sm);
+    margin-bottom: 32px;
+}
+
+.dt-map__legend {
+    display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-sm);
+    padding: 6px 14px;
+    margin-bottom: 16px;
+}
+
+.dt-map__legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dt-primary);
+}
+
+@media (max-width: 480px) {
+    .dt-map { padding: 16px; }
+    .dt-map__canvas { height: 200px; }
+}
+
+.dt-map__marker { position: relative; }
+.dt-map__marker-count { position: absolute; top: -9px; right: -10px; min-width: 20px; padding: 1px 4px;
+    border: 2px solid white; border-radius: 12px; background: #17429a; color: white; font-size: 11px; }
+.dt-map__flota-title { font-size: 1rem; margin: 20px 0 12px; }
+.dt-map__flota-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.dt-map__flota-item { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 12px;
+    border: 1px solid var(--dt-border, #dce3e1); border-radius: 8px; font-size: .85rem; overflow-wrap: anywhere; }
+.dt-map__flota-button { border: 0; padding: 0; background: transparent; color: var(--dt-primary-contrast, #174b3f); text-decoration: underline; font: inherit; font-weight: 700; cursor: pointer; }
+.dt-map__flota-button:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.dt-map__flota-time { color: var(--dt-text-secondary, #57636a); font-size: .8rem; }
+.dt-map__popup-flota { min-width: 160px; max-width: 240px; overflow-wrap: anywhere; }
+.dt-map__popup-flota select { display: block; width: 100%; margin: 8px 0 12px; }

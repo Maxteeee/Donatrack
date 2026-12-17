@@ -1,0 +1,8 @@
+<!-- Token CSRF de Spring Security. Se incluye dentro de cada formulario que envía datos
+     por POST; sin él el filtro de Spring devuelve 403 antes de llegar al controller. -->
+<input
+    type="hidden"
+    th:fragment="token"
+    th:if="${_csrf != null}"
+    th:name="${_csrf.parameterName}"
+    th:value="${_csrf.token}" />

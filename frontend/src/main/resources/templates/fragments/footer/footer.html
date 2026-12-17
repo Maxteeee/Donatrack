@@ -1,0 +1,49 @@
+<footer th:fragment="footer" xmlns:th="http://www.thymeleaf.org"
+        class="dt-landing-footer">
+    <div class="container">
+
+        <div class="dt-landing-footer__grid">
+            <div>
+                <h4 class="dt-landing-footer__heading">Enlaces rápidos</h4>
+                <a th:href="@{/}" class="dt-landing-footer__link">Inicio</a>
+                <a th:href="@{/#donaciones}" class="dt-landing-footer__link">Donaciones</a>
+                <a th:href="@{/#mapa}" class="dt-landing-footer__link">Mapa</a>
+                <a th:href="@{/#galeria}" class="dt-landing-footer__link">Galería</a>
+            </div>
+
+            <div>
+                <h4 class="dt-landing-footer__heading">Legal</h4>
+                <a th:href="@{/info-legal#terminos}" class="dt-landing-footer__link">Términos y condiciones</a>
+                <a th:href="@{/info-legal#privacidad}" class="dt-landing-footer__link">Política de privacidad</a>
+                <a th:href="@{/info-legal#donaciones}" class="dt-landing-footer__link">Política de donaciones</a>
+            </div>
+
+            <div>
+                <h4 class="dt-landing-footer__heading">Contacto</h4>
+                <div class="dt-landing-footer__contact-item">
+                    <i class="bi bi-envelope"></i>
+                    <span>contacto@donatrack.org.ar</span>
+                </div>
+                <div class="dt-landing-footer__contact-item">
+                    <i class="bi bi-telephone"></i>
+                    <span>+54 11 4444 5555</span>
+                </div>
+                <div class="dt-landing-footer__contact-item">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>Corrientes 1234, CABA, Argentina</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="dt-landing-footer__heading">DonaTrack</h4>
+                <p class="dt-landing-footer__contact-item" style="border:none; margin:0;">
+                    La plataforma que conecta donantes con organizaciones que lo necesitan.
+                </p>
+            </div>
+        </div>
+
+        <div class="dt-landing-footer__bottom">
+            &copy; 2026 DonaTrack. Todos los derechos reservados.
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#pageContent})}">
+<head>
+    <title>Donaciones Asignadas · Entidad Beneficiaria</title>
+</head>
+<body>
+
+<div id="pageContent">
+    <div class="dt-page__header">
+        <h1>Donaciones asignadas</h1>
+        <p class="dt-page__subtitle">Historial de donaciones recibidas y por recibir</p>
+    </div>
+
+    <div th:replace="~{fragments/entidad/feedback :: feedback}"></div>
+
+    <div th:if="${avisoLogistica != null}" class="eb-banner eb-banner--error" role="status">
+        <i class="bi bi-truck eb-banner__icon" aria-hidden="true"></i>
+        <span class="eb-banner__text" th:text="${avisoLogistica}">Logística no está disponible.</span>
+    </div>
+
+    <th:block th:each="grupo : ${gruposDonaciones}">
+        <div th:replace="~{fragments/cards/donacion-asignada-card :: grupoDonacionesCard(${grupo}, ${maximoFotos})}"></div>
+    </th:block>
+
+    <p th:if="${#lists.isEmpty(donaciones) and sinDatos != true}" class="dt-empty-state">
+        No tenés donaciones asignadas aún.
+    </p>
+</div>
+
+</body>
+</html>

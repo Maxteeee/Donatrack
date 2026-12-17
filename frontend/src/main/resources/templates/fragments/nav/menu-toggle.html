@@ -1,0 +1,11 @@
+<button xmlns:th="http://www.thymeleaf.org"
+        th:fragment="menuToggle(clases)"
+        class="dt-landing-navbar__toggler"
+        th:classappend="${clases}"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#dtLandingMenu"
+        aria-controls="dtLandingMenu"
+        aria-label="Abrir menú">
+    <i class="bi bi-list" aria-hidden="true"></i>
+</button>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#adminIngresosContent})}">
+<head>
+    <title>Ingresos · Administrador</title>
+</head>
+<body>
+
+<div id="adminIngresosContent">
+    <!-- Encabezado -->
+    <div th:replace="~{fragments/admin/page-header :: header('Ingresos', 'Registrá nuevos donantes y donaciones')}"></div>
+
+    <!-- Feedback del alta -->
+    <div class="dt-alert dt-alert--success" th:if="${mensajeExito != null}">
+        <i class="bi bi-check-circle"></i>
+        <span th:text="${mensajeExito}">Mensaje de éxito</span>
+    </div>
+
+    <!-- Importar donantes por CSV -->
+    <div class="mb-4">
+        <div th:replace="~{fragments/admin/import-donantes-csv :: form}"></div>
+    </div>
+
+    <!-- Selector de Pestañas -->
+    <div th:replace="~{fragments/admin/ingresos-tabs :: tabs('donacion')}"></div>
+
+    <!-- Tarjeta del Formulario -->
+    <div class="dt-card">
+        <div th:replace="~{fragments/admin/form-title :: title('Registro de Nueva donación', 'Ingresá la información de la donación')}"></div>
+
+        <div class="dt-alert" th:if="${error != null}" th:text="${error}"></div>
+        <div class="dt-alert" th:if="${avisoArchivos != null}" th:text="${avisoArchivos}"></div>
+        <form th:action="@{/admin/ingresos/donacion}" th:object="${nuevaDonacion}" method="post" enctype="multipart/form-data"
+              th:attr="data-con-errores=${#fields.hasAnyErrors()}" novalidate>
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+            <div class="dt-form-error" data-error-general tabindex="-1"
+                 th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+            <!-- Sección 1: Datos Generales de la Donación -->
+            <h3 class="dt-form-section-title">Datos de la Donación</h3>
+
+            <div class="dt-form-grid mb-4">
+                <div class="dt-form-group">
+                    <label for="donante-buscar">Donante</label>
+                    <div class="dt-combobox">
+                        <input type="text" id="donante-buscar" class="dt-input dt-input-full"
+                               th:classappend="${#fields.hasErrors('donanteId')} ? 'is-invalid'"
+                               th:attr="aria-invalid=${#fields.hasErrors('donanteId')}"
+                               autocomplete="off" placeholder="Buscar por nombre o DNI…"
+                               role="combobox" aria-autocomplete="list" aria-expanded="false"
+                               aria-controls="donantes-lista" aria-describedby="donante-feedback">
+                        <ul id="donantes-lista" class="dt-combobox__lista" role="listbox" hidden></ul>
+                    </div>
+                    <input type="hidden" id="donanteId" th:field="*{donanteId}">
+                    <input type="hidden" id="donanteTexto" th:field="*{donanteTexto}">
+                    <span id="donante-feedback" class="dt-form-error" data-donante-feedback></span>
+                    <span class="dt-form-error" th:errors="*{donanteId}"></span>
+                </div>
+                <div class="dt-form-group">
+                    <label for="descripcion">Descripción general de la donación</label>
+                    <input type="text" id="descripcion" class="dt-input dt-input-full"
+                           data-obligatorio="La descripción de la donación es obligatoria"
+                           th:field="*{descripcion}" th:errorclass="is-invalid">
+                    <span class="dt-form-error" data-error-obligatorio th:errors="*{descripcion}"></span>
+                </div>
+            </div>
+
+            <!-- Sección 2: Bienes -->
+            <h3 class="dt-form-section-title">Bienes a ingresar</h3>
+            <p>Una foto opcional por bien: JPG, PNG o WEBP, hasta 8 MB. Máximo total del envío: 45 MB.</p>
+            <span class="dt-form-error" data-error-general tabindex="-1"
+                  th:if="${#fields.hasErrors('bienes')}" th:errors="*{bienes}"></span>
+
+            <div data-bienes-container>
+                <div class="dt-bien-card" data-bien th:each="bien, st : *{bienes}">
+                    <div class="dt-bien-card__header">
+                        <span class="dt-bien-card__title" data-bien-titulo th:text="'Bien ' + ${st.count}">Bien 1</span>
+                        <div class="d-flex gap-4">
+                            <button type="button" class="dt-btn-link" onclick="this.nextElementSibling.click()"
+                                    th:classappend="${#fields.hasErrors('bienes[' + st.index + '].archivoFoto')} ? 'is-invalid'"
+                                    th:attr="aria-invalid=${#fields.hasErrors('bienes[' + st.index + '].archivoFoto')}">
+                                <i class="bi bi-camera"></i> Agregar foto
+                            </button>
+                            <input type="file" th:field="*{bienes[__${st.index}__].archivoFoto}"
+                                   accept="image/jpeg,image/png,image/webp" data-foto-bien hidden>
+                            <span data-foto-nombre>Sin foto seleccionada</span>
+                            <span class="dt-form-error" th:errors="*{bienes[__${st.index}__].archivoFoto}"></span>
+                            <button type="button" class="dt-btn-link" data-quitar-bien>
+                                <i class="bi bi-trash"></i> Quitar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dt-form-error" role="alert" data-error-bien tabindex="-1"
+                         th:each="mensaje : ${#fields.errors('bienes[' + st.index + '].*')}"
+                         th:text="'Bien ' + ${st.count} + ': ' + ${mensaje}"></div>
+
+                    <div class="dt-form-grid mb-4">
+                        <div class="dt-form-group">
+                            <label>Nombre del bien</label>
+                            <input type="text" class="dt-input dt-input-full"
+                                   data-obligatorio="El nombre del bien es obligatorio"
+                                   th:field="*{bienes[__${st.index}__].nombre}" th:errorclass="is-invalid">
+                            <span class="dt-form-error" data-error-obligatorio th:errors="*{bienes[__${st.index}__].nombre}"></span>
+                        </div>
+                        <div class="dt-form-group">
+                            <label>Descripción detallada</label>
+                            <input type="text" class="dt-input dt-input-full"
+                                   data-obligatorio="La descripción es obligatoria"
+                                   th:field="*{bienes[__${st.index}__].descripcion}" th:errorclass="is-invalid">
+                            <span class="dt-form-error" data-error-obligatorio th:errors="*{bienes[__${st.index}__].descripcion}"></span>
+                        </div>
+                        <div class="dt-form-group">
+                            <label>Subcategoría</label>
+                            <select class="dt-input dt-input-full" data-subcategoria
+                                    data-obligatorio="Seleccioná una subcategoría"
+                                    th:field="*{bienes[__${st.index}__].subCategoriaId}" th:errorclass="is-invalid">
+                                <option value="" hidden>Seleccioná una opción</option>
+                                <option th:each="s : ${subcategorias}" th:value="${s.id}" th:attr="data-tipo=${s.tipo}"
+                                        th:text="${s.categoriaNombre} + ' · ' + ${s.nombre} + ' (' + ${s.unidad} + ')'">Subcategoría</option>
+                            </select>
+                            <span class="dt-form-error" data-error-obligatorio th:errors="*{bienes[__${st.index}__].subCategoriaId}"></span>
+                        </div>
+                        <div class="dt-form-group">
+                            <label>Cantidad</label>
+                            <input type="number" step="any" class="dt-input dt-input-full"
+                                   data-numero-libre data-obligatorio="La cantidad es obligatoria"
+                                   th:field="*{bienes[__${st.index}__].cantidad}" th:errorclass="is-invalid">
+                            <span class="dt-form-error" data-error-obligatorio th:errors="*{bienes[__${st.index}__].cantidad}"></span>
+                        </div>
+                    </div>
+
+                    <!-- Dimensiones y Detalles Extra -->
+                    <div class="dt-form-grid--compact">
+                        <div class="dt-form-group">
+                            <label>Peso por unidad (Kg)</label>
+                            <input type="number" step="any" class="dt-input dt-input-full"
+                                   data-numero-libre data-obligatorio="El peso es obligatorio"
+                                   th:field="*{bienes[__${st.index}__].pesoKg}" th:errorclass="is-invalid">
+                            <span class="dt-form-error" data-error-obligatorio th:errors="*{bienes[__${st.index}__].pesoKg}"></span>
+                        </div>
+                        <div class="dt-form-group">
+                            <label>Volumen por unidad (m³)</label>
+                            <input type="number" step="any" class="dt-input dt-input-full"
+                                   data-numero-libre data-obligatorio="El volumen es obligatorio"
+                                   th:field="*{bienes[__${st.index}__].volumenM3}" th:errorclass="is-invalid">
+                            <span class="dt-form-error" data-error-obligatorio th:errors="*{bienes[__${st.index}__].volumenM3}"></span>
+                        </div>
+                        <!-- Solo para PERECEDERO -->
+                        <div class="dt-form-group" data-campo="vencimiento" hidden>
+                            <label>Vencimiento</label>
+                            <input type="text" class="dt-input dt-input-full" placeholder="dd/mm/aaaa" data-fecha-libre
+                                   data-obligatorio="Indicá la fecha de vencimiento del bien"
+                                   th:field="*{bienes[__${st.index}__].fechaVencimiento}" th:errorclass="is-invalid">
+                            <span class="dt-form-error" data-error-obligatorio th:errors="*{bienes[__${st.index}__].fechaVencimiento}"></span>
+                        </div>
+                        <!-- Solo para CON_ESTADO -->
+                        <div class="dt-form-group dt-form-group--inline" data-campo="usado" hidden>
+                            <label>
+                                <input type="checkbox" th:field="*{bienes[__${st.index}__].usado}" th:errorclass="is-invalid">
+                                ¿Es artículo usado?
+                            </label>
+                            <span class="dt-form-error" th:errors="*{bienes[__${st.index}__].usado}"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <button type="button" class="dt-btn-link" data-agregar-bien>
+                    <i class="bi bi-plus-lg"></i> Agregar bien
+                </button>
+            </div>
+
+            <!-- Botón de Envío -->
+            <button type="submit" class="btn-primary btn-block">Registrar Donación y Bienes</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

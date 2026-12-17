@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Entidades beneficiarias · DonaTrack</title>
+</head>
+<body>
+<section class="dt-page">
+    <header class="dt-page__header">
+        <h1>Entidades beneficiarias</h1>
+        <p class="dt-page__subtitle">Organizaciones que participan de las donaciones.</p>
+    </header>
+
+    <div class="dt-filter-body mb-4">
+        <div class="dt-form-group dt-entidad-filtro__busqueda">
+            <input type="search" id="buscador-entidad" class="dt-input" placeholder="Buscar entidad beneficiaria..." aria-label="Buscar entidad beneficiaria">
+        </div>
+        <div class="dt-form-group dt-entidad-filtro__categoria">
+            <select id="filtro-categoria" class="dt-select-sm" aria-label="Filtrar por categoría">
+                <option value="">Todas las categorías</option>
+                <option th:each="categoria : ${categorias}" th:value="${categoria}" th:text="${categoria}">Categoría</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="dt-list-stack" id="entidades-grid">
+        <th:block th:each="entidad : ${entidades}">
+            <div th:replace="~{fragments/cards/entidad-beneficiaria-card :: entidadCard(${entidad})}"></div>
+        </th:block>
+    </div>
+
+    <p id="entidades-sin-resultados" class="dt-empty-state dt-entidades-sin-resultados" hidden>
+        No hay entidades con necesidades activas en esa categoría.
+    </p>
+
+    <p th:if="${#lists.isEmpty(entidades)}" class="dt-empty-state">
+        Todavía no hay entidades beneficiarias registradas.
+    </p>
+
+    <script th:src="@{/js/entidades-beneficiarias.js}"></script>
+</section>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="tabs(active)" class="dt-tabs">
+    <a th:href="@{/admin/ingresos/donante}" class="dt-tab"
+       th:classappend="${active == 'donante'} ? ' active' : ''">
+        <i class="bi bi-person"></i> Nuevo donante
+    </a>
+    <a th:href="@{/admin/ingresos/donacion}" class="dt-tab"
+       th:classappend="${active == 'donacion'} ? ' active' : ''">
+        <i class="bi bi-box-seam"></i> Nueva donación
+    </a>
+    <a th:href="@{/admin/ingresos/importaciones}" class="dt-tab"
+       th:classappend="${active == 'importaciones'} ? ' active' : ''">
+        <i class="bi bi-file-earmark-arrow-up"></i> Importaciones
+    </a>
+</div>
+
+</body>
+</html>

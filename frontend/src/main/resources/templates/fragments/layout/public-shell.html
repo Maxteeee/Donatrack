@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html th:fragment="shell(title, content)" xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <th:block th:replace="~{fragments/common/public-head :: publicHead}"></th:block>
+    <title th:replace="${title}">DonaTrack</title>
+</head>
+<body>
+<th:block th:replace="~{fragments/nav/navbar :: navbar}"></th:block>
+<th:block th:replace="${content}"></th:block>
+<div th:replace="~{fragments/modals/confirmar-logout :: confirmarLogout}"></div>
+<th:block th:replace="~{fragments/footer/footer :: footer}"></th:block>
+<th:block th:replace="~{fragments/common/public-scripts :: publicScripts}"></th:block>
+</body>
+</html>

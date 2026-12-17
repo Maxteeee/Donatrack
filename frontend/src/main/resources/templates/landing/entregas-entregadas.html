@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/public-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Donaciones Entregadas · DonaTrack</title>
+</head>
+<body>
+
+<section class="dt-landing-legal">
+    <div class="container">
+        <h1 class="dt-landing-legal__title">Donaciones Entregadas</h1>
+        <p class="dt-landing-legal__subtitle">Todas las donaciones que llegaron a sus destinos en toda Argentina</p>
+
+        <div class="dt-landing-entregas-grid">
+            <th:block th:each="entrega : ${entregas}">
+                <div th:replace="~{fragments/cards/entrega-card :: entregaCard(${entrega})}"></div>
+            </th:block>
+        </div>
+
+        <nav th:if="${totalPages > 1}" class="dt-landing-pagination" aria-label="Paginación">
+            <ul class="pagination justify-content-center">
+                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                    <a class="page-link" th:href="@{/entregas-entregadas(page=${currentPage - 1})}" aria-label="Anterior">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+                <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                    th:classappend="${i == currentPage} ? 'active'">
+                    <a class="page-link" th:href="@{/entregas-entregadas(page=${i})}" th:text="${i + 1}">1</a>
+                </li>
+                <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                    <a class="page-link" th:href="@{/entregas-entregadas(page=${currentPage + 1})}" aria-label="Siguiente">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</section>
+
+</body>
+</html>

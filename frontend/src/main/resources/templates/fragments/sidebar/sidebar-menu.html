@@ -1,0 +1,14 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<ul th:fragment="menu(items)" class="dt-sidebar-menu">
+    <li th:each="item : ${items}" class="dt-sidebar-menu__item"
+        th:classappend="${rutaActual != null and rutaActual.startsWith(item.url)} ? 'dt-sidebar-menu__item--active'">
+        <a th:href="@{${item.url}}" class="dt-sidebar-menu__link"
+           th:attr="aria-current=${rutaActual != null and rutaActual.startsWith(item.url)} ? 'page'">
+            <i th:class="'bi ' + ${item.icon}"></i>
+            <span th:text="${item.label}">Opción</span>
+        </a>
+    </li>
+</ul>
+</body>
+</html>

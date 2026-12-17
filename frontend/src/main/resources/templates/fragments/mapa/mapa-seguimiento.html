@@ -1,0 +1,43 @@
+<!-- Mapa de seguimiento compartido por donante, entidad beneficiaria y administrador.
+     Lo dibuja y actualiza /js/mapa-seguimiento.js a partir de ${seguimiento} / ${seguimientoJson}. -->
+<section xmlns:th="http://www.thymeleaf.org" th:fragment="mapa(baseUrl, leyendaCamiones, leyendaDestino, modo)"
+         class="dt-map">
+    <div class="dt-map__legend">
+        <span><i class="bi bi-truck" aria-hidden="true"></i> <th:block th:text="${leyendaCamiones}">Camiones</th:block></span>
+        <span><i class="bi bi-geo-alt" aria-hidden="true"></i> <th:block th:text="${leyendaDestino}">Destinos</th:block></span>
+    </div>
+    <div id="seguimiento-mapa" class="dt-map__canvas" aria-label="Mapa de camiones y destinos"
+         th:attr="data-base-url=@{${baseUrl}},data-modo=${modo}"></div>
+    <p id="seguimiento-actividad" class="dt-map__status" aria-live="polite"></p>
+    <p id="seguimiento-avisos" class="dt-map__warning" role="status" aria-live="polite"
+       th:text="${#strings.listJoin(seguimiento.avisos, ' ')}"></p>
+    <div th:if="${modo == 'admin'}" class="dt-map__flota">
+        <h2 class="dt-map__flota-title">Camiones en ruta</h2>
+        <ul id="seguimiento-flota" class="dt-map__flota-list" aria-label="Camiones en ruta y sus ubicaciones"></ul>
+    </div>
+    <noscript>Activá JavaScript para visualizar el mapa y actualizar el seguimiento.</noscript>
+    <script th:inline="javascript">
+        window.donaTrackSeguimiento = JSON.parse(/*[[${seguimientoJson}]]*/ '{}');
+    </script>
+</section>
+
+<!-- Línea de tiempo con el historial de traslados (solo donante y entidad). -->
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="historial" class="dt-timeline-section">
+    <h2 class="dt-section-title"><i class="bi bi-clock-history" aria-hidden="true"></i> Actualizaciones en tiempo real</h2>
+
+    <div id="seguimiento-timeline" class="dt-timeline">
+        <th:block th:each="evento : ${eventos}">
+            <div th:replace="~{fragments/cards/timeline-evento-card :: timelineEventoCard(${evento})}"></div>
+        </th:block>
+    </div>
+
+    <p id="seguimiento-historial-vacio" class="dt-empty-state"
+       th:hidden="${seguimiento.historial == null || !#lists.isEmpty(eventos)}">
+        Todavía no hay actualizaciones de traslado registradas.
+    </p>
+    <p id="seguimiento-historial-error" class="dt-map__warning" role="status"></p>
+    <div class="dt-timeline__pagination">
+        <button id="seguimiento-recientes" type="button" class="btn btn-outline-secondary btn-sm" hidden>Volver a recientes</button>
+        <button id="seguimiento-anteriores" type="button" class="btn btn-outline-secondary btn-sm" hidden>Ver anteriores</button>
+    </div>
+</div>

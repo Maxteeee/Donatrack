@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#importacionContent})}">
+<head><title>Seguimiento de importación · Administrador</title></head>
+<body><div id="importacionContent" class="dt-import-page">
+    <div th:replace="~{fragments/admin/page-header :: header('Seguimiento de importación', 'El avance queda guardado aunque cierres esta página')}"></div>
+    <div th:replace="~{fragments/admin/ingresos-tabs :: tabs('importaciones')}"></div>
+    <a th:href="@{/admin/ingresos/importaciones}" class="dt-import-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al historial</a>
+    <p id="errorSeguimiento" class="dt-alert dt-alert--warning" role="status" hidden>No se pudo actualizar el seguimiento. Se volverá a intentar.</p>
+    <section id="seguimientoImportaciones" th:fragment="seguimiento" th:with="i=${importacion}" th:attr="data-activa=${i.activa()},data-url=@{/admin/ingresos/importaciones/{id}/fragmento(id=${i.id})}" aria-live="polite" class="dt-card dt-import-detail">
+        <header class="dt-import-detail-header">
+            <div class="dt-import-file"><span class="dt-import-file__icon" aria-hidden="true"><i class="bi bi-filetype-csv"></i></span><div><span class="dt-import-eyebrow">Archivo importado</span><h2 th:text="${i.nombre}"></h2></div></div>
+            <span th:fragment="estado(i)" class="dt-estado dt-import-status" th:classappend="${i.estado == 'FINALIZADA' ? 'dt-estado--exito' : (i.estado == 'FALLIDA' ? 'dt-estado--fallo' : (i.estado == 'EN_PROCESO' ? 'dt-estado--progreso' : 'dt-estado--pendiente'))}">
+                <span class="dt-import-status__dot" aria-hidden="true"></span><span th:text="${i.etiquetaEstado()}"></span>
+            </span>
+        </header>
+        <div class="dt-import-detail-dates">
+            <span><i class="bi bi-calendar3" aria-hidden="true"></i> Inicio: <strong th:text="${#temporals.format(i.creadaEn.atZone(T(java.time.ZoneId).of('America/Argentina/Buenos_Aires')), 'dd/MM/yyyy HH:mm')}"></strong></span>
+            <span th:if="${i.finalizadaEn != null}">Fin: <strong th:text="${#temporals.format(i.finalizadaEn.atZone(T(java.time.ZoneId).of('America/Argentina/Buenos_Aires')), 'dd/MM/yyyy HH:mm')}"></strong></span>
+        </div>
+        <p class="dt-import-reading" th:if="${!i.lecturaTerminada and i.activa()}"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Leyendo archivo. Las cantidades corresponden a los registros leídos hasta ahora.</p>
+        <div class="dt-alert dt-alert--danger" th:if="${i.errorGeneral != null}" th:text="${i.errorGeneral}"></div>
+        <dl class="dt-import-metrics">
+            <div class="dt-import-metric dt-import-metric--success"><dt><i class="bi bi-check-circle" aria-hidden="true"></i> Donantes completos</dt><dd th:text="${i.completos}"></dd></div>
+            <div class="dt-import-metric" th:classappend="${i.errores > 0} ? 'dt-import-metric--error'"><dt><i class="bi bi-exclamation-circle" aria-hidden="true"></i> Con errores</dt><dd th:text="${i.errores}"></dd></div>
+            <div class="dt-import-metric"><dt><i class="bi bi-files" aria-hidden="true"></i> Duplicados omitidos</dt><dd th:text="${i.duplicados}"></dd></div>
+            <div class="dt-import-metric"><dt><i class="bi bi-clock" aria-hidden="true"></i> Pendientes conocidos</dt><dd th:text="${i.pendientes}"></dd></div>
+        </dl>
+        <p class="dt-import-note" th:if="${i.activa()}"><i class="bi bi-info-circle" aria-hidden="true"></i> Los pendientes incluyen los registros que esperan un reintento automático.</p>
+        <p class="dt-import-note" th:if="${i.estado == 'FALLIDA'}">La importación se detuvo. Se conservan los donantes que ya se completaron.</p>
+    </section>
+    <script th:src="@{/js/importaciones.js}" defer></script>
+</div></body></html>

@@ -1,0 +1,37 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.http.client.autoconfigure.imperative.ImperativeHttpClientAutoConfiguration
+      - org.springframework.boot.restclient.autoconfigure.RestClientAutoConfiguration
+  cloud:
+    consul:
+      enabled: false
+      config:
+        enabled: false
+      discovery:
+        enabled: false
+      service-registry:
+        enabled: false
+    service-registry:
+      auto-registration:
+        enabled: false
+
+backend:
+  base-url: http://localhost:8088/api/notificaciones
+  donaciones-url: http://localhost:8088/api/donaciones
+  autenticacion-url: http://localhost:8088/api
+  incentivos-url: http://localhost:8088/api/incentivos
+  logistica-url: http://localhost:8088/api/logistica
+
+storage:
+  minio:
+    endpoint: http://localhost:9000
+    access-key: test
+    secret-key: test-secret
+    bucket: test-bucket
+
+app:
+  auth:
+    internal-token: auth-internal-test-secret
+  usuarios:
+    password-inicial: Donatrack2026

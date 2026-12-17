@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Sección repetible de representantes (donante jurídico y entidad beneficiaria). -->
+<th:block th:fragment="representantesSection(reps)">
+    <div class="dt-form-section-title">Representantes</div>
+
+    <div class="dt-auth-representantes" data-representantes-container>
+        <th:block th:each="rep, repStat : ${reps}">
+            <div th:replace="~{fragments/auth/representante-card :: representanteCard(${repStat.index})}"></div>
+        </th:block>
+    </div>
+
+    <button type="button" class="dt-auth-btn-add" data-add-representante>
+        <i class="bi bi-plus-lg"></i> Agregar representante
+    </button>
+</th:block>
+
+</body>
+</html>

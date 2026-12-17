@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Incentivos y logros · DonaTrack</title>
+</head>
+<body>
+<section class="dt-page">
+    <header class="dt-page__header">
+        <h1>Incentivos y logros</h1>
+        <p class="dt-page__subtitle">Completa misiones y gana insignias por tus contribuciones.</p>
+    </header>
+
+    <p class="dt-empty-state" th:if="${sinPerfilIncentivos}">
+        <i class="bi bi-info-circle"></i>
+        Tu perfil de incentivos todavía no está disponible.
+    </p>
+
+    <div class="dt-resumen-incentivos mb-4">
+        <div class="dt-resumen-incentivos__categoria" th:if="${resumenIncentivos.categoria != null}">
+            <i class="bi bi-person-badge"></i>
+            <div>
+                <span class="dt-resumen-incentivos__label">Tu categoría</span>
+                <span class="dt-resumen-incentivos__value" th:text="${resumenIncentivos.categoria}">Colaborador</span>
+            </div>
+        </div>
+        <div class="dt-resumen-incentivos__insignias">
+            <i class="bi bi-award"></i>
+            <div>
+                <span class="dt-resumen-incentivos__label">Insignias ganadas</span>
+                <span class="dt-resumen-incentivos__value"
+                      th:text="${resumenIncentivos.insigniasGanadas} + ' de ' + ${resumenIncentivos.insigniasTotales}">0 de 0</span>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="dt-section-title"><i class="bi bi-flag"></i> Misiones</h2>
+    <div class="dt-stack-grid mb-4">
+        <th:block th:each="mision : ${resumenIncentivos.misiones}">
+            <div th:replace="~{fragments/cards/mision-card :: misionCard(${mision})}"></div>
+        </th:block>
+        <p th:if="${#lists.isEmpty(resumenIncentivos.misiones)}" class="dt-empty-state">
+            No tenés misiones por el momento.
+        </p>
+    </div>
+
+    <h2 class="dt-section-title"><i class="bi bi-award"></i> Insignias</h2>
+    <div class="dt-insignias-grid">
+        <th:block th:each="insignia : ${resumenIncentivos.insignias}">
+            <div th:replace="~{fragments/cards/insignia-card :: insigniaCard(${insignia})}"></div>
+        </th:block>
+        <p th:if="${#lists.isEmpty(resumenIncentivos.insignias)}" class="dt-empty-state">
+            No hay insignias por el momento.
+        </p>
+    </div>
+</section>
+</body>
+</html>

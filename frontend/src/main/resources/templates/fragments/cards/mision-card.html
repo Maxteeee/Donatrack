@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="misionCard(mision)" class="dt-card dt-mision-card">
+    <div class="dt-mision-card__header">
+        <h3 class="dt-mision-card__nombre" th:text="${mision.nombre}">Nombre</h3>
+        <span th:replace="~{fragments/ui/estado :: badge(${@estados.mision(mision)})}"></span>
+    </div>
+    <p class="dt-mision-card__descripcion" th:text="${mision.descripcion}">Descripción</p>
+    <p class="dt-mision-card__recompensa">
+        <i class="bi bi-graph-up-arrow"></i>
+        Recompensa: <span th:text="${mision.insigniaRecompensa}">Insignia</span>
+    </p>
+    <div th:replace="~{fragments/ui/progress-bar :: progressBar(${mision.cantidadActual}, ${mision.cantidadObjetivo})}"></div>
+</div>
+
+</body>
+</html>

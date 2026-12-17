@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title th:text="${entidad.razonSocial} + ' · DonaTrack'">Entidad beneficiaria · DonaTrack</title>
+</head>
+<body>
+<section class="dt-page">
+    <a class="dt-entidad-detalle__volver" th:href="@{/donante/entidades-beneficiarias}">
+        <i class="bi bi-arrow-left"></i> Volver a entidades beneficiarias
+    </a>
+
+    <header class="dt-page__header">
+        <h1 th:text="${entidad.razonSocial}">Entidad beneficiaria</h1>
+        <p class="dt-page__subtitle">Necesidades activas agrupadas por categoría.</p>
+    </header>
+
+    <div class="dt-card dt-entidad-detalle__resumen">
+        <div th:replace="~{fragments/ui/icon-stat :: iconStat('bi-graph-up-arrow', 'Donaciones totales', ${entidad.donacionesTotales})}"></div>
+        <div th:replace="~{fragments/ui/icon-stat :: iconStat('bi-list-check', 'Necesidades activas', ${#lists.size(entidad.necesidadesActivas)})}"></div>
+    </div>
+
+    <p th:if="${#maps.isEmpty(necesidadesPorCategoria)}" class="dt-empty-state">
+        Esta entidad no tiene ninguna necesidad activa.
+    </p>
+
+    <div th:each="grupo : ${necesidadesPorCategoria}" class="dt-entidad-detalle__grupo">
+        <h2 class="dt-section-title" th:text="${grupo.key}">Categoría</h2>
+        <div class="dt-card-grid">
+            <article th:each="necesidad : ${grupo.value}" class="dt-card dt-entidad-detalle__necesidad">
+                <p class="dt-entidad-detalle__subcategoria" th:text="${necesidad.subcategoria}">Subcategoría</p>
+                <h3 th:text="${necesidad.descripcion}">Descripción de la necesidad</h3>
+            </article>
+        </div>
+    </div>
+</section>
+</body>
+</html>

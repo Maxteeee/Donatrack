@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#pageContent})}">
+<head>
+    <title>Notificaciones · Entidad Beneficiaria</title>
+</head>
+<body>
+
+<div id="pageContent">
+    <div class="dt-page__header">
+        <h1>Notificaciones</h1>
+        <p class="dt-page__subtitle">Mantenete al día con tus donaciones</p>
+    </div>
+
+    <div th:replace="~{fragments/entidad/feedback :: feedback}"></div>
+
+    <div class="eb-notif-banner" th:if="${noLeidas > 0}">
+        <div class="eb-notif-banner__info">
+            <i class="bi bi-bell eb-notif-banner__icon" aria-hidden="true"></i>
+            <div>
+                <p class="eb-notif-banner__title"
+                   th:text="'Tenés ' + ${noLeidas} + (${noLeidas == 1} ? ' notificación sin leer' : ' notificaciones sin leer')">Tenés notificaciones sin leer</p>
+                <p class="eb-notif-banner__hint">Últimas actualizaciones de tus actividades</p>
+            </div>
+        </div>
+        <form th:action="@{/entidad-beneficiaria/notificaciones/leidas}" method="post">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+            <button type="submit" class="eb-btn-outline">Marcar todas como leídas</button>
+        </form>
+    </div>
+
+    <th:block th:each="notificacion : ${notificaciones}">
+        <div th:replace="~{fragments/cards/notificacion-card :: notificacionCard(${notificacion})}"></div>
+    </th:block>
+
+    <p th:if="${#lists.isEmpty(notificaciones) and sinDatos != true}" class="dt-empty-state">
+        No tenés notificaciones nuevas.
+    </p>
+</div>
+
+</body>
+</html>

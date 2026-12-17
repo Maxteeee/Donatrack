@@ -1,0 +1,12 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Ítem de línea de tiempo para el seguimiento de entregas (portal Donante). -->
+<div th:fragment="timelineEventoCard(evento)" class="dt-timeline__item">
+    <div class="dt-timeline__dot"></div>
+    <div class="dt-timeline__content">
+        <span class="dt-timeline__time" th:text="${evento.hora}">Hora</span>
+        <p class="dt-timeline__text" th:text="${evento.descripcion}">Descripción</p>
+    </div>
+</div>
+</body>
+</html>

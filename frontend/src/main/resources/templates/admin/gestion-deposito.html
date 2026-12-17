@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#adminDepositoContent})}">
+<head>
+    <title>Gestión de depósito · Administrador</title>
+</head>
+<body>
+
+<div id="adminDepositoContent">
+    <!-- Encabezado de la página -->
+    <div th:replace="~{fragments/admin/page-header :: header('Gestión de depósito', 'Administrá las donaciones almacenadas y asigná beneficiarios')}"></div>
+
+    <!-- Feedback de asignacion -->
+    <div class="dt-alert dt-alert--success" th:if="${mensajeExito != null}">
+        <i class="bi bi-check-circle"></i>
+        <span th:text="${mensajeExito}">Mensaje de éxito</span>
+    </div>
+    <div class="dt-alert dt-alert--danger" th:if="${mensajeError != null}">
+        <i class="bi bi-exclamation-circle"></i>
+        <span th:text="${mensajeError}">Mensaje de error</span>
+    </div>
+
+    <div class="dt-alert dt-alert--danger" role="alert" th:if="${errorLectura != null}">
+        <span th:text="${errorLectura}">No se pudo cargar el listado.</span>
+    </div>
+
+    <!-- Sección de Filtros -->
+    <form method="get" th:action="@{/admin/deposito}" class="dt-card dt-filter-card mb-4">
+        <div class="dt-filter-header">
+            <i class="bi bi-funnel"></i> Filtros
+        </div>
+        <div class="dt-filter-body">
+            <div class="dt-form-group">
+                <label for="filtroFecha">Fecha de vencimiento</label>
+                <input type="text" id="filtroFecha" name="fechaVencimiento" class="dt-input"
+                       placeholder="dd/mm/aaaa" onchange="this.form.submit()"
+                       th:value="${#temporals.format(filtroFecha, 'dd/MM/yyyy')}">
+            </div>
+            <div class="dt-form-group">
+                <label for="filtroEstado">Estado</label>
+                <select id="filtroEstado" name="estado" class="dt-input" onchange="this.form.submit()">
+                    <option value="">Todos</option>
+                    <option value="Deposito" th:selected="${filtroEstado == 'Deposito'}" th:text="${@estados.donacion('Deposito').etiqueta}">Estado</option>
+                    <option value="Asignada" th:selected="${filtroEstado == 'Asignada'}" th:text="${@estados.donacion('Asignada').etiqueta}">Estado</option>
+                    <option value="ListaParaEntregar" th:selected="${filtroEstado == 'ListaParaEntregar'}" th:text="${@estados.donacion('ListaParaEntregar').etiqueta}">Estado</option>
+                    <option value="EnTraslado" th:selected="${filtroEstado == 'EnTraslado'}" th:text="${@estados.donacion('EnTraslado').etiqueta}">Estado</option>
+                    <option value="Entregada" th:selected="${filtroEstado == 'Entregada'}" th:text="${@estados.donacion('Entregada').etiqueta}">Estado</option>
+                    <option value="EntregaFallida" th:selected="${filtroEstado == 'EntregaFallida'}" th:text="${@estados.donacion('EntregaFallida').etiqueta}">Estado</option>
+                    <option value="Vencida" th:selected="${filtroEstado == 'Vencida'}" th:text="${@estados.donacion('Vencida').etiqueta}">Estado</option>
+                </select>
+            </div>
+            <div class="dt-form-group dt-filter-actions">
+                <a th:href="@{/admin/deposito}" class="btn-outline-primary">Limpiar</a>
+            </div>
+        </div>
+    </form>
+
+    <!-- Sección de la Tabla -->
+    <div class="dt-card dt-table-container p-0">
+        <div class="table-responsive">
+            <table class="dt-table dt-deposito-table dt-table--stack">
+                <caption class="visually-hidden">Donaciones en el circuito de depósito</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Donación</th>
+                    <th scope="col">Artículo</th>
+                    <th scope="col">Vencimiento</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Asignación final</th>
+                    <th scope="col">Destacada</th>
+                </tr>
+                </thead>
+                <tbody>
+                <th:block th:each="donacion : ${donaciones}">
+                <tr>
+                    <td data-label="Donación">
+                        <div class="dt-don">
+                            <span class="dt-don__donante" th:text="${donacion.donante}">Donante</span>
+                            <span class="dt-don__id" th:text="'DON-' + ${#numbers.formatInteger(donacion.id, 3)}">DON-001</span>
+                        </div>
+                    </td>
+                    <td data-label="Artículo" th:text="${donacion.cantidad == null} ? ${donacion.articulo + ' (Cantidad desconocida)'} : ${donacion.articulo + ' (x' + #numbers.formatDecimal(donacion.cantidad, 1, 'DEFAULT', 2, 'DEFAULT') + ')'}">Artículo</td>
+                    <td data-label="Vencimiento">
+                        <div class="dt-venc">
+                        <span class="dt-venc__fecha" th:text="${donacion.vencimiento != null} ? ${#temporals.format(donacion.vencimiento, 'dd/MM/yyyy')} : 'Sin vencimiento'">-</span>
+                        <!-- solo en deposito y sin entidad asignada se puede marcar como vencida -->
+                        <form th:if="${donacion.estado == 'Deposito' and donacion.entidadAsignadaId == null}" method="post"
+                              th:action="@{/admin/deposito/{id}/vencida(id=${donacion.id})}"
+                              onsubmit="return confirm('¿Marcar esta donación como vencida? Podés restaurarla después si fue un error.');">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                            <input type="hidden" name="estado" th:value="${filtroEstado}">
+                            <input type="hidden" name="fechaVencimiento" th:value="${#temporals.format(filtroFecha, 'dd/MM/yyyy')}">
+                            <button type="submit" class="dt-btn-link">Marcar como vencida</button>
+                        </form>
+                        <!-- vuelve al estado en el que estaba antes de vencerse -->
+                        <form th:if="${donacion.estado == 'Vencida'}" method="post"
+                              th:action="@{/admin/deposito/{id}/restaurar(id=${donacion.id})}">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                            <input type="hidden" name="estado" th:value="${filtroEstado}">
+                            <input type="hidden" name="fechaVencimiento" th:value="${#temporals.format(filtroFecha, 'dd/MM/yyyy')}">
+                            <button type="submit" class="dt-btn-link">Restaurar</button>
+                        </form>
+                        </div>
+                    </td>
+                    <td data-label="Estado">
+                        <span th:replace="~{fragments/ui/estado :: badge(${@estados.donacion(donacion.estado)})}"></span>
+                    </td>
+                    <td data-label="Asignación final">
+                        <!-- sin ruta planificada (osea en deposito o asignada) la entidad se puede elegir o cambiar (tmb si es entrega fallida) -->
+                        <form th:if="${(donacion.estado == 'Deposito' or donacion.estado == 'Asignada') and (!#lists.isEmpty(donacion.candidatos) or !#maps.isEmpty(donacion.rankings))}"
+                              method="post" th:action="@{/admin/deposito/{id}/asignacion(id=${donacion.id})}" class="dt-inline-form">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                            <input type="hidden" name="estado" th:value="${filtroEstado}">
+                            <input type="hidden" name="fechaVencimiento" th:value="${#temporals.format(filtroFecha, 'dd/MM/yyyy')}">
+                            <select name="destino" class="dt-select-sm" required
+                                    th:aria-label="'Entidad para la donación ' + ${donacion.id}">
+                                <option value="" disabled th:selected="${donacion.entidadAsignadaId == null}">Seleccioná una opción</option>
+                                <!-- coincidencias entre el top de ambos algoritmos -->
+                                <th:block th:unless="${#lists.isEmpty(donacion.candidatos)}">
+                                    <option th:each="c : ${donacion.candidatos}"
+                                            th:value="${c.entidadId + ':' + c.necesidadId}"
+                                            th:selected="${c.entidadId == donacion.entidadAsignadaId}"
+                                            th:text="${c.entidad}">Entidad</option>
+                                </th:block>
+                                <!-- sin coincidencias (el top de cada algoritmo por separado) -->
+                                <th:block th:if="${#lists.isEmpty(donacion.candidatos)}">
+                                    <optgroup th:each="r : ${donacion.rankings}" th:label="'Sin coincidencias · ' + ${r.key}">
+                                        <option th:each="c : ${r.value}"
+                                                th:value="${c.entidadId + ':' + c.necesidadId}"
+                                                th:selected="${c.entidadId == donacion.entidadAsignadaId}"
+                                                th:text="${c.entidad}">Entidad</option>
+                                    </optgroup>
+                                </th:block>
+                            </select>
+                            <button type="submit" class="btn-outline-primary">Guardar</button>
+                        </form>
+                        <span th:if="${(donacion.estado == 'Deposito' or donacion.estado == 'Asignada') and #lists.isEmpty(donacion.candidatos) and #maps.isEmpty(donacion.rankings)}"
+                              class="dt-text-muted">Sin propuesta vigente</span>
+
+                        <!-- con ruta planificada o ya finalizada la asignacion queda bloqueada -->
+                        <span th:if="${donacion.estado != 'Deposito' and donacion.estado != 'Asignada'}"
+                              th:text="${donacion.entidadAsignada != null} ? ${donacion.entidadAsignada} : '-'">Entidad</span>
+                    </td>
+                    <td data-label="Destacada">
+                        <form th:if="${donacion.esDestacada or donacion.motivoNoDestacable() == null}" method="post"
+                              th:action="@{/admin/deposito/{id}/destacada(id=${donacion.id})}">
+                            <th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                            <input type="hidden" name="esDestacada" th:value="${!donacion.esDestacada}">
+                            <input type="hidden" name="estado" th:value="${filtroEstado}">
+                            <input type="hidden" name="fechaVencimiento" th:value="${#temporals.format(filtroFecha, 'dd/MM/yyyy')}">
+                            <button type="submit" class="dt-btn-link"
+                                    th:aria-label="${(donacion.esDestacada ? 'Quitar destacada: ' : 'Destacar: ') + donacion.articulo + ', DON-' + donacion.id}">
+                                <i th:class="${donacion.esDestacada ? 'bi bi-star-fill' : 'bi bi-star'}" aria-hidden="true"></i>
+                                <span th:text="${donacion.esDestacada ? 'Quitar destacada' : 'Destacar'}">Destacar</span>
+                            </button>
+                        </form>
+                        <span th:unless="${donacion.esDestacada or donacion.motivoNoDestacable() == null}"
+                              th:text="${donacion.motivoNoDestacable()}" class="dt-text-muted"></span>
+                    </td>
+                </tr>
+                <tr th:if="${donacion.estado == 'Deposito'}" class="dt-deposito-ranking-row">
+                    <td colspan="6" data-label="Rankings de asignación">
+                        <div class="dt-deposito-ranking-header">Rankings generados por matchmaking</div>
+                        <div th:if="${!#maps.isEmpty(donacion.rankings)}" class="dt-deposito-rankings">
+                            <section th:each="ranking : ${donacion.rankings}" class="dt-deposito-ranking">
+                                <h3 th:text="${ranking.key}">Algoritmo</h3>
+                                <ol>
+                                    <li th:each="candidato : ${ranking.value}"
+                                        th:text="${candidato.entidad}">Entidad</li>
+                                </ol>
+                            </section>
+                        </div>
+                        <span th:if="${#maps.isEmpty(donacion.rankings)}" class="dt-text-muted">Sin ranking vigente</span>
+                    </td>
+                </tr>
+                </th:block>
+                </tbody>
+            </table>
+        </div>
+        <p th:if="${errorLectura == null and #lists.isEmpty(donaciones)}" class="dt-empty-state">
+            No hay donaciones que coincidan con los filtros.
+        </p>
+    </div>
+    <a th:if="${errorLectura == null and urlSiguiente != null}" th:href="@{${urlSiguiente}}"
+       class="btn-outline-primary" rel="next">Siguiente</a>
+</div>
+
+</body>
+</html>

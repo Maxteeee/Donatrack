@@ -1,0 +1,511 @@
+/* ============================================================
+   Auth Pages (login y registros) — DonaTrack
+   Prefijo BEM: dt-auth-
+   ============================================================ */
+
+/* ---------- Página ---------- */
+
+.dt-auth-page {
+    background: linear-gradient(135deg, var(--dt-primary-light) 0%, var(--dt-bg) 60%);
+    padding: 64px 0;
+    min-height: calc(100vh - 62px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dt-auth-page > .container {
+    width: 100%;
+}
+
+@media (max-width: 767.98px) {
+    .dt-auth-page {
+        padding: 32px 0 48px;
+    }
+}
+
+/* ---------- Card contenedora ---------- */
+
+.dt-auth-card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-lg);
+    box-shadow: var(--dt-shadow-sm);
+    padding: 48px;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.dt-auth-card .dt-form-grid {
+    gap: 28px 32px;
+    margin-bottom: 32px;
+}
+
+.dt-auth-card .dt-form-group {
+    gap: 8px;
+}
+
+.dt-auth-card--compact {
+    max-width: 480px;
+}
+
+.dt-auth-card--compact .dt-form-grid {
+    grid-template-columns: 1fr;
+}
+
+@media (max-width: 767.98px) {
+    .dt-auth-card {
+        padding: 24px 20px;
+    }
+}
+
+/* ---------- Encabezado ---------- */
+
+.dt-auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.dt-auth-header__title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--dt-text-primary);
+    margin-bottom: 8px;
+}
+
+.dt-auth-header__title span {
+    color: var(--dt-primary-dark);
+}
+
+.dt-auth-header__subtitle {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--dt-primary-dark);
+    margin: 0 0 4px;
+}
+
+.dt-auth-header__guide {
+    font-size: .92rem;
+    color: var(--dt-text-secondary);
+    margin: 0;
+}
+
+.dt-auth-header__hint {
+    font-size: .8rem;
+    color: var(--dt-text-muted);
+    margin: 8px 0 0;
+}
+
+.dt-auth-required {
+    color: var(--dt-danger);
+    font-weight: 700;
+}
+
+/* ---------- Labels y errores ---------- */
+
+/* Evita que el min-content de un campo (min-width de .dt-input) agrande
+   una columna del grid y colapse la columna par */
+.dt-auth-card .dt-form-grid > * {
+    min-width: 0;
+}
+
+/* Fila que ocupa todo el ancho del grid (ej: terna edad/género/tipo doc) */
+.dt-auth-card .dt-form-grid .dt-span-full {
+    grid-column: 1 / -1;
+}
+
+.dt-auth-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+}
+
+.dt-auth-error {
+    color: var(--dt-danger);
+    font-size: .78rem;
+    line-height: 1.35;
+}
+
+.dt-auth-error:not(:empty)::before {
+    content: "\26A0 ";
+}
+
+.dt-input.is-invalid {
+    border-color: var(--dt-danger);
+}
+
+/* ---------- Alertas ---------- */
+
+.dt-auth-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-radius: var(--dt-radius-sm);
+    padding: 12px 16px;
+    font-size: .9rem;
+    margin-bottom: 20px;
+}
+
+.dt-auth-alert__list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.dt-auth-alert--danger {
+    background: #FBE8E5;
+    color: #B5453A;
+    border: 1px solid #F3CDC7;
+}
+
+.dt-auth-alert--success {
+    background: var(--dt-primary-light);
+    color: var(--dt-primary-dark);
+    border: 1px solid #CDEEDC;
+}
+
+.dt-auth-alert--warning {
+    background: var(--dt-status-pending-bg);
+    color: var(--dt-status-pending-text);
+    border: 1px solid #F1DDB0;
+}
+
+/* ---------- Login ---------- */
+
+.dt-auth-login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 4px 0 28px;
+}
+
+.dt-auth-login-options__check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.dt-auth-login-options__check label {
+    margin: 0;
+    font-size: .88rem;
+    color: var(--dt-text-secondary);
+    cursor: pointer;
+}
+
+.dt-auth-forgot-link {
+    font-size: .88rem;
+    color: var(--dt-primary-dark);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.dt-auth-forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Acciones ---------- */
+
+.dt-auth-actions {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.dt-auth-footer-link {
+    margin: 16px 0 0;
+    font-size: .9rem;
+    color: var(--dt-text-secondary);
+}
+
+.dt-auth-footer-link a {
+    color: var(--dt-primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dt-auth-footer-link a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Selector de tipo de cuenta ---------- */
+
+.dt-auth-page--selector .dt-auth-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto 8px;
+}
+
+.dt-auth-type-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    box-shadow: var(--dt-shadow-sm);
+    padding: 32px 24px;
+    text-decoration: none;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.dt-auth-type-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--dt-primary);
+    box-shadow: 0 6px 16px rgba(111, 207, 151, .25);
+}
+
+.dt-auth-type-card__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--dt-radius-md);
+    background: var(--dt-primary-light);
+    color: var(--dt-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+.dt-auth-type-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dt-text-primary);
+    margin: 0;
+}
+
+.dt-auth-type-card__text {
+    font-size: .85rem;
+    color: var(--dt-text-secondary);
+    margin: 0;
+    flex: 1;
+}
+
+.dt-auth-type-card__cta {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--dt-primary-dark);
+}
+
+/* ---------- Representantes ---------- */
+
+.dt-auth-representantes {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.dt-auth-representante {
+    background: var(--dt-bg);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 20px;
+}
+
+.dt-auth-representante__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.dt-auth-representante__title {
+    font-size: .92rem;
+    font-weight: 700;
+    color: var(--dt-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dt-auth-btn-add,
+.dt-auth-btn-remove {
+    border: none;
+    cursor: pointer;
+    font-family: var(--dt-font-family);
+    transition: background .15s ease, color .15s ease;
+}
+
+.dt-auth-btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--dt-primary-light);
+    color: var(--dt-primary-dark);
+    font-size: .88rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.dt-auth-btn-add:hover {
+    background: var(--dt-primary);
+    color: var(--dt-primary-contrast);
+}
+
+.dt-auth-btn-remove {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--dt-danger);
+    font-size: .82rem;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: var(--dt-radius-sm);
+}
+
+.dt-auth-btn-remove:hover {
+    background: #FBE8E5;
+}
+
+.dt-auth-btn-remove:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.dt-auth-btn-remove:disabled:hover {
+    background: transparent;
+}
+
+.dt-auth-btn-remove--row {
+    padding: 8px 10px;
+    flex-shrink: 0;
+}
+
+/* ---------- Medios de contacto ---------- */
+
+.dt-auth-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dt-auth-contact-row {
+    display: grid;
+    grid-template-columns: 220px 1fr auto;
+    gap: 10px;
+    align-items: start;
+}
+
+.dt-auth-contact-row__tipo,
+.dt-auth-contact-row__valor {
+    min-width: 0;
+    width: 100%;
+}
+
+@media (max-width: 575.98px) {
+    .dt-auth-contact-row {
+        grid-template-columns: 1fr auto;
+    }
+
+    .dt-auth-contact-row__tipo {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------- Volver al inicio ---------- */
+
+.dt-auth-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 720px;
+    margin: 0 auto 16px;
+    padding: 4px 0;
+    color: var(--dt-text-secondary);
+    font-size: .92rem;
+    text-decoration: none;
+}
+
+.dt-auth-page > .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dt-auth-page > .container > .dt-auth-card {
+    width: 100%;
+}
+
+.dt-auth-page > .container > .dt-auth-back {
+    align-self: center;
+    width: 100%;
+    max-width: 720px;
+}
+
+.dt-auth-page--selector > .container > .dt-auth-back {
+    max-width: 900px;
+}
+
+.dt-auth-back:hover {
+    color: var(--dt-primary-dark);
+    text-decoration: underline;
+}
+
+.dt-auth-back:focus-visible {
+    outline: 2px solid var(--dt-sidebar-active-text);
+    outline-offset: 2px;
+}
+
+.dt-auth-page--selector > .container > .dt-auth-selector {
+    width: 100%;
+}
+
+.dt-auth-card [data-add-contacto] {
+    margin-top: 12px;
+}
+
+/* --- Toggle mostrar/ocultar contrasenia --- */
+.dt-input-with-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.dt-input-with-toggle__input {
+    width: 100%;
+    padding-right: 2.5rem;
+}
+
+.dt-btn-toggle-pass {
+    position: absolute;
+    right: .4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #6c757d;
+    padding: .25rem .4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dt-btn-toggle-pass:hover,
+.dt-btn-toggle-pass:focus {
+    color: #495057;
+}
+
+.dt-btn-toggle-pass:focus-visible {
+    outline: 2px solid rgba(13, 110, 253, .4);
+    outline-offset: 1px;
+    border-radius: .25rem;
+}
+
+.dt-btn-toggle-pass i {
+    font-size: 1.1rem;
+}
+

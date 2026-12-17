@@ -1,0 +1,93 @@
+server:
+  port: 8084
+  shutdown: graceful
+  tomcat:
+    # Si una foto supera el límite de subida, Tomcat termina de recibir el pedido en vez de cortar la
+    # conexión; si no, el navegador muestra un error de red en lugar del aviso.
+    max-swallow-size: 128MB
+
+spring:
+  application:
+    name: frontend
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.http.client.autoconfigure.imperative.ImperativeHttpClientAutoConfiguration
+      - org.springframework.boot.restclient.autoconfigure.RestClientAutoConfiguration
+  thymeleaf:
+    cache: false
+  main:
+    banner-mode: "off"
+    log-startup-info: false
+    allow-bean-definition-overriding: true
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        enabled: ${CONSUL_DISCOVERY_ENABLED:false}
+        fail-fast: false
+        prefer-ip-address: true
+        query-passing: true
+        deregister: true
+        instance-id: ${spring.application.name}:${server.port}
+        health-check-path: /actuator/health/liveness
+        health-check-interval: 10s
+        health-check-timeout: 3s
+        health-check-critical-timeout: 1m
+        order: 0
+      service-registry:
+        enabled: ${CONSUL_SERVICE_REGISTRY_ENABLED:false}
+    discovery:
+      client:
+        simple:
+          order: 100
+    inetutils:
+      preferred-networks: ${CONSUL_PREFERRED_NETWORKS:172.30}
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+storage:
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:donatrack-local}
+    secret-key: ${MINIO_SECRET_KEY:donatrack-local-secret}
+    bucket: ${MINIO_BUCKET:donatrack-imagenes}
+
+backend:
+  base-url: ${BACKEND_NOTIFICACIONES_URL:http://localhost:8088/api/notificaciones}
+  donaciones-url: ${BACKEND_DONACIONES_URL:http://localhost:8088/api/donaciones}
+  autenticacion-url: ${BACKEND_AUTENTICACION_URL:http://localhost:8088/api}
+  incentivos-url: ${BACKEND_INCENTIVOS_URL:http://localhost:8088/api/incentivos}
+  logistica-url: ${BACKEND_LOGISTICA_URL:http://localhost:8088/api/logistica}
+
+# Token interno compartido con el resto de los servicios: el registro público lo usa para dar de
+# alta el perfil en donaciones (el usuario todavía no tiene JWT) y para dar de baja la cuenta de
+# autenticación si el alta del perfil falla.
+app:
+  auth:
+    internal-token: ${INTERNAL_TOKEN:auth-internal-dev-secret-cambiar-en-produccion}
+  usuarios:
+    # Contraseña inicial de las cuentas que crea el administrador (formulario e importación por CSV)
+    password-inicial: ${PASSWORD_INICIAL:Donatrack2026}
+
+logging:
+  level:
+    root: WARN
+    ar.edu.utn.frba.ddsi: ${APP_LOG_LEVEL:INFO}
+    org.springframework.boot.security.autoconfigure: ERROR
+
+# El liveness usa el mismo puerto HTTP y solo el estado interno de la aplicación.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+      show-details: never
+      show-components: never

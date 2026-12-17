@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/public-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Registrarse · DonaTrack</title>
+</head>
+<body>
+
+<section class="dt-auth-page dt-auth-page--selector">
+    <div class="container">
+            <th:block th:replace="~{fragments/auth/head :: authHead}"></th:block>
+            <th:block th:replace="~{fragments/auth/back-link :: backLink}"></th:block>
+        <div class="dt-auth-header">
+            <h1 class="dt-auth-header__title">Dona<span>Track</span></h1>
+            <p class="dt-auth-header__subtitle">Creá tu cuenta</p>
+            <p class="dt-auth-header__guide">Elegí el tipo de cuenta que querés registrar</p>
+        </div>
+
+        <div class="dt-auth-selector">
+            <a th:href="@{/registro/donante-humano}" class="dt-auth-type-card">
+                <span class="dt-auth-type-card__icon"><i class="bi bi-person"></i></span>
+                <h2 class="dt-auth-type-card__title">Donante humano</h2>
+                <p class="dt-auth-type-card__text">Para personas que quieren donar y seguir el impacto de sus aportes.</p>
+                <span class="dt-auth-type-card__cta">Registrarme <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a th:href="@{/registro/donante-juridico}" class="dt-auth-type-card">
+                <span class="dt-auth-type-card__icon"><i class="bi bi-building"></i></span>
+                <h2 class="dt-auth-type-card__title">Donante jurídico</h2>
+                <p class="dt-auth-type-card__text">Para empresas y organizaciones que realizan donaciones.</p>
+                <span class="dt-auth-type-card__cta">Registrarme <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a th:href="@{/registro/entidad-beneficiaria}" class="dt-auth-type-card">
+                <span class="dt-auth-type-card__icon"><i class="bi bi-clipboard-heart"></i></span>
+                <h2 class="dt-auth-type-card__title">Entidad beneficiaria</h2>
+                <p class="dt-auth-type-card__text">Para entidades que reciben las donaciones de la comunidad.</p>
+                <span class="dt-auth-type-card__cta">Registrarme <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <p class="dt-auth-footer-link">
+            ¿Ya tienes cuenta? <a th:href="@{/login}">Iniciar sesión</a>
+        </p>
+    </div>
+</section>
+
+</body>
+</html>

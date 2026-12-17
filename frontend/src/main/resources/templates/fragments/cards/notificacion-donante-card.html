@@ -1,0 +1,17 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Tarjeta de notificación para el portal Donante (requerimiento UI/UX #8). -->
+<div th:fragment="notificacionDonanteCard(notificacion)"
+     class="dt-notif-card">
+    <span th:replace="~{fragments/ui/estado :: evento(${notificacion.tipo})}"></span>
+    <div class="dt-notif-card__content">
+        <div class="dt-notif-card__title-row">
+            <h3 class="dt-notif-card__title" th:text="${notificacion.titulo}">Título</h3>
+            <th:block th:replace="~{fragments/ui/estado :: lectura(${notificacion.leida})}"></th:block>
+        </div>
+        <p class="dt-notif-card__text" th:text="${notificacion.texto}">Texto</p>
+        <span class="dt-notif-card__date" th:text="${notificacion.fecha}">Fecha</span>
+    </div>
+</div>
+</body>
+</html>

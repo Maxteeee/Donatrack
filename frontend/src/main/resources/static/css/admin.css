@@ -1,0 +1,730 @@
+/* feedback tras acción */
+.dt-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-radius: var(--dt-radius-sm);
+    padding: 12px 16px;
+    font-size: .9rem;
+    margin-bottom: 20px;
+}
+
+.dt-alert--success {
+    background: var(--dt-primary-light);
+    color: var(--dt-primary-dark);
+    border: 1px solid #CDEEDC;
+}
+
+/* Credenciales generadas en el alta de un donante: se muestran una sola vez. */
+.dt-alert--warning {
+    background: #FDF3DC;
+    color: #8A6D1D;
+    border: 1px solid #F0DFB4;
+}
+
+.dt-alert__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dt-alert__body .dt-input {
+    background: #fff;
+}
+
+.dt-form-panel {
+    width: 100%;
+}
+
+.dt-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    /* wrap so a full-width control (e.g. .dt-input at <=480px) doesn't fight a sibling label for row width */
+    flex-wrap: wrap;
+}
+
+.dt-form-error {
+    display: block;
+    color: var(--dt-danger);
+    font-size: .8rem;
+    margin-top: 4px;
+}
+
+.dt-table--center th,
+.dt-table--center td {
+    text-align: center;
+}
+
+.dt-filter-header {
+    color: var(--dt-primary-dark);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Grilla compacta para campos chicos (peso, volumen, vencimiento, checkbox) */
+.dt-form-grid--compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dt-form-grid__full {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 480px) {
+    .dt-form-grid--compact {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ADMIN - Ranking */
+
+.dt-ranking-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.dt-ranking-card__posicion {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--dt-primary-dark);
+}
+
+.dt-ranking-card__nombre {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dt-text-primary);
+}
+
+.dt-ranking-card__misiones {
+    margin: 0;
+    font-size: .85rem;
+    color: var(--dt-text-secondary);
+}
+
+.dt-ranking-top3 {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+/* ADMIN - Logística */
+
+.dt-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.dt-metric-card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-lg);
+    padding: 20px;
+    box-shadow: var(--dt-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dt-metric-card__label {
+    font-size: .85rem;
+    color: var(--dt-text-secondary);
+}
+
+.dt-metric-card__value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dt-primary-dark);
+}
+
+.dt-map-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 280px;
+    background: var(--dt-primary-light);
+    border: 1px dashed var(--dt-primary);
+    gap: 6px;
+}
+
+.dt-map-placeholder__title {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--dt-primary-dark);
+}
+
+.dt-map-placeholder__hint {
+    margin: 0;
+    font-size: .85rem;
+    color: var(--dt-text-secondary);
+}
+
+/* ADMIN - Ingresos (donante / donación) */
+
+/* --- Selector de Pestañas (Tabs) --- */
+.dt-tabs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.dt-tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 20px;
+    border: 1px solid var(--dt-border);
+    border-radius: 999px;
+    background: var(--dt-surface);
+    color: var(--dt-text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+}
+
+.dt-tab.active {
+    background: var(--dt-primary);
+    color: var(--dt-primary-contrast);
+    border-color: var(--dt-primary);
+}
+
+.dt-tab:hover:not(.active) {
+    background: #f0f0f0;
+}
+
+@media (max-width: 480px) {
+    .dt-tab {
+        flex: 1 1 100%;
+    }
+}
+
+.dt-form-title {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.dt-form-title__main {
+    font-size: 1.1rem;
+}
+
+.dt-form-title__sub {
+    color: var(--dt-text-muted);
+    font-size: .85rem;
+    font-weight: 400;
+}
+
+/* Sub-grilla de 3 columnas dentro de un único .dt-form-group (edad/género/doc) */
+.dt-form-subgrid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 480px) {
+    .dt-form-subgrid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Variante de .dt-form-group para un checkbox en línea con su label */
+.dt-form-group--inline {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.dt-form-group--inline label {
+    margin: 0;
+}
+
+.dt-bien-card {
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-md);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.dt-bien-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.dt-bien-card__title {
+    font-weight: 600;
+    color: var(--dt-text-primary);
+}
+
+.dt-btn-link {
+    background: none;
+    border: none;
+    color: var(--dt-primary);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+}
+
+/* ADMIN - Administrar camión */
+
+@media (min-width: 481px) {
+    #adminAdministrarCamionContent .dt-form-grid--compact {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+#adminRankingContent .btn-outline-primary,
+#adminLogisticaContent .btn-outline-primary {
+    min-height: 48px;
+}
+
+/* Acciones x camion */
+.dt-acciones-camion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+#adminLogisticaContent a.dt-btn-link {
+    text-decoration: none;
+}
+
+#adminLogisticaContent .dt-btn-link:hover {
+    color: var(--dt-primary-dark);
+}
+
+#adminLogisticaContent .btn,
+#adminAdministrarCamionContent .btn {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.dt-alert--danger {
+    background: #FBE8E5;
+    color: #B5453A;
+    border: 1px solid #F3C9C3;
+}
+
+/* layout de la pantalla */
+
+.dt-content:has(#adminDepositoContent) {
+    padding: 28px 28px 40px;
+}
+
+#adminDepositoContent {
+    max-width: 1400px;
+}
+
+#adminDepositoContent .dt-page__header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+#adminDepositoContent .dt-card {
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(20, 48, 31, .06), 0 8px 24px rgba(20, 48, 31, .04);
+}
+
+/* Filtros */
+#adminDepositoContent .dt-filter-card {
+    padding: 20px 24px;
+}
+
+#adminDepositoContent .dt-filter-header {
+    margin-bottom: 14px;
+    font-size: .9rem;
+}
+
+#adminDepositoContent .dt-filter-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 24px;
+}
+
+#adminDepositoContent .dt-form-group label {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--dt-text-secondary);
+}
+
+#adminDepositoContent .dt-input {
+    height: 42px;
+    min-width: 220px;
+    padding: 0 14px;
+    border-radius: 10px;
+}
+
+#adminDepositoContent .dt-filter-actions {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+#adminDepositoContent .dt-filter-actions .btn,
+#adminDepositoContent .dt-filter-actions .btn-outline-primary {
+    height: 42px;
+    min-width: 96px;
+    padding: 0 20px;
+    justify-content: center;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+/* tabla */
+#adminDepositoContent .table-responsive {
+    overflow-y: hidden;
+}
+
+#adminDepositoContent .dt-table-container {
+    overflow: hidden;
+}
+
+.dt-deposito-table {
+    min-width: 1050px;
+}
+
+.dt-deposito-table thead th {
+    background: #F3F6F4;
+    color: var(--dt-text-secondary);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 14px 16px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--dt-border);
+}
+
+.dt-deposito-table td {
+    padding: 18px 16px;
+    font-size: .92rem;
+    white-space: nowrap;
+}
+
+.dt-deposito-table td[data-label="Estado"] .dt-badge {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    flex-shrink: 0;
+}
+
+.dt-deposito-table td:nth-child(1) { width: 18%; }
+.dt-deposito-table td:nth-child(2) { width: 15%; }
+.dt-deposito-table td:nth-child(3) { width: 15%; }
+.dt-deposito-table td:nth-child(4) { width: 12%; }
+.dt-deposito-table td:nth-child(5) { width: 34%; }
+.dt-deposito-table td:nth-child(6) { width: 6%; }
+
+.dt-deposito-table .dt-deposito-ranking-row > td {
+    padding: 16px 24px 20px;
+    white-space: normal;
+    background: #F8FAF9;
+    border-top: 0;
+}
+.dt-deposito-ranking-header { margin-bottom: 12px; color: var(--dt-text-secondary); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.dt-deposito-rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.dt-deposito-ranking { padding: 14px 16px; border: 1px solid var(--dt-border); border-radius: 10px; background: #fff; }
+.dt-deposito-ranking h3 { margin: 0 0 8px; color: var(--dt-text-secondary); font-size: .8rem; font-weight: 700; }
+.dt-deposito-ranking ol { margin: 0; padding-left: 22px; white-space: normal; }
+.dt-deposito-ranking li { padding: 3px 0; font-size: .88rem; }
+
+.dt-deposito-table tbody tr:hover {
+    background: #FAFCFB;
+}
+
+.dt-don {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dt-don__donante {
+    font-weight: 600;
+}
+
+.dt-don__id {
+    font-size: .78rem;
+    color: var(--dt-text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.dt-venc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.dt-venc form {
+    margin: 0;
+}
+
+.dt-venc__fecha {
+    font-weight: 600;
+}
+
+.dt-venc .dt-btn-link {
+    font-size: .8rem;
+}
+
+#adminDepositoContent .dt-inline-form {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+#adminDepositoContent .dt-inline-form select {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: .9rem;
+    text-overflow: ellipsis;
+}
+
+#adminDepositoContent .dt-inline-form .btn-outline-primary {
+    flex: 0 0 auto;
+    height: 40px;
+    min-width: 96px;
+    padding: 0 20px;
+    justify-content: center;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+/* Ajustes propios de las tablas apiladas (el comportamiento base vive en style.css). */
+@media (max-width: 991.98px) {
+    .dt-deposito-table { min-width: 0; }
+
+    /* .dt-table--center centra las celdas; en modo tarjeta conviene alinear a la izquierda. */
+    .dt-table--stack.dt-table--center td {
+        text-align: left;
+    }
+
+    .dt-deposito-table td[data-label="Asignación final"] {
+        grid-column: 1 / -1;
+    }
+
+    #adminDepositoContent .dt-inline-form select {
+        max-width: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .dt-content:has(#adminDepositoContent) {
+        padding: 16px 14px 28px;
+    }
+
+    #adminDepositoContent .dt-input {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #adminDepositoContent .dt-filter-actions {
+        width: 100%;
+    }
+
+    #adminDepositoContent .dt-inline-form {
+        flex-wrap: wrap;
+    }
+
+    #adminDepositoContent .dt-inline-form .btn-outline-primary {
+        width: 100%;
+    }
+}
+
+/* ADMIN - Categorías y subcategorías */
+
+/* Los dos paneles se apilan a ancho completo en vez de repartirse en una grilla de tarjetas. */
+.dt-catalogo-secciones {
+    display: grid;
+    gap: 20px;
+}
+
+/*
+  El input base exige 200px de ancho mínimo, pensado para formularios a ancho completo. Dentro de una
+  celda de tabla eso lo desbordaba, así que en esta pantalla los controles ocupan lo que les toque.
+*/
+#adminCatalogosContent .dt-input,
+#adminCatalogosContent .dt-catalogo-table select {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Catálogo: ajustes propios sobre la tarjeta apilada compartida. */
+@media (max-width: 991.98px) {
+    /* El botón ya dice "Guardar": repetirlo como etiqueta sería redundante. */
+    .dt-catalogo-table td[data-label="Guardar"] {
+        grid-column: 1 / -1;
+    }
+
+    .dt-catalogo-table td[data-label="Guardar"]::before {
+        content: none;
+    }
+
+    .dt-catalogo-table td[data-label="Guardar"] .btn {
+        width: 100%;
+    }
+}
+
+/* Importaciones: reutiliza el estilo del panel sin agregar otra hoja de estilos. */
+.dt-import-page { max-width: 1360px; margin: 0 auto; }
+.dt-import-page [hidden] { display: none !important; }
+.dt-import-page h2 { margin: 0; font-size: 1.05rem; font-weight: 650; line-height: 1.4; }
+.dt-import-page .dt-tabs { margin-bottom: 28px; }
+.dt-import-upload {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 28px;
+    border-color: #D5E8DD;
+    background: #FBFEFC;
+}
+.dt-import-upload__icon, .dt-import-file__icon, .dt-import-empty__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #26754C;
+    background: var(--dt-primary-light);
+    border-radius: 14px;
+}
+.dt-import-upload__icon { width: 56px; height: 56px; font-size: 1.7rem; }
+.dt-import-upload__copy { flex: 1; }
+.dt-import-upload__copy p { margin: 5px 0; color: var(--dt-text-secondary); font-size: .9rem; }
+.dt-import-hint { color: var(--dt-text-secondary); font-size: .8rem; }
+.dt-import-hint > span { margin: 0 5px; }
+.dt-import-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.dt-import-page .dt-import-form button {
+    background: var(--dt-primary);
+    border-color: var(--dt-primary);
+    border-radius: 10px;
+    padding: 12px 20px;
+    white-space: nowrap;
+    font-size: .9rem;
+}
+.dt-import-page .dt-import-form button:hover { background: #5CC58A; border-color: #5CC58A; }
+.dt-import-page .dt-import-form button:disabled { cursor: wait; opacity: .65; }
+.dt-import-note { display: flex; align-items: baseline; gap: 8px; color: var(--dt-text-secondary); font-size: .85rem; margin: 14px 4px 26px; }
+.dt-import-note > i { color: #4C8162; }
+.dt-import-history { padding: 0; overflow: hidden; }
+.dt-import-section-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 26px; }
+.dt-import-section-header p { font-size: .85rem; color: var(--dt-text-secondary); margin: 4px 0 0; }
+.dt-import-total { border: 1px solid var(--dt-border); background: #F7F9F8; border-radius: 999px; padding: 5px 12px; font-size: .78rem; color: var(--dt-text-secondary); white-space: nowrap; }
+.dt-import-table { min-width: 1000px; table-layout: auto; }
+.dt-import-table th { padding: 13px 14px; font-size: .75rem; background: #F6F8F7; color: #67766D; white-space: nowrap; border-top: 1px solid var(--dt-border); border-bottom: 1px solid var(--dt-border); }
+.dt-import-table td { padding: 22px 14px; font-size: .83rem; }
+.dt-import-table th:first-child, .dt-import-table td:first-child { padding-left: 26px; }
+.dt-import-table th:last-child, .dt-import-table td:last-child { padding-right: 26px; }
+.dt-import-table tbody tr:hover { background: #FCFDFC; }
+.dt-import-file-cell { width: 26%; min-width: 220px; }
+.dt-import-file { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dt-import-file > span:last-child { overflow-wrap: anywhere; font-weight: 600; line-height: 1.55; }
+.dt-import-file__icon { width: 38px; height: 44px; border-radius: 9px; font-size: 1.4rem; }
+.dt-import-dates { min-width: 170px; }
+.dt-import-dates > span { display: block; white-space: nowrap; font-size: .75rem; line-height: 1.9; }
+.dt-import-date-label { display: inline-block; width: 33px; color: var(--dt-text-secondary); }
+.dt-import-status { gap: 7px; white-space: nowrap; padding: 7px 10px; font-size: .73rem; font-weight: 600; }
+.dt-import-status__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.dt-import-table .dt-import-number { text-align: right; font-variant-numeric: tabular-nums; }
+.dt-import-table td.dt-import-number { font-weight: 600; }
+.dt-import-number--success { color: var(--dt-status-success-text); }
+.dt-import-number--error { color: var(--dt-status-failure-text); }
+.dt-import-detail-link { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none; color: #26754C; font-weight: 600; font-size: .8rem; }
+.dt-import-detail-link:hover { color: #194F33; text-decoration: underline; }
+.dt-import-pagination { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 26px; border-top: 1px solid var(--dt-border); font-size: .8rem; color: var(--dt-text-secondary); }
+.dt-import-pagination > div { display: flex; gap: 10px; }
+.dt-import-pagination a { text-decoration: none; color: var(--dt-text-primary); border: 1px solid var(--dt-border); padding: 7px 12px; border-radius: 8px; }
+.dt-import-pagination a:hover { background: var(--dt-primary-light); }
+.dt-import-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 34px 24px 50px; gap: 12px; }
+.dt-import-empty__icon { width: 60px; height: 60px; font-size: 1.7rem; }
+.dt-import-empty h3 { margin: 4px 0 0; font-size: 1rem; }
+.dt-import-empty p { max-width: 380px; margin: 0; color: var(--dt-text-secondary); font-size: .9rem; }
+.dt-import-back { display: inline-flex; align-items: center; gap: 8px; color: var(--dt-text-secondary); font-size: .88rem; text-decoration: none; margin: 0 0 22px; }
+.dt-import-back:hover { color: #26754C; }
+.dt-import-detail { padding: 28px; }
+.dt-import-detail-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.dt-import-detail-header .dt-import-file { flex: 1; }
+.dt-import-detail-header .dt-import-file__icon { width: 48px; height: 54px; }
+.dt-import-detail-header h2 { overflow-wrap: anywhere; }
+.dt-import-eyebrow { display: block; font-size: .75rem; color: var(--dt-text-secondary); margin-bottom: 4px; }
+.dt-import-detail-dates { display: flex; gap: 24px; flex-wrap: wrap; color: var(--dt-text-secondary); font-size: .83rem; padding: 22px 0; margin-bottom: 24px; border-bottom: 1px solid var(--dt-border); }
+.dt-import-detail-dates strong { font-weight: 500; color: var(--dt-text-primary); }
+.dt-import-detail-dates i { margin-right: 5px; }
+.dt-import-reading { display: flex; gap: 10px; font-size: .85rem; background: var(--dt-status-progress-bg); color: var(--dt-status-progress-text); padding: 12px 16px; border-radius: 10px; margin-bottom: 24px; }
+.dt-import-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.dt-import-metric { border: 1px solid var(--dt-border); border-radius: 12px; padding: 20px; background: #FAFCFB; }
+.dt-import-metric dt { font-size: .8rem; font-weight: 500; color: var(--dt-text-secondary); display: flex; align-items: center; gap: 7px; }
+.dt-import-metric dd { font-size: 2rem; font-weight: 650; margin: 14px 0 0; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.dt-import-metric--success { background: #F0FAF4; border-color: #D5E8DD; }
+.dt-import-metric--success dd { color: var(--dt-status-success-text); }
+.dt-import-metric--error { background: #FFF7F6; border-color: #F2DEDB; }
+.dt-import-metric--error dd { color: var(--dt-status-failure-text); }
+.dt-import-detail > .dt-import-note { margin-bottom: 0; }
+.dt-import-page a:focus-visible, .dt-import-page button:focus-visible { outline: 3px solid #26754C; outline-offset: 3px; }
+@media (max-width: 1000px) {
+    .dt-import-upload { flex-wrap: wrap; }
+    .dt-import-upload > div:last-child { margin-left: 76px; }
+    .dt-import-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .dt-import-section-header, .dt-import-upload, .dt-import-detail { padding: 20px; }
+    .dt-import-table { min-width: 0; }
+    .dt-import-table tbody { padding: 0 16px 16px; }
+    .dt-import-table th:first-child, .dt-import-table td:first-child, .dt-import-table td:last-child { padding-left: 14px; padding-right: 14px; }
+    .dt-import-table td { padding: 10px 14px; }
+    .dt-import-file-cell { width: auto; min-width: 0; }
+    .dt-import-file { max-width: 100%; }
+    .dt-import-table td.dt-import-number::before { float: left; text-align: left; }
+    .dt-import-dates { min-width: 0; }
+    .dt-import-dates > span { margin-left: auto; }
+    .dt-import-dates > span:last-child { flex-basis: 100%; text-align: right; }
+    .dt-import-detail-header { flex-direction: column; align-items: flex-start; }
+    .dt-import-detail-header .dt-import-file { max-width: 100%; }
+}
+@media (max-width: 480px) {
+    .dt-import-upload { gap: 14px; }
+    .dt-import-upload__icon { width: 44px; height: 48px; }
+    .dt-import-upload > div:last-child { margin-left: 0; width: 100%; }
+    .dt-import-form, .dt-import-page .dt-import-form button { width: 100%; justify-content: center; }
+    .dt-import-metrics { gap: 10px; }
+    .dt-import-metric { padding: 14px; }
+    .dt-import-metric dt { font-size: .73rem; align-items: baseline; }
+    .dt-import-metric dd { font-size: 1.65rem; }
+    .dt-import-section-header { align-items: flex-start; }
+    .dt-import-total { font-size: .7rem; padding: 4px 8px; }
+}

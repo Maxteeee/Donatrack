@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/public-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Restablecer contraseña · DonaTrack</title>
+</head>
+<body>
+
+<section class="dt-auth-page">
+    <div class="container">
+        <div class="dt-auth-card">
+            <th:block th:replace="~{fragments/auth/head :: authHead}"></th:block>
+
+            <div class="dt-auth-header">
+                <h1 class="dt-auth-header__title">Dona<span>Track</span></h1>
+                <p class="dt-auth-header__subtitle">Restablecer contraseña</p>
+                <p class="dt-auth-header__guide">Ingresá tu nueva contraseña</p>
+            </div>
+
+            <form th:object="${form}" th:action="@{/resetear-contrasenia}" method="POST">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                <div th:replace="~{fragments/auth/alerts :: errorSummary}"></div>
+
+                <input type="hidden" th:field="*{token}" />
+
+                <div class="dt-form-grid">
+                    <div th:replace="~{fragments/auth/field-input :: input('Nueva contraseña', 'password', 'password', 'Mínimo 8 caracteres', true)}"></div>
+                    <div th:replace="~{fragments/auth/field-input :: input('Confirmar contraseña', 'confirmPassword', 'password', 'Repetí tu contraseña', true)}"></div>
+                </div>
+
+                <div th:replace="~{fragments/auth/form-actions :: actions('Restablecer contraseña', '/login', 'Volver a iniciar sesión')}"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

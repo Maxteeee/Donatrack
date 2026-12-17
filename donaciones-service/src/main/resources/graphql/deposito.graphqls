@@ -1,0 +1,49 @@
+type Query {
+    donacionesParaGestion(filtro: FiltroDonacionesGestion, limite: Int! = 20, despuesDe: ID): PaginaDonacionesGestion!
+}
+
+type PaginaDonacionesGestion {
+    items: [DonacionGestion!]!
+    haySiguiente: Boolean!
+    siguienteCursor: ID
+}
+
+type DonacionGestion {
+    id: ID!
+    estado: EstadoDonacionGestion!
+    articulo: String!
+    nombreDonante: String
+    datosBienes: DatosBienesGestion!
+    unidadMedida: String!
+    fechaRegistro: String!
+    entidadAsignada: EntidadAsignadaGestion
+    destacada: Boolean!
+}
+
+enum EstadoDonacionGestion {
+    DEPOSITO
+    ASIGNADA
+    LISTA_PARA_ENTREGAR
+    EN_TRASLADO
+    ENTREGADA
+    ENTREGA_FALLIDA
+    VENCIDA
+}
+
+input FiltroDonacionesGestion {
+    estado: EstadoDonacionGestion
+    entidadAsignadaId: ID
+    registradaDesde: String
+    registradaHasta: String
+    fechaVencimiento: String
+}
+
+type DatosBienesGestion {
+    cantidad: Float
+    fechaVencimiento: String
+}
+
+type EntidadAsignadaGestion {
+    id: ID!
+    razonSocial: String!
+}

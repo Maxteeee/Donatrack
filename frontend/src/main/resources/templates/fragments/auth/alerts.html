@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Resumen de errores globales del formulario. -->
+<div th:fragment="errorSummary" class="dt-auth-alert dt-auth-alert--danger" th:if="${#fields.hasGlobalErrors()}">
+    <ul class="dt-auth-alert__list">
+        <li th:each="error : ${#fields.globalErrors()}" th:text="${error}">Error</li>
+    </ul>
+</div>
+
+<!-- Banner de éxito (flash attribute tras completar un registro). -->
+<div th:fragment="successBanner(mensaje)" class="dt-auth-alert dt-auth-alert--success" th:if="${mensaje != null}">
+    <i class="bi bi-check-circle"></i>
+    <span th:text="${mensaje}">Mensaje de éxito</span>
+</div>
+
+<!-- Aviso de por qué se pide volver a iniciar sesión (sesión no iniciada o sesión vencida). -->
+<div th:fragment="motivoBanner(motivo)" class="dt-auth-alert dt-auth-alert--warning" th:if="${motivo != null}">
+    <i class="bi bi-clock-history"></i>
+    <span th:text="${motivo.mensaje}">Motivo del aviso</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<span th:fragment="badge(estado)" class="dt-badge"
+      th:classappend="'dt-estado--' + ${estado.variante}"
+      th:text="${estado.etiqueta}">Sin información</span>
+
+<span th:fragment="evento(tipo)" class="dt-notif-evento"
+      th:with="evento=${@estados.evento(tipo)}"
+      th:classappend="'dt-estado--' + ${evento.variante}" aria-hidden="true">
+    <i class="bi" th:classappend="${evento.icono}"></i>
+</span>
+
+<th:block th:fragment="lectura(leida)">
+    <span class="dt-notif-dot" th:if="${!leida}" aria-hidden="true"></span>
+    <span class="visually-hidden" th:text="${leida} ? 'Leída' : 'No leída'">No leída</span>
+</th:block>
+</body>
+</html>

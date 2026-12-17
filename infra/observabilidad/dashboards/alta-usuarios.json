@@ -1,0 +1,268 @@
+{
+  "uid": "donatrack-alta-usuarios",
+  "title": "DonaTrack — Alta de usuarios",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": [
+    "donatrack",
+    "usuarios"
+  ],
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "tipo",
+        "label": "Tipo",
+        "type": "custom",
+        "query": "donante_humano,donante_juridico,entidad_beneficiaria",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      },
+      {
+        "name": "origen",
+        "label": "Origen",
+        "type": "custom",
+        "query": "publico,administrador",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      },
+      {
+        "name": "trace_id",
+        "label": "Trace ID (opcional)",
+        "type": "textbox",
+        "query": "",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Altas procesadas por resultado",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (resultado, tipo) (usuarios_alta_total{service_name=\"frontend\",tipo=~\"${tipo:regex}\",origen=~\"${origen:regex}\"})",
+          "instant": true,
+          "legendFormat": "{{resultado}} {{tipo}}"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Duración promedio del alta",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (tipo, resultado) (usuarios_alta_duracion_seconds_sum{service_name=\"frontend\",tipo=~\"${tipo:regex}\",origen=~\"${origen:regex}\"}) / sum by (tipo, resultado) (usuarios_alta_duracion_seconds_count{service_name=\"frontend\",tipo=~\"${tipo:regex}\",origen=~\"${origen:regex}\"})",
+          "instant": true,
+          "legendFormat": "{{resultado}} {{tipo}}"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Duración promedio por etapa (todos los tipos)",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (etapa, service_name) (usuarios_alta_etapa_duracion_seconds_sum) / sum by (etapa, service_name) (usuarios_alta_etapa_duracion_seconds_count)",
+          "instant": true,
+          "legendFormat": "{{service_name}} {{etapa}}"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Etapas rechazadas o fallidas (todos los tipos)",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (etapa, service_name, resultado) (usuarios_alta_etapa_duracion_seconds_count{resultado=~\"error|rechazado\"})",
+          "instant": true,
+          "legendFormat": "{{service_name}} {{etapa}} {{resultado}}"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Cómo abrir la traza completa",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 4
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "En **Explore → Tempo**, ejecutar `{ name = \"usuarios.alta.registro\" }` y abrir un resultado. La línea de tiempo incluye cuenta, perfil, contacto, incentivos y activación; ante un fallo también aparecen las compensaciones. Copiar el trace ID al filtro de este dashboard para reunir los logs. Las métricas son acumuladas por proceso; las duraciones se muestran en segundos. Los filtros Tipo/Origen aplican al alta completa; las etapas reúnen todos los tipos."
+      }
+    },
+    {
+      "id": 6,
+      "title": "Logs correlacionados — expandir una fila y seleccionar «Ver traza»",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 24,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{service_name=~\"frontend|autenticacion-service|donaciones-service|notificaciones-service|incentivos-service\"} | trace_id =~ \".*${trace_id:regex}.*\"",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Ascending"
+      }
+    }
+  ]
+}

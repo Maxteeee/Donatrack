@@ -1,0 +1,8 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar" class="dt-sidebar" aria-label="Opciones de tu cuenta">
+  <div th:replace="~{fragments/sidebar/sidebar-menu :: menu(${menuItems})}"></div>
+  <div th:replace="~{fragments/sidebar/sidebar-logout :: logout}"></div>
+</aside>
+</body>
+</html>

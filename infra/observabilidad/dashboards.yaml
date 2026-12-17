@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: DonaTrack
+    folder: DonaTrack
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    # El polling detecta archivos nuevos en bind mounts de Docker Desktop/Windows.
+    updateIntervalSeconds: 30
+    options:
+      path: /otel-lgtm/donatrack-dashboards

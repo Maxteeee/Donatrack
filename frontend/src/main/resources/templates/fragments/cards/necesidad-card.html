@@ -1,0 +1,76 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="necesidadCard(necesidad)" class="eb-card">
+    <div class="eb-card__header">
+        <div class="eb-card__info">
+            <h3 class="eb-card__name" th:text="${necesidad.subcategoria}">Subcategoría</h3>
+            <p class="eb-card__desc" th:text="${necesidad.descripcion}">Descripción</p>
+        </div>
+        <div class="eb-card__actions">
+            <button type="button" class="eb-action-btn eb-action-btn--edit" title="Editar"
+                    data-bs-toggle="collapse" aria-expanded="false"
+                    th:attr="data-bs-target='#editar-necesidad-' + ${necesidad.id}, aria-controls='editar-necesidad-' + ${necesidad.id}, aria-label='Editar la necesidad de ' + ${necesidad.subcategoria}">
+                <i class="bi bi-pencil" aria-hidden="true"></i>
+            </button>
+            <form method="post" th:action="@{/entidad-beneficiaria/necesidades/{id}/eliminar(id=${necesidad.id})}"
+                  onsubmit="return confirm('¿Eliminar esta necesidad? No se puede deshacer.');">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                <button type="submit" class="eb-action-btn eb-action-btn--delete" title="Eliminar"
+                        th:attr="aria-label='Eliminar la necesidad de ' + ${necesidad.subcategoria}">
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="eb-card__meta">
+        <span><strong>Categoría:</strong> <span th:text="${necesidad.categoria}">Categoría</span></span>
+        <span><strong>Recibidas:</strong> <span th:text="${necesidad.progreso()}">0 de 50 kg</span></span>
+        <span><strong>Faltan:</strong> <span th:text="${necesidad.faltante()}">50 kg</span></span>
+        <span th:if="${necesidad.periodo != null}"><strong>Se repite:</strong> <span th:text="${necesidad.periodo}">Cada mes</span></span>
+        <span th:if="${necesidad.esRecurrente() and necesidad.fechaInicioEtapa != null}"><strong>Inicio del período:</strong> <span th:text="${necesidad.inicioPeriodo()}">Fecha</span></span>
+        <span><strong>Registrada:</strong> <span th:text="${necesidad.fechaRegistrada}">Fecha</span></span>
+        <span><strong>Estado:</strong> <span th:replace="~{fragments/ui/estado :: badge(${@estados.necesidad(necesidad)})}"></span></span>
+    </div>
+
+    <div class="eb-card__aviso" th:if="${necesidad.pendienteRecepcion()}">
+        <p>Ya se asignaron donaciones para cubrir esta necesidad. Aún falta confirmar su recepción.</p>
+        <a class="eb-card__enlace" th:href="@{/entidad-beneficiaria/donaciones-asignadas}">Ver estado de las donaciones <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="eb-card__aviso" th:if="${necesidad.esRecurrente() and necesidad.fechaFinEtapa != null}">
+        <p><strong>Próxima renovación prevista:</strong> <span th:text="${necesidad.proximaRenovacion()}">Fecha</span></p>
+        <p>El próximo período comenzará con un objetivo de <span th:text="${necesidad.objetivoSiguientePeriodo()}">100 unidades</span>. Las cantidades recibidas de más permanecen en el período actual.</p>
+    </div>
+
+    <!-- Edición: se despliega con el botón del lápiz -->
+    <div class="collapse" th:id="'editar-necesidad-' + ${necesidad.id}">
+        <form class="eb-form eb-form--inline" method="post"
+              th:action="@{/entidad-beneficiaria/necesidades/{id}/editar(id=${necesidad.id})}">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+            <div class="eb-form__row">
+                <div class="eb-form__group">
+                    <label class="eb-form__label" th:for="'nec-desc-' + ${necesidad.id}">Descripción</label>
+                    <input type="text" class="eb-form__input" name="descripcion" maxlength="255" required
+                           th:id="'nec-desc-' + ${necesidad.id}" th:value="${necesidad.descripcion}">
+                </div>
+                <div class="eb-form__group">
+                    <label th:if="${necesidad.esRecurrente()}" class="eb-form__label" th:for="'nec-cant-' + ${necesidad.id}"
+                           th:text="'Cantidad (' + ${necesidad.unidad} + ')'">Cantidad</label>
+                    <input th:if="${necesidad.esRecurrente()}" type="number" class="eb-form__input" name="cantidad" min="0.01" step="any" required
+                           th:attr="aria-describedby='nec-ayuda-' + ${necesidad.id}"
+                           th:id="'nec-cant-' + ${necesidad.id}" th:value="${necesidad.cantidadSolicitada % 1 == 0 ? #numbers.formatInteger(necesidad.cantidadSolicitada, 1) : necesidad.cantidadSolicitada}">
+                    <p th:unless="${necesidad.esRecurrente()}"><strong>Cantidad fija:</strong>
+                        <span th:text="${necesidad.cantidadSolicitada % 1 == 0 ? #numbers.formatInteger(necesidad.cantidadSolicitada, 1) : necesidad.cantidadSolicitada}"></span>
+                        <span th:text="${necesidad.unidad}"></span>
+                    </p>
+                    <small class="dt-text-muted" th:id="'nec-ayuda-' + ${necesidad.id}"
+                           th:text="${necesidad.esRecurrente()} ? 'La nueva cantidad se aplicará a partir del próximo período. El objetivo del período actual no cambia.' : 'Para solicitar una cantidad diferente, creá una nueva necesidad.'"></small>
+                </div>
+            </div>
+            <div class="eb-confirm-panel__actions">
+                <button type="submit" class="eb-btn-outline">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

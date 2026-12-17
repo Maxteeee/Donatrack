@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="insigniaCard(insignia)"
+     th:class="${insignia.ganada}
+                ? 'dt-insignia-card dt-insignia-card--ganada'
+                : 'dt-insignia-card dt-insignia-card--pendiente'">
+    <i class="bi bi-award dt-insignia-card__icono"></i>
+    <span class="dt-insignia-card__nombre" th:text="${insignia.textoDescriptivo}">Insignia</span>
+    <span th:replace="~{fragments/ui/estado :: badge(${@estados.insignia(insignia.ganada)})}"></span>
+    <span th:if="${insignia.ganada and insignia.fechaGanada != null}" class="dt-insignia-card__fecha"
+          th:text="'Ganada el ' + ${#temporals.format(insignia.fechaGanada, 'dd/MM/yyyy')}">
+        Ganada el 01/01/2026
+    </span>
+</div>
+
+</body>
+</html>

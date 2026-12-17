@@ -1,0 +1,16 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Tarjeta de notificación del portal de entidad: mismos íconos y estados que la del donante. -->
+<div th:fragment="notificacionCard(notificacion)" class="eb-notif-card">
+    <span th:replace="~{fragments/ui/estado :: evento(${notificacion.tipo})}"></span>
+    <div class="eb-notif-card__content">
+        <div class="eb-notif-card__title-row">
+            <h3 class="eb-notif-card__title" th:text="${notificacion.titulo}">Título</h3>
+            <th:block th:replace="~{fragments/ui/estado :: lectura(${notificacion.leida})}"></th:block>
+        </div>
+        <p class="eb-notif-card__text" th:text="${notificacion.texto}">Texto</p>
+        <span class="eb-notif-card__date" th:text="${notificacion.fecha}">Fecha</span>
+    </div>
+</div>
+</body>
+</html>

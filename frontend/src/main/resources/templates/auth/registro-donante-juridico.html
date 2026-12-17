@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/public-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Registro · Donante jurídico · DonaTrack</title>
+</head>
+<body>
+
+<section class="dt-auth-page">
+    <div class="container">
+            <th:block th:replace="~{fragments/auth/head :: authHead}"></th:block>
+            <th:block th:replace="~{fragments/auth/back-link :: backLink}"></th:block>
+        <div class="dt-auth-card">
+            <div class="dt-auth-header">
+                <h1 class="dt-auth-header__title">Dona<span>Track</span></h1>
+                <p class="dt-auth-header__subtitle">Donante jurídico</p>
+                <p class="dt-auth-header__guide">Completá los datos para crear tu cuenta</p>
+                <p class="dt-auth-header__hint">Los campos marcados con <span class="dt-auth-required">*</span> son obligatorios.</p>
+            </div>
+
+            <form th:object="${form}" th:action="@{/registro/donante-juridico}" method="POST">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+                <div th:replace="~{fragments/auth/alerts :: errorSummary}"></div>
+
+                <div class="dt-form-section-title">Datos de la organización</div>
+                <div class="dt-form-grid">
+                    <div th:replace="~{fragments/auth/field-select :: select('Tipo de organización', 'tipoJuridico', ${tiposJuridico}, true)}"></div>
+                    <div class="dt-form-group">
+                        <label class="dt-auth-label">
+                            <span>Razón social</span>
+                            <span class="dt-auth-required">*</span>
+                        </label>
+                        <input type="text"
+                               class="dt-input dt-input-full"
+                               th:field="*{razonSocial}"
+                               th:errorclass="is-invalid"
+                               autocomplete="organization"
+                               data-capitalize
+                               required/>
+                        <div class="dt-auth-error" th:errors="*{razonSocial}"></div>
+                    </div>
+
+                    <div th:replace="~{fragments/auth/field-select :: select('Rubro', 'rubro', ${rubros}, true)}"></div>
+                    <div th:replace="~{fragments/auth/field-select :: select('Tipo documento', 'tipoDocumento', ${tiposDocumento}, true)}"></div>
+
+                    <div class="dt-form-group">
+                        <label class="dt-auth-label">
+                            <span>Nro. documento</span>
+                            <span class="dt-auth-required">*</span>
+                        </label>
+                        <input type="text"
+                               class="dt-input dt-input-full"
+                               th:field="*{numeroDocumento}"
+                               th:errorclass="is-invalid"
+                               inputmode="numeric"
+                               data-solo-numeros
+                               required/>
+                        <div class="dt-auth-error" th:errors="*{numeroDocumento}"></div>
+                    </div>
+                    <div class="dt-form-group">
+                        <label class="dt-auth-label">
+                            <span>Correo electrónico</span>
+                            <span class="dt-auth-required">*</span>
+                        </label>
+                        <input type="email"
+                               class="dt-input dt-input-full"
+                               th:field="*{email}"
+                               th:errorclass="is-invalid"
+                               autocomplete="email"
+                               inputmode="email"
+                               required/>
+                        <div class="dt-auth-error" th:errors="*{email}"></div>
+                    </div>
+
+                    <div th:replace="~{fragments/auth/field-input :: input('Calle', 'calle', 'text', 'Av. Siempre Viva', true)}"></div>
+                    <div class="dt-form-group">
+                        <label class="dt-auth-label">
+                            <span>Altura</span>
+                            <span class="dt-auth-required">*</span>
+                        </label>
+                        <input type="text"
+                               class="dt-input dt-input-full"
+                               th:field="*{altura}"
+                               th:errorclass="is-invalid"
+                               inputmode="numeric"
+                               data-solo-numeros
+                               required/>
+                        <div class="dt-auth-error" th:errors="*{altura}"></div>
+                    </div>
+                    <div th:replace="~{fragments/auth/field-input :: input('Ciudad', 'ciudad', 'text', '', true)}"></div>
+                    <div th:replace="~{fragments/auth/field-input :: input('Provincia', 'provincia', 'text', '', true)}"></div>
+
+                    <div class="dt-span-full">
+                        <div class="dt-form-group">
+                            <label class="dt-auth-label">
+                                <span>Teléfono / WhatsApp (opcional)</span>
+                            </label>
+                            <input type="tel"
+                                   class="dt-input dt-input-full"
+                                   th:field="*{telefono}"
+                                   th:errorclass="is-invalid"
+                                   placeholder="+54 9 11 0000 0000"
+                                   autocomplete="tel"
+                                   inputmode="tel"
+                                   data-mask-telefono/>
+                            <div class="dt-auth-error" th:errors="*{telefono}"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dt-form-section-title">Contraseña</div>
+                <div class="dt-form-grid">
+                    <div th:replace="~{fragments/auth/password-pair :: passwordPair('contrasenia', 'confirmarContrasenia')}"></div>
+                </div>
+
+                <div th:replace="~{fragments/auth/representantes-section :: representantesSection(${form.representantes})}"></div>
+
+                <div th:replace="~{fragments/auth/form-actions :: actions('Crear cuenta', '/login', '¿Ya tienes cuenta? Iniciar sesión')}"></div>
+            </form>
+        </div>
+    </div>
+</section>
+<script th:src="@{/js/auth.js}" defer></script>
+</body>
+</html>

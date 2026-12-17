@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/public-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Información Legal · DonaTrack</title>
+</head>
+<body>
+
+<section class="dt-landing-legal">
+    <div class="container">
+
+        <h1 class="dt-landing-legal__title">Información legal</h1>
+        <p class="dt-landing-legal__subtitle">Toda la información legal de nuestra plataforma en un solo lugar</p>
+
+        <ul class="nav nav-tabs dt-landing-legal__nav" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link dt-landing-legal__tab active"
+                        type="button"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tabTerminos"
+                        role="tab"
+                        aria-selected="true">
+                    Términos y Condiciones
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link dt-landing-legal__tab"
+                        type="button"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tabPrivacidad"
+                        role="tab"
+                        aria-selected="false">
+                    Política de Privacidad
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link dt-landing-legal__tab"
+                        type="button"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tabDonaciones"
+                        role="tab"
+                        aria-selected="false">
+                    Política de Donaciones
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- Términos y Condiciones -->
+            <div class="tab-pane fade show active" id="tabTerminos" role="tabpanel">
+                <div class="dt-landing-legal__panel">
+                    <h2 class="dt-landing-legal__panel-title">Términos y Condiciones</h2>
+                    <p class="dt-landing-legal__panel-text">
+                        Al acceder y utilizar la plataforma DonaTrack, usted acepta los presentes
+                        términos y condiciones. Le recomendamos leer detenidamente cada sección
+                        antes de utilizar nuestros servicios.
+                    </p>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">1. Aceptación de los Términos</h3>
+                        <p class="dt-landing-legal__section-text">
+                            Al registrarse en DonaTrack, usted declara haber leído, comprendido y
+                            aceptado la totalidad de los presentes Términos y Condiciones. El uso
+                            de la plataforma implica la aceptación expresa de estas condiciones. Si
+                            no está de acuerdo con alguno de los términos, deberá abstenerse de
+                            utilizar el servicio.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">2. Uso del Servicio</h3>
+                        <p class="dt-landing-legal__section-text">
+                            DonaTrack pone a disposición de los usuarios una plataforma para
+                            gestionar, seguir y verificar donaciones. El usuario se compromete a
+                            utilizar el servicio de forma lícita, responsable y de conformidad con
+                            la normativa vigente. Está prohibido utilizar la plataforma para fines
+                            fraudulentos, difundir contenido ofensivo o realizar cualquier actividad
+                            que pueda dañar el correcto funcionamiento del servicio.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">3. Propiedad Intelectual</h3>
+                        <p class="dt-landing-legal__section-text">
+                            Todos los contenidos, marcas, logotipos, diseños, código fuente y demás
+                            elementos protegidos por derechos de propiedad intelectual e industrial
+                            incluidos en DonaTrack son titularidad de la plataforma o de terceros
+                            que han autorizado su uso. Queda prohibida su reproducción,
+                            distribución, comunicación pública o transformación sin la autorización
+                            expresa del titular.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">4. Modificaciones del Servicio</h3>
+                        <p class="dt-landing-legal__section-text">
+                            DonaTrack se reserva el derecho de modificar, suspender o discontinuar,
+                            total o parcialmente, el servicio en cualquier momento y sin previo
+                            aviso. Asimismo, podrá actualizar los presentes Términos y Condiciones
+                            cuando lo estime necesario. Las modificaciones serán efectivas desde su
+                            publicación en la plataforma.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">5. Limitación de Responsabilidad</h3>
+                        <p class="dt-landing-legal__section-text">
+                            DonaTrack actúa como intermediario entre donantes y entidades
+                            beneficiarias. No se hace responsable por el uso que cada parte haga
+                            de la información publicada, ni por los daños o perjuicios que pudieran
+                            derivarse del uso de la plataforma. La responsabilidad sobre el uso
+                            correcto de las donaciones recae en las partes involucradas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Política de Privacidad -->
+            <div class="tab-pane fade" id="tabPrivacidad" role="tabpanel">
+                <div class="dt-landing-legal__panel">
+                    <h2 class="dt-landing-legal__panel-title">Política de Privacidad</h2>
+                    <p class="dt-landing-legal__panel-text">
+                        En DonaTrack resguardamos la privacidad de nuestros usuarios. Esta política
+                        describe de qué manera recopilamos, utilizamos y protegemos la información
+                        personal que usted nos proporciona al utilizar nuestra plataforma.
+                    </p>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">1. Información que Recopilamos</h3>
+                        <p class="dt-landing-legal__section-text">
+                            Recopilamos información que usted nos proporciona directamente al
+                            registrarse, como nombre, apellido, correo electrónico y datos de
+                            contacto. También podemos recopilar información de uso de la plataforma,
+                            como páginas visitas y acciones realizadas, con fines estadísticos y de
+                            mejora del servicio.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">2. Cómo Utilizamos su Información</h3>
+                        <p class="dt-landing-legal__section-text">
+                            Utilizamos la información recopilada para gestionar su cuenta, procesar
+                            y dar seguimiento a las donaciones, enviar notificaciones relevantes,
+                            mejorar la experiencia en la plataforma y cumplir con obligaciones
+                            legales. No utilizaremos sus datos para fines distintos a los aquí
+                            descritos sin su consentimiento previo.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">3. Compartir Información</h3>
+                        <p class="dt-landing-legal__section-text">
+                            No vendemos ni compartimos su información personal con terceros, salvo
+                            en los siguientes casos: cuando sea necesario para cumplir con una
+                            obligación legal, cuando lo requiera una entidad beneficiaria para
+                            procesar una donación, o cuando usted lo autorice expresamente. En
+                            todos los casos, se garantiza la protección de sus datos.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">4. Seguridad de los Datos</h3>
+                        <p class="dt-landing-legal__section-text">
+                            Implementamos medidas de seguridad técnicas y organizativas para proteger
+                            su información personal contra accesos no autorizados, pérdida, alteración
+                            o divulgación indebida. Sin embargo, ningún sistema de transmisión de
+                            datos por Internet es completamente seguro, por lo que no podemos
+                            garantizar la seguridad absoluta de la información.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Política de Donaciones -->
+            <div class="tab-pane fade" id="tabDonaciones" role="tabpanel">
+                <div class="dt-landing-legal__panel">
+                    <h2 class="dt-landing-legal__panel-title">Política de Donaciones</h2>
+                    <p class="dt-landing-legal__panel-text">
+                        En DonaTrack facilitamos el proceso de donación conectando a quienes desean
+                        aportar con organizaciones que necesitan ayuda. A continuación, detallamos
+                        las condiciones que rigen el proceso de donación en nuestra plataforma.
+                    </p>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">1. Tipos de Donaciones</h3>
+                        <p class="dt-landing-legal__section-text">
+                            La plataforma admite distintos tipos de donaciones, incluyendo但不limitado a:
+                            donaciones de alimentos, ropa, útiles escolares, equipamiento y otros
+                            bienes materiales. Cada donación debe ajustarse a los requerimientos
+                            publicados por la entidad beneficiaria receptora.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">2. Uso de las Donaciones</h3>
+                        <p class="dt-landing-legal__section-text">
+                            Las donaciones recibidas a través de DonaTrack serán utilizadas
+                            exclusivamente por la entidad beneficiaria para los fines para los cuales
+                            fueron solicitadas. La plataforma brinda herramientas de seguimiento para
+                            que el donante pueda verificar que su aporte haya llegado a destino de
+                            forma efectiva.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">3. Deducibilidad Fiscal</h3>
+                        <p class="dt-landing-legal__section-text">
+                            Dependiendo de la jurisdicción y la entidad beneficiaria, algunas
+                            donaciones pueden ser deducibles de impuestos. DonaTrack no brinda
+                            asesoramiento fiscal. Le recomendamos consultar con un profesional
+                            habilitado para conocer las ventajas fiscales aplicables a su donación.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">4. Política de Reembolso</h3>
+                        <p class="dt-landing-legal__section-text">
+                            Dado que las donaciones son actos voluntarios de donación de bienes, no
+                            se admiten reembolsos una vez confirmada la donación. En caso de que la
+                            donación no pueda ser procesada por causas imputables a la plataforma, se
+                            notificará al donante y se gestionará la devolución correspondiente.
+                        </p>
+                    </div>
+
+                    <div class="dt-landing-legal__section">
+                        <h3 class="dt-landing-legal__section-title">5. Reconocimiento de Donantes</h3>
+                        <p class="dt-landing-legal__section-text">
+                            Salvo que el donante solicite expresamente permanecer en el anonimato,
+                            DonaTrack podrá reconocer públicamente a los donantes en la plataforma y
+                            en materiales de difusión, con el fin de promover la cultura de la
+                            donación y generar confianza en la comunidad.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

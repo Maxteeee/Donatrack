@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Botón principal + navegación cruzada entre registro y login. -->
+<div th:fragment="actions(textoBoton, hrefLink, textoLink)" class="dt-auth-actions">
+    <button type="submit" class="btn-primary btn-block" th:text="${textoBoton}">Enviar</button>
+    <p class="dt-auth-footer-link">
+        <a th:href="@{${hrefLink}}" th:text="${textoLink}">Link</a>
+    </p>
+</div>
+
+</body>
+</html>

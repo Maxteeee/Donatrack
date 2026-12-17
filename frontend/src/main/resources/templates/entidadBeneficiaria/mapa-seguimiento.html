@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#pageContent})}">
+<head>
+    <title>Mapa de Seguimiento · Entidad Beneficiaria</title>
+</head>
+<body>
+
+<section id="pageContent" class="dt-page">
+    <header class="dt-page__header">
+        <h1>Mapa de seguimiento</h1>
+        <p class="dt-page__subtitle">Rastreá en tiempo real las entregas que van hacia tu organización</p>
+    </header>
+
+    <th:block th:replace="~{fragments/mapa/mapa-seguimiento :: mapa('/entidad-beneficiaria/mapa-seguimiento', 'Camiones en camino', 'Tu organización', 'entidad')}"></th:block>
+    <th:block th:replace="~{fragments/mapa/mapa-seguimiento :: historial}"></th:block>
+</section>
+
+</body>
+</html>

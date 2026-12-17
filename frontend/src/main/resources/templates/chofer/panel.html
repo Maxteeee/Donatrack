@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#choferContent})}">
+<head><title>Mi recorrido · Chofer</title></head>
+<body>
+<div id="choferContent">
+    <div th:replace="~{fragments/admin/page-header :: header('Mi recorrido', 'Preparación y seguimiento de tu recorrido')}"></div>
+    <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+    <div class="dt-card" th:if="${camion != null}">
+        <h2 th:text="'Camión ' + ${camion.patente}">Camión</h2>
+        <p th:text="'Capacidad: ' + ${camion.capacidadCarga} + ' kg · Volumen: ' + ${camion.volumen} + ' m³'"></p>
+        <p th:text="${camion.rutaIniciada} ? 'Estado: En traslado' : (${camion.enRuta} ? 'Estado: Listo para iniciar' : 'Estado: Sin recorrido asignado')"></p>
+        <form th:if="${camion.enRuta and !camion.rutaIniciada}" method="post" th:action="@{/chofer/iniciar-ruta}">
+            <th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+            <button class="btn btn-primary" type="submit">Iniciar recorrido</button>
+        </form>
+    </div>
+    <div class="dt-card" th:if="${camion == null}">
+        <p>No tenés un camión asignado.</p>
+    </div>
+</div>
+</body>
+</html>

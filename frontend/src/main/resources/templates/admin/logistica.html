@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#adminLogisticaContent})}">
+<head>
+    <title>Logística · Administrador</title>
+</head>
+<body>
+
+<div id="adminLogisticaContent">
+    <!-- Encabezado de la página -->
+    <div th:replace="~{fragments/admin/page-header :: header('Logística', 'Gestión de flota y distribución')}"></div>
+
+    <!-- Feedback de registrar/editar camión (AdminController) -->
+    <div class="dt-alert dt-alert--success" th:if="${mensajeExito != null}">
+        <i class="bi bi-check-circle"></i>
+        <span th:text="${mensajeExito}">Mensaje de éxito</span>
+    </div>
+    <div class="dt-alert dt-alert--danger" th:if="${mensajeError != null}">
+        <i class="bi bi-exclamation-triangle"></i>
+        <span th:text="${mensajeError}">Mensaje de error</span>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <form method="post" th:action="@{/admin/logistica/planificar}">
+            <button type="submit" class="dt-btn-outline">
+                <i class="bi bi-signpost-split"></i> Planificar rutas
+            </button>
+        </form>
+    </div>
+
+    <!-- Mapa de seguimiento (compartido con donante y entidad) -->
+    <th:block th:replace="~{fragments/mapa/mapa-seguimiento :: mapa('/admin/logistica/mapa', 'Camiones en ruta', 'Entidades de destino', 'admin')}"></th:block>
+
+    <!-- Métricas resumen -->
+    <section class="dt-metric-grid mb-4" aria-label="Resumen de flota">
+        <div th:replace="~{fragments/ui/metric-card :: metricCard('Camiones disponibles', ${#lists.size(camiones.?[!enRuta])})}"></div>
+        <div class="dt-metric-card">
+            <span class="dt-metric-card__label">Camiones en ruta</span>
+            <span id="seguimiento-contador-en-ruta" class="dt-metric-card__value"
+                  th:text="${seguimiento.logisticaDisponible ? #lists.size(seguimiento.camiones) : '—'}">0</span>
+        </div>
+    </section>
+
+    <!-- Listado de camiones -->
+    <div class="dt-card dt-table-container p-0">
+        <div class="table-responsive">
+            <table class="dt-table dt-table--center dt-table--stack">
+                <caption class="visually-hidden">Listado de camiones de la flota</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Patente</th>
+                    <th scope="col">Volumen</th>
+                    <th scope="col">Altura</th>
+                    <th scope="col">Capacidad de carga</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                </tr>
+                </thead>
+                <tbody>
+                <th:block th:each="camion : ${camiones}">
+                <tr>
+                    <td data-label="Patente" th:text="${camion.patente}">Patente</td>
+                    <td data-label="Volumen" th:text="${camion.volumen} + ' m³'">Volumen</td>
+                    <td data-label="Altura" th:text="${camion.altura} + ' m'">Altura</td>
+                    <td data-label="Capacidad de carga" th:text="${camion.capacidadCarga} + ' kg'">Carga</td>
+                    <td data-label="Estado">
+                        <span th:replace="~{fragments/ui/estado :: badge(${@estados.camion(camion.enRuta)})}"></span>
+                    </td>
+                    <td data-label="Acciones">
+                        <div class="dt-acciones-camion">
+                            <form th:if="${camion.enRuta and !camion.rutaIniciada}" method="post"
+                                  th:action="@{/admin/logistica/{id}/iniciar-ruta(id=${camion.id})}">
+                                <button type="submit" class="dt-btn-link">Iniciar ruta</button>
+                            </form>
+                            <form th:if="${camion.enRuta and camion.rutaIniciada}" method="post"
+                                  th:action="@{/admin/logistica/{id}/finalizar-ruta(id=${camion.id})}">
+                                <button type="submit" class="dt-btn-link">Finalizar ruta</button>
+                            </form>
+                            <button th:if="${camion.enRuta}" type="button" class="dt-btn-link"
+                                    data-bs-toggle="collapse" th:attr="data-bs-target='#carga-' + ${camion.id}">
+                                Ver carga <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                            </button>
+
+                            <a th:unless="${camion.enRuta}" class="dt-btn-link"
+                               th:href="@{/admin/logistica/{id}/administrar(id=${camion.id})}">
+                                Administrar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- desplegable de carga del camion -->
+                <tr class="collapse" th:if="${camion.enRuta}" th:id="'carga-' + ${camion.id}" th:with="entregas=${entregasPorCamion[camion.id]}">
+                    <td colspan="6" class="text-start">
+                        <p th:if="${entregasDisponibles == false}">Detalle de carga no disponible.</p>
+                        <p th:if="${entregasDisponibles != false and #lists.isEmpty(entregas)}" class="text-muted text-center mb-0 py-2">
+                            Este camión no tiene carga asignada.
+                        </p>
+                        <div class="dt-metric-grid py-2">
+                            <div th:each="entrega : ${entregas}" class="dt-metric-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <strong th:text="${entrega.entidad != null and entrega.entidad.idExterno != null ? 'Entidad #' + entrega.entidad.idExterno : 'Destino no identificado'}">Entidad #1</strong>
+                                    <span th:replace="~{fragments/ui/estado :: badge(${@estados.entrega(entrega.estado)})}"></span>
+                                </div>
+                                <span class="text-muted small">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span th:text="${entrega.entidad != null and entrega.entidad.direccion != null ? entrega.entidad.direccion.direccionTexto : 'Dirección no disponible'}">Dirección</span>
+                                </span>
+                                <hr class="my-2">
+                                <div th:each="donacion : ${entrega.donaciones}" class="d-flex justify-content-between small">
+                                    <span class="fw-semibold" th:text="'DON-' + ${#numbers.formatInteger(donacion.donacionId, 3)}">DON-001</span>
+                                    <span class="text-muted"
+                                          th:text="${donacion.cantidadTotalBienes} + ' u. · ' + ${#numbers.formatDecimal(donacion.pesoKg, 1, 'DEFAULT', 2, 'DEFAULT')} + ' kg · ' + ${#numbers.formatDecimal(donacion.volumenM3, 1, 'DEFAULT', 3, 'DEFAULT')} + ' m³'">
+                                        3 u. · 0.60 kg · 0.006 m³
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                </th:block>
+                </tbody>
+            </table>
+        </div>
+        <p th:if="${#lists.isEmpty(camiones)}" class="dt-empty-state">
+            Todavía no hay camiones registrados en la flota.
+        </p>
+    </div>
+
+    <div class="d-grid mt-4">
+        <a th:href="@{/admin/logistica/nuevo}" class="btn btn-primary">Registrar Camión</a>
+    </div>
+</div>
+
+</body>
+</html>

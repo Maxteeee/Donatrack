@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="header(title, subtitle)" class="dt-page__header">
+    <h1 th:text="${title}"></h1>
+    <p class="dt-page__subtitle" th:text="${subtitle}"></p>
+</div>
+
+</body>
+</html>

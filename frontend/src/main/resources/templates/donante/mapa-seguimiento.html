@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Mapa de seguimiento · DonaTrack</title>
+</head>
+<body>
+<section class="dt-page">
+    <header class="dt-page__header">
+        <h1>Mapa de seguimiento</h1>
+        <p class="dt-page__subtitle">Visualizá el impacto de tus donaciones en tiempo real.</p>
+    </header>
+
+    <th:block th:replace="~{fragments/mapa/mapa-seguimiento :: mapa('/donante/mapa-seguimiento', 'Camiones con tus donaciones', 'Entidades de destino', 'donante')}"></th:block>
+    <th:block th:replace="~{fragments/mapa/mapa-seguimiento :: historial}"></th:block>
+</section>
+</body>
+</html>

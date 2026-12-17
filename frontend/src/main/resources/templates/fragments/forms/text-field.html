@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Campo de formulario reutilizable: label + input + mensaje de error.
+  Requiere que el form envolvente tenga th:object seteado.
+-->
+<div th:fragment="textField(id, label, tipo, propiedad, step)" class="dt-form-group">
+    <label th:for="${id}" th:text="${label}">Label</label>
+    <input th:type="${tipo}" th:id="${id}" class="dt-input dt-input-full"
+           th:field="*{__${propiedad}__}" th:errorclass="is-invalid"
+           th:step="${step}">
+    <span class="dt-form-error"
+          th:if="${#fields.hasErrors('__${propiedad}__')}"
+          th:errors="*{__${propiedad}__}"></span>
+</div>
+
+</body>
+</html>

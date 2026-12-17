@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#importacionesContent})}">
+<head><title>Importaciones · Administrador</title></head>
+<body><div id="importacionesContent" class="dt-import-page">
+    <div th:replace="~{fragments/admin/page-header :: header('Importaciones', 'Consultá las cargas actuales y anteriores de donantes')}"></div>
+    <div th:replace="~{fragments/admin/ingresos-tabs :: tabs('importaciones')}"></div>
+    <div class="dt-alert dt-alert--danger" th:if="${mensajeError != null}" th:text="${mensajeError}"></div>
+    <section class="dt-card dt-import-upload" aria-labelledby="nuevaImportacion">
+        <div class="dt-import-upload__icon" aria-hidden="true"><i class="bi bi-file-earmark-arrow-up"></i></div>
+        <div class="dt-import-upload__copy">
+            <h2 id="nuevaImportacion">Nueva importación</h2>
+            <p>Subí tu archivo y seguimos con la carga en segundo plano.</p>
+            <span class="dt-import-hint">Formato CSV <span aria-hidden="true">·</span> Hasta 10 MB</span>
+        </div>
+        <div th:with="ocultarEnlaceHistorial=true">
+            <div th:replace="~{fragments/admin/import-donantes-csv :: form}"></div>
+        </div>
+    </section>
+    <p class="dt-import-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Podés salir y volver: el avance queda guardado.</p>
+    <p id="errorSeguimiento" class="dt-alert dt-alert--warning" role="status" hidden>No se pudo actualizar el seguimiento. Se volverá a intentar.</p>
+    <section id="seguimientoImportaciones" class="dt-card dt-import-history" th:fragment="seguimiento" th:attr="data-activa=${historial.activa()},data-url=@{/admin/ingresos/importaciones/fragmento(page=${historial.pagina})}">
+        <header class="dt-import-section-header">
+            <div><h2>Historial de importaciones</h2><p>Todas las cargas, en un solo lugar.</p></div>
+            <span class="dt-import-total" th:text="|${historial.totalElementos} ${historial.totalElementos == 1 ? 'importación' : 'importaciones'}|"></span>
+        </header>
+        <div class="table-responsive" th:if="${!historial.contenido.isEmpty()}">
+            <table class="dt-table dt-table--stack dt-import-table">
+                <caption class="visually-hidden">Historial de archivos CSV y resultados de cada importación</caption>
+                <thead><tr><th scope="col">Archivo</th><th scope="col">Fechas</th><th scope="col">Estado</th><th scope="col" class="dt-import-number">Completos</th><th scope="col" class="dt-import-number">Con errores</th><th scope="col" class="dt-import-number">Duplicados</th><th scope="col" class="dt-import-number">Pendientes</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead>
+                <tbody>
+                <tr th:each="i : ${historial.contenido}">
+                    <td data-label="Archivo" class="dt-import-file-cell">
+                        <div class="dt-import-file"><span class="dt-import-file__icon" aria-hidden="true"><i class="bi bi-filetype-csv"></i></span><span th:text="${i.nombre}" th:title="${i.nombre}"></span></div>
+                    </td>
+                    <td data-label="Fechas" class="dt-import-dates">
+                        <span><span class="dt-import-date-label">Inicio</span> <span th:text="${#temporals.format(i.creadaEn.atZone(T(java.time.ZoneId).of('America/Argentina/Buenos_Aires')), 'dd/MM/yyyy HH:mm')}"></span></span>
+                        <span><span class="dt-import-date-label">Fin</span> <span th:text="${i.finalizadaEn == null ? '—' : #temporals.format(i.finalizadaEn.atZone(T(java.time.ZoneId).of('America/Argentina/Buenos_Aires')), 'dd/MM/yyyy HH:mm')}"></span></span>
+                    </td>
+                    <td data-label="Estado"><span th:replace="~{admin/importacion-detalle :: estado(${i})}"></span></td>
+                    <td data-label="Completos" class="dt-import-number" th:classappend="${i.completos > 0} ? 'dt-import-number--success'" th:text="${i.completos}"></td>
+                    <td data-label="Con errores" class="dt-import-number" th:classappend="${i.errores > 0} ? 'dt-import-number--error'" th:text="${i.errores}"></td>
+                    <td data-label="Duplicados" class="dt-import-number" th:text="${i.duplicados}"></td>
+                    <td data-label="Pendientes" class="dt-import-number" th:text="${i.pendientes}"></td>
+                    <td data-label="Acciones"><a class="dt-import-detail-link" th:href="@{/admin/ingresos/importaciones/{id}(id=${i.id})}" th:attr="aria-label=|Ver seguimiento de ${i.nombre}|">Ver seguimiento <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="dt-import-empty" th:if="${historial.contenido.isEmpty()}">
+            <span class="dt-import-empty__icon" aria-hidden="true"><i class="bi bi-folder2-open"></i></span>
+            <h3>Todavía no hay importaciones</h3><p>Subí tu primer CSV para empezar. Acá vas a encontrar el avance y los resultados.</p>
+        </div>
+        <nav th:if="${historial.totalPaginas > 0}" aria-label="Páginas del historial" class="dt-import-pagination">
+            <span th:text="|Página ${historial.pagina + 1} de ${historial.totalPaginas}|"></span>
+            <div>
+                <a th:if="${historial.pagina > 0}" th:href="@{/admin/ingresos/importaciones(page=${historial.pagina - 1})}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Anterior</a>
+                <a th:if="${historial.pagina + 1 < historial.totalPaginas}" th:href="@{/admin/ingresos/importaciones(page=${historial.pagina + 1})}">Siguiente <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+            </div>
+        </nav>
+    </section>
+    <script th:src="@{/js/importaciones.js}" defer></script>
+</div></body></html>

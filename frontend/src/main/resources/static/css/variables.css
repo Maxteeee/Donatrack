@@ -1,0 +1,47 @@
+:root {
+    --dt-primary: #6FCF97;
+    --dt-primary-dark: #4CAE7C;
+    --dt-primary-light: #E6F7ED;
+    --dt-primary-contrast: #14301F;
+
+    /* Neutros */
+    --dt-bg: #F7F9F8;
+    --dt-surface: #FFFFFF;
+    --dt-border: #E3E8E6;
+    --dt-text-primary: #1F2A24;
+    --dt-text-secondary: #6B7A72;
+    --dt-text-muted: #9AA6A0;
+
+    /* Colores semánticos compartidos por estados y eventos. */
+    --dt-status-pending-bg: #FDF3DC;
+    --dt-status-pending-text: #886B1C;
+    --dt-status-progress-bg: #E4F0FA;
+    --dt-status-progress-text: #2F6FA3;
+    --dt-status-success-bg: #E6F7ED;
+    --dt-status-success-text: #1E6B43;
+    --dt-status-failure-bg: #FEE2E2;
+    --dt-status-failure-text: #991B1B;
+    --dt-status-neutral-bg: #F1F5F9;
+    --dt-status-neutral-text: #475569;
+
+    /* Estados de alertas y controles */
+    --dt-warning: #E8B84B;
+    --dt-danger: #E2685A;
+    --dt-info: #4A90C4;
+
+    --dt-navbar-height: 62px;
+
+    /* Sidebar */
+    --dt-sidebar-bg: #FFFFFF;
+    --dt-sidebar-width: 260px;
+    --dt-sidebar-border: var(--dt-border);
+    --dt-sidebar-active-bg: var(--dt-primary-light);
+    --dt-sidebar-active-text: #1E6B43;
+
+    /* Tipografía y espaciados */
+    --dt-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --dt-radius-sm: 6px;
+    --dt-radius-md: 12px;
+    --dt-radius-lg: 20px;
+    --dt-shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<form class="dt-import-form" th:fragment="form" th:action="@{/admin/ingresos/donante/importar-csv}" method="post"
+      enctype="multipart/form-data">
+    <th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+    <input type="file" name="archivo" accept=".csv,text/csv" hidden
+           onchange="var b = this.form.querySelector('button'); b.disabled = true; b.textContent = 'Subiendo archivo...'; this.form.submit()">
+    <button type="button" class="btn-outline-primary" onclick="this.form.archivo.click()">
+        <i class="bi bi-upload"></i> Importar Donantes CSV
+    </button>
+    <a th:if="${ocultarEnlaceHistorial != true}" th:href="@{/admin/ingresos/importaciones}" class="dt-btn-link ms-2">Ver importaciones</a>
+</form>
+
+</body>
+</html>

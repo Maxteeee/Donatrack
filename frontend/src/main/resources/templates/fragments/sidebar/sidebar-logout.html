@@ -1,0 +1,21 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Cerrar sesión vive en su propio fragment y no en sidebar-menu.html porque el LogoutFilter de
+     Spring Security solo matchea POST /logout: el menú de navegación renderiza <a th:href>, que es
+     un GET, y un GET /logout no desloguea. Acá el POST lleva el token CSRF que exige el filtro.
+
+     El botón es type="button" y no type="submit" a propósito: el click solo abre el modal de
+     confirmación y el envío lo dispara el JS (recordando cuál de los dos forms se clickeó, porque
+     este fragment se renderiza dos veces). Si fuera submit, el form se enviaría sin preguntar. -->
+<form th:fragment="logout" th:if="${usuarioActual != null}"
+      th:action="@{/logout}" method="post" class="dt-sidebar-logout"
+      data-confirmar-logout="¿Cerrar sesión?">
+    <th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+    <button type="button" class="dt-sidebar-menu__link dt-sidebar-logout__boton"
+            aria-haspopup="dialog">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Cerrar sesión</span>
+    </button>
+</form>
+</body>
+</html>

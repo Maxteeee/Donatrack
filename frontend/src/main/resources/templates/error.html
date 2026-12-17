@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <th:block th:with="cssAdicional='acceso-denegado.css'">
+        <th:block th:replace="~{fragments/common/head :: head}"></th:block>
+    </th:block>
+    <title>No pudimos abrir esta página · DonaTrack</title>
+</head>
+<body class="dt-app-body">
+<main class="dt-acceso-denegado dt-error-page" th:with="codigo=${status != null ? status : 500}">
+    <section class="dt-acceso-denegado__card" aria-labelledby="tituloError">
+        <div class="dt-acceso-denegado__mascota">
+            <img th:src="@{/images/mascots/robot-preocupado.svg}" alt="T-R4CK, la mascota de DonaTrack, con cara de preocupación"
+                 width="180" height="152"/>
+        </div>
+        <h1 id="tituloError" class="dt-acceso-denegado__titulo"
+            th:text="${codigo == 429 ? 'Demasiadas solicitudes' : (codigo == 503 ? 'Servicio temporalmente no disponible' : (codigo == 404 ? 'No encontramos esta página' : 'Algo no salió bien'))}"></h1>
+        <p class="dt-acceso-denegado__texto"
+           th:text="${codigo == 429 ? 'Hiciste demasiadas solicitudes seguidas. Esperá unos segundos y volvé a intentar.' : (codigo == 503 ? 'No pudimos conectarnos con el servicio que necesita esta página. Esperá unos minutos y volvé a intentar.' : (codigo == 404 ? 'La página o el recurso que buscás no está disponible. Podés volver al inicio para continuar.' : 'No pudimos completar tu solicitud. Intentá de nuevo en unos minutos.'))}"></p>
+        <div class="dt-acceso-denegado__acciones">
+            <button th:if="${permitirReintento == true}" type="button" class="btn btn-primary" onclick="window.location.reload()">
+                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Reintentar
+            </button>
+            <a th:href="@{/}" class="btn btn-outline-primary"><i class="bi bi-house-door" aria-hidden="true"></i> Volver al inicio</a>
+        </div>
+        <p class="dt-acceso-denegado__ayuda">DonaTrack <span aria-hidden="true">·</span> <span th:text="|Error ${codigo}|"></span></p>
+    </section>
+</main>
+</body>
+</html>

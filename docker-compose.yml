@@ -1,0 +1,553 @@
+x-app-recovery: &app-recovery
+  restart: ${APP_RESTART_POLICY:-unless-stopped}
+  stop_grace_period: 30s
+  labels:
+    donatrack.autoheal: "${APP_AUTOHEAL_ENABLED:-true}"
+
+x-app-healthcheck: &app-healthcheck
+  interval: 30s
+  timeout: 5s
+  retries: 3
+  start_period: 90s
+
+x-java-env: &java-env
+  JAVA_TOOL_OPTIONS: "-javaagent:/opt/opentelemetry-javaagent.jar -Xms64m -Xmx256m -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://observabilidad:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  OTEL_TRACES_EXPORTER: otlp
+  OTEL_METRICS_EXPORTER: otlp
+  OTEL_LOGS_EXPORTER: otlp
+  OTEL_TRACES_SAMPLER: always_on
+  OTEL_METRIC_EXPORT_INTERVAL: "10000"
+  OTEL_INSTRUMENTATION_LOGBACK_APPENDER_ENABLED: "true"
+  APP_LOG_LEVEL: ${APP_LOG_LEVEL:-INFO}
+  OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=local
+  # Service discovery: deshabilitado por defecto al correr fuera de Compose.
+  CONSUL_HOST: consul
+  CONSUL_PORT: "8500"
+  CONSUL_DISCOVERY_ENABLED: "true"
+  CONSUL_SERVICE_REGISTRY_ENABLED: "true"
+  CONSUL_PREFERRED_NETWORKS: "172.30"
+  # Evita exportar la contraseña aleatoria del usuario de desarrollo de Spring Security.
+  LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_BOOT_SECURITY_AUTOCONFIGURE: ERROR
+
+services:
+
+  autoheal:
+    image: willfarrell/autoheal@sha256:b1517815087f04edd0b0c103d6df4ac5c4d6f22db5c62e32949e135a25f1d945
+    restart: unless-stopped
+    network_mode: none
+    environment:
+      AUTOHEAL_CONTAINER_LABEL: donatrack.autoheal
+      AUTOHEAL_INTERVAL: "10"
+      AUTOHEAL_ONLY_MONITOR_RUNNING: "true"
+      AUTOHEAL_DEFAULT_STOP_TIMEOUT: "10"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  observabilidad:
+    image: grafana/otel-lgtm:0.40.0
+    restart: "no"
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /otel-lgtm/donatrack-dashboards/donatrack.json
+    volumes:
+      - observabilidad-data:/data
+      - ./infra/observabilidad/dashboards:/otel-lgtm/donatrack-dashboards:ro
+      - ./infra/observabilidad/dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/donatrack.yaml:ro
+      - ./infra/observabilidad/datasources.yaml:/otel-lgtm/grafana/conf/provisioning/datasources/grafana-datasources.yaml:ro
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.3
+
+  minio:
+    build:
+      context: ./infra/minio
+    restart: "no"
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-donatrack-local}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-donatrack-local-secret}
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.4
+
+  # ─────────────────────────────────────────
+  # INFRAESTRUCTURA
+  # ─────────────────────────────────────────
+  consul:
+    image: hashicorp/consul:1.22.7
+    container_name: consul
+    hostname: consul
+    restart: "no"
+    mem_limit: 192m
+    command:
+      - agent
+      - -server
+      - -bootstrap-expect=1
+      - -ui
+      - -client=0.0.0.0
+      - -bind=${CONSUL_IP:-172.30.0.2}
+      - -data-dir=/consul/data
+    ports:
+      - "127.0.0.1:8500:8500"
+    volumes:
+      - consul-data:/consul/data
+    healthcheck:
+      test: ["CMD", "consul", "members"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      ddsi-net:
+        ipv4_address: ${CONSUL_IP:-172.30.0.2}
+
+  rabbitmq:
+
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq
+    hostname: rabbitmq
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    restart: "no"
+    mem_limit: 384m
+    ports:
+      - "5672:5672"     # AMQP – usado por los servicios
+      - "15672:15672"   # Management UI → http://localhost:15672  (guest / guest)
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_port_connectivity"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.5
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    restart: "no"
+    mem_limit: 768m
+    command:
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=128M
+      - --max-connections=50
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: donaciones_db
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.6
+
+  hivemq:
+    image: hivemq/hivemq-ce:latest
+    container_name: hivemq
+    restart: "no"
+    mem_limit: 384m
+    ports:
+      - "1883:1883"
+    environment:
+      JAVA_OPTS: "-Xms64m -Xmx192m -XX:+UseSerialGC"
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.7
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok
+    restart: "no"
+    mem_limit: 64m
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    command: ["http", "logistica-service:8083", "--pooling-enabled"]
+    ports:
+      - "4040:4040"
+    depends_on:
+      - logistica-service
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.9
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      GENERIC_TIMEZONE: America/Argentina/Buenos_Aires
+      N8N_SECURE_COOKIE: "false"
+      NODE_OPTIONS: --max-old-space-size=512
+    volumes:
+      - n8n-data:/home/node/.n8n
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.17
+
+  mongo:
+    image: mongo:7.0
+    container_name: mongo
+    restart: "no"
+    mem_limit: 512m
+    # Limita el cache de WiredTiger (por defecto toma ~50% de la RAM)
+    command: ["--wiredTigerCacheSizeGB", "0.25"]
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+      MONGO_INITDB_DATABASE: logistica_db
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping')" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.8
+
+  # ─────────────────────────────────────────
+  # MICROSERVICIOS
+  # ─────────────────────────────────────────
+
+  notificaciones-service:
+    <<: *app-recovery
+    build:
+      context: .
+      dockerfile: notificaciones-service/Dockerfile
+      args:
+        SERVICE_NAME: notificaciones-service
+    container_name: notificaciones-service
+    mem_limit: 400m
+    expose:
+      - "8081"
+    command: ["--spring.rabbitmq.host=rabbitmq", "--spring.rabbitmq.port=5672"]
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://localhost:8081/actuator/health/liveness"]
+    environment:
+      <<: *java-env
+      OTEL_SERVICE_NAME: notificaciones-service
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+      MYSQL_HOST: mysql
+      MYSQL_PASSWORD: root
+      JWT_SECRET: ${JWT_SECRET:-autenticacion-service-dev-secret-cambiar-en-produccion}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-auth-internal-dev-secret-cambiar-en-produccion}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_SMS_FROM: ${TWILIO_SMS_FROM:-}
+      TWILIO_WHATSAPP_FROM: ${TWILIO_WHATSAPP_FROM:-}
+      VONAGE_API_KEY: ${VONAGE_API_KEY:-}
+      VONAGE_API_SECRET: ${VONAGE_API_SECRET:-}
+      VONAGE_SMS_FROM: ${VONAGE_SMS_FROM:-}
+      VONAGE_WHATSAPP_FROM: ${VONAGE_WHATSAPP_FROM:-}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    depends_on:
+      consul:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.13
+
+  donaciones-service:
+    <<: *app-recovery
+    build:
+      context: .
+      dockerfile: donaciones-service/Dockerfile
+      args:
+        SERVICE_NAME: donaciones-service
+    container_name: donaciones-service
+    mem_limit: 400m
+    expose:
+      - "8080"
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://localhost:8080/actuator/health/liveness"]
+    environment:
+      <<: *java-env
+      OTEL_SERVICE_NAME: donaciones-service
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+      NOTIFICACIONES_BASE_URL: http://notificaciones-service:8081
+      INCENTIVOS_BASE_URL: http://incentivos-service:8082
+      SEGUIMIENTO_ZONA_ORIGEN: UTC
+      AUTENTICACION_BASE_URL: http://autenticacion-service:8085
+      JWT_SECRET: ${JWT_SECRET:-autenticacion-service-dev-secret-cambiar-en-produccion}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-auth-internal-dev-secret-cambiar-en-produccion}
+      MYSQL_HOST: mysql
+      MYSQL_PASSWORD: root
+    depends_on:
+      consul:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      autenticacion-service:
+        condition: service_started
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.16
+
+  logistica-service:
+    <<: *app-recovery
+    build:
+      context: .
+      dockerfile: logistica-service/Dockerfile
+      args:
+        SERVICE_NAME: logistica-service
+    container_name: logistica-service
+    mem_limit: 400m
+    expose:
+      - "8083"
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://localhost:8083/actuator/health/liveness"]
+    environment:
+      <<: *java-env
+      OTEL_SERVICE_NAME: logistica-service
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+      DONACIONES_BASE_URL: http://donaciones-service:8080
+      NOTIFICACIONES_BASE_URL: http://notificaciones-service:8081
+      MQTT_BROKER_URL: tcp://hivemq:1883
+      MONGODB_URI: mongodb://root:root@mongo:27017/logistica_db?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:-autenticacion-service-dev-secret-cambiar-en-produccion}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-auth-internal-dev-secret-cambiar-en-produccion}
+      ROUTING_API_KEY: ${ROUTING_API_KEY:-}
+      ROUTING_CLIENT_SECRET: ${ROUTING_CLIENT_SECRET:-}
+      ROUTING_CALLBACK_URL: ${ROUTING_CALLBACK_URL:-}
+    depends_on:
+      consul:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.15
+
+  incentivos-service:
+    <<: *app-recovery
+    build:
+      context: .
+      dockerfile: incentivos-service/Dockerfile
+      args:
+        SERVICE_NAME: incentivos-service
+    container_name: incentivos-service
+    mem_limit: 400m
+    expose:
+      - "8082"
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://localhost:8082/actuator/health/liveness"]
+    environment:
+      <<: *java-env
+      OTEL_SERVICE_NAME: incentivos-service
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+      NOTIFICACIONES_BASE_URL: http://notificaciones-service:8081
+      MYSQL_HOST: mysql
+      MYSQL_PASSWORD: root
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/nueva-insignia
+      JWT_SECRET: ${JWT_SECRET:-autenticacion-service-dev-secret-cambiar-en-produccion}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-auth-internal-dev-secret-cambiar-en-produccion}
+    depends_on:
+      consul:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      n8n:
+        condition: service_started
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.14
+
+  autenticacion-service:
+    <<: *app-recovery
+    build:
+      context: .
+      dockerfile: autenticacion-service/Dockerfile
+      args:
+        SERVICE_NAME: autenticacion-service
+    container_name: autenticacion-service
+    mem_limit: 400m
+    expose:
+      - "8085"
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://localhost:8085/actuator/health/liveness"]
+    environment:
+      <<: *java-env
+      OTEL_SERVICE_NAME: autenticacion-service
+      # Auth realiza hashes de contraseñas: permite que Java optimice el código más utilizado.
+      JAVA_TOOL_OPTIONS: "-javaagent:/opt/opentelemetry-javaagent.jar -Xms64m -Xmx256m -XX:+UseSerialGC"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+      MYSQL_HOST: mysql
+      MYSQL_PASSWORD: root
+      JWT_SECRET: ${JWT_SECRET:-autenticacion-service-dev-secret-cambiar-en-produccion}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-auth-internal-dev-secret-cambiar-en-produccion}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@donatrack.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin1234}
+    depends_on:
+      consul:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.12
+
+  # ─────────────────────────────────────────
+  # GATEWAY
+  # ─────────────────────────────────────────
+
+  gateway:
+    build:
+      context: ./gateway
+    image: donatrack/gateway:local
+    container_name: gateway
+    restart: ${APP_RESTART_POLICY:-unless-stopped}
+    stop_grace_period: 30s
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8088}:${GATEWAY_PORT:-8088}"
+    environment:
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
+      GATEWAY_PORT: ${GATEWAY_PORT:-8088}
+      FRONTEND_IP: ${FRONTEND_IP:-172.30.0.10}
+      RATE_USER: ${RATE_USER:-10r/s}
+      BURST_USER: ${BURST_USER:-20}
+      RATE_IP: ${RATE_IP:-30r/s}
+      BURST_IP: ${BURST_IP:-60}
+      RATE_AUTH_PUBLIC: ${RATE_AUTH_PUBLIC:-5r/m}
+      BURST_AUTH_PUBLIC: ${BURST_AUTH_PUBLIC:-5}
+      ZONE_SIZE: ${ZONE_SIZE:-10m}
+      CLIENT_MAX_BODY_SIZE: ${CLIENT_MAX_BODY_SIZE:-10m}
+      RETRY_AFTER: ${RETRY_AFTER:-5}
+    depends_on:
+      donaciones-service:
+        condition: service_started
+      notificaciones-service:
+        condition: service_started
+      incentivos-service:
+        condition: service_started
+      logistica-service:
+        condition: service_started
+      autenticacion-service:
+        condition: service_started
+    networks:
+      ddsi-net:
+        ipv4_address: 172.30.0.11
+
+  frontend:
+    <<: *app-recovery
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        SERVICE_NAME: frontend
+    container_name: frontend
+    ports:
+      - "8084:8084"
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://localhost:8084/actuator/health/liveness"]
+    environment:
+      <<: *java-env
+      OTEL_SERVICE_NAME: frontend
+      JAVA_TOOL_OPTIONS: "-javaagent:/opt/opentelemetry-javaagent.jar"
+      BACKEND_DONACIONES_URL: http://gateway:${GATEWAY_PORT:-8088}/api/donaciones
+      BACKEND_NOTIFICACIONES_URL: http://gateway:${GATEWAY_PORT:-8088}/api/notificaciones
+      BACKEND_INCENTIVOS_URL: http://gateway:${GATEWAY_PORT:-8088}/api/incentivos
+      BACKEND_LOGISTICA_URL: http://gateway:${GATEWAY_PORT:-8088}/api/logistica
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-donatrack-local}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-donatrack-local-secret}
+      MINIO_BUCKET: ${MINIO_BUCKET:-donatrack-imagenes}
+      BACKEND_AUTENTICACION_URL: http://gateway:${GATEWAY_PORT:-8088}/api
+      # El registro público crea la cuenta en autenticación y da de baja cuentas sin perfil
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-auth-internal-dev-secret-cambiar-en-produccion}
+    depends_on:
+      consul:
+        condition: service_healthy
+      gateway:
+        condition: service_started
+    networks:
+      ddsi-net:
+        ipv4_address: ${FRONTEND_IP:-172.30.0.10}
+
+# ─────────────────────────────────────────
+# RED
+# ─────────────────────────────────────────
+
+volumes:
+  consul-data:
+  rabbitmq-data:
+  observabilidad-data:
+  minio-data:
+  mysql-data:
+  mongo-data:
+  n8n-data:
+
+networks:
+  ddsi-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${GATEWAY_SUBNET:-172.30.0.0/24}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::section})}">
+<head>
+    <title>Mis donaciones · DonaTrack</title>
+</head>
+<body>
+<section class="dt-page">
+    <header class="dt-page__header">
+        <h1>Mis donaciones</h1>
+        <p class="dt-page__subtitle">Seguimiento de todo lo que donaste hasta ahora.</p>
+    </header>
+
+    <section class="dt-impacto-entidades" aria-labelledby="entidades-ayudadas-titulo">
+        <div class="dt-impacto-entidades__encabezado">
+            <div class="dt-impacto-entidades__titulo">
+                <span class="dt-impacto-entidades__icono" aria-hidden="true"><i class="bi bi-heart-fill"></i></span>
+                <div>
+                    <p class="dt-impacto-entidades__sobretitulo">Tu impacto</p>
+                    <h2 id="entidades-ayudadas-titulo">Llegaste a estas organizaciones</h2>
+                    <p class="dt-impacto-entidades__bajada">Cada entrega hizo una diferencia.</p>
+                </div>
+            </div>
+            <p class="dt-impacto-entidades__total">
+                <strong th:text="${#lists.size(entidadesAyudadas)}">0</strong>
+                <span th:text="${#lists.size(entidadesAyudadas) == 1 ? 'organización ayudada' : 'organizaciones ayudadas'}">organizaciones ayudadas</span>
+            </p>
+        </div>
+        <p th:if="${#lists.isEmpty(entidadesAyudadas)}" class="dt-impacto-entidades__vacio">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            Cuando se entregue tu primera donación, vas a ver acá a quiénes llegó.
+        </p>
+        <ul th:unless="${#lists.isEmpty(entidadesAyudadas)}" class="dt-impacto-entidades__lista">
+            <li th:each="entidad : ${entidadesAyudadas}">
+                <span class="dt-impacto-entidades__entidad-icono" aria-hidden="true"><i class="bi bi-building-heart"></i></span>
+                <span th:text="${entidad}">Entidad beneficiaria</span>
+                <i class="bi bi-check-circle-fill dt-impacto-entidades__check" aria-label="Donación entregada"></i>
+            </li>
+        </ul>
+    </section>
+
+    <div class="dt-list-stack">
+        <th:block th:each="donacion : ${donaciones}">
+            <div th:replace="~{fragments/cards/donacion-card :: donacionCard(${donacion})}"></div>
+        </th:block>
+    </div>
+
+    <p th:if="${#lists.isEmpty(donaciones)}" class="dt-empty-state">
+        Todavía no registraste ninguna donación.
+    </p>
+</section>
+</body>
+</html>

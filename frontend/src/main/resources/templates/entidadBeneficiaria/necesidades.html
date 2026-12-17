@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#pageContent})}">
+<head>
+    <title>Necesidades · Entidad Beneficiaria</title>
+</head>
+<body>
+
+<div id="pageContent">
+    <div class="dt-page__header">
+        <h1>Necesidades</h1>
+        <p class="dt-page__subtitle">Gestioná las necesidades de tu organización</p>
+    </div>
+
+    <button type="button" class="eb-btn-primary" th:unless="${sinDatos}" data-bs-toggle="collapse" data-bs-target="#nec-form-collapse"
+            aria-controls="nec-form-collapse" th:attr="aria-expanded=${formularioAbierto != null}">
+        <i class="bi bi-plus-lg eb-btn-icon" aria-hidden="true"></i> Nueva necesidad
+    </button>
+
+    <!-- Banner de feedback (se muestra al crear, editar o eliminar) -->
+    <div th:replace="~{fragments/entidad/feedback :: feedback}"></div>
+
+    <!-- Formulario de registro -->
+    <div id="nec-form-collapse" class="collapse" th:unless="${sinDatos}"
+         th:classappend="${formularioAbierto != null} ? 'show'">
+    <div class="eb-form-card">
+        <h2 class="eb-form-card__title">Registro de Nueva necesidad</h2>
+        <p class="eb-form-card__subtitle">Ingresá la información de la necesidad</p>
+
+        <div th:if="${catalogoNoDisponible}" class="eb-banner eb-banner--error" role="alert">
+            <i class="bi bi-exclamation-triangle-fill eb-banner__icon" aria-hidden="true"></i>
+            <span class="eb-banner__text">No pudimos cargar las subcategorías. Probá de nuevo en unos minutos.</span>
+        </div>
+
+        <form id="nec-registro" class="eb-form" th:action="@{/entidad-beneficiaria/necesidades}" th:object="${necesidadForm}" method="post">
+<th:block th:replace="~{fragments/common/csrf :: token}"></th:block>
+            <div class="eb-form__row">
+                <div class="eb-form__group">
+                    <label class="eb-form__label" for="nec-tipo">Tipo de necesidad</label>
+                    <select id="nec-tipo" class="eb-form__select" th:field="*{tipo}" required>
+                        <option value="" disabled selected>Seleccioná una opción</option>
+                        <option value="RECURRENTE">Recurrente</option>
+                        <option value="EXTRAORDINARIA">Extraordinaria</option>
+                    </select>
+                    <span class="eb-form__error" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}"></span>
+                </div>
+                <div class="eb-form__group">
+                    <label class="eb-form__label" for="nec-subcategoria">Subcategoría</label>
+                    <select id="nec-subcategoria" class="eb-form__select" th:field="*{subcategoriaId}" required>
+                        <option value="" disabled selected>Seleccioná una opción</option>
+                        <optgroup th:each="grupo : ${subcategoriasPorCategoria}" th:label="${grupo.key}">
+                            <option th:each="opcion : ${grupo.value}" th:value="${opcion.id}"
+                                    th:text="${opcion.etiqueta()}">Arroz (kg)</option>
+                        </optgroup>
+                    </select>
+                    <span class="eb-form__error" th:if="${#fields.hasErrors('subcategoriaId')}" th:errors="*{subcategoriaId}"></span>
+                </div>
+            </div>
+
+            <div class="eb-form__row">
+                <div class="eb-form__group eb-form__group--full">
+                    <label class="eb-form__label" for="nec-descripcion">Descripción</label>
+                    <input type="text" id="nec-descripcion" class="eb-form__input" th:field="*{descripcion}"
+                           maxlength="255" required>
+                    <span class="eb-form__error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></span>
+                </div>
+            </div>
+
+            <div class="eb-form__row">
+                <div class="eb-form__group">
+                    <label class="eb-form__label" for="nec-cantidad">Cantidad</label>
+                    <input type="number" id="nec-cantidad" class="eb-form__input" th:field="*{cantidad}"
+                           min="0.01" step="any" required>
+                    <span class="eb-form__error" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+                </div>
+                <div class="eb-form__group" data-solo-recurrentes th:hidden="${necesidadForm.esExtraordinaria()}">
+                    <label class="eb-form__label" for="nec-periodo-cantidad">Se repite cada</label>
+                    <input type="number" id="nec-periodo-cantidad" class="eb-form__input"
+                           th:field="*{periodoCantidad}" placeholder="Solo recurrentes" min="1" step="1"
+                           th:disabled="${necesidadForm.esExtraordinaria()}">
+                    <span class="eb-form__error" th:if="${#fields.hasErrors('periodoCantidad')}" th:errors="*{periodoCantidad}"></span>
+                </div>
+                <div class="eb-form__group" data-solo-recurrentes th:hidden="${necesidadForm.esExtraordinaria()}">
+                    <label class="eb-form__label" for="nec-periodo-tipo">Período</label>
+                    <select id="nec-periodo-tipo" class="eb-form__select" th:field="*{periodoTipo}"
+                            th:disabled="${necesidadForm.esExtraordinaria()}">
+                        <option value="" disabled selected>Seleccioná una opción</option>
+                        <option value="DIA">Día(s)</option>
+                        <option value="SEMANA">Semana(s)</option>
+                        <option value="MES">Mes(es)</option>
+                        <option value="ANIO">Año(s)</option>
+                    </select>
+                    <span class="eb-form__error" th:if="${#fields.hasErrors('periodoTipo')}" th:errors="*{periodoTipo}"></span>
+                </div>
+            </div>
+            <p class="eb-form__error" th:if="${#fields.hasErrors('periodoCompleto')}" th:errors="*{periodoCompleto}"></p>
+            <p class="eb-form__error" th:if="${#fields.hasErrors('periodoSoloParaRecurrentes')}" th:errors="*{periodoSoloParaRecurrentes}"></p>
+
+            <button type="submit" class="eb-form__submit" th:disabled="${catalogoNoDisponible}">Registrar necesidad</button>
+        </form>
+    </div>
+    </div>
+
+    <div class="modal fade dt-modal-confirmar" id="nec-confirmacion" tabindex="-1"
+         aria-labelledby="nec-confirmacion-titulo" aria-describedby="nec-confirmacion-mensaje"
+         aria-hidden="true" th:unless="${sinDatos}">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="nec-confirmacion-titulo">¿Confirmás la creación de esta necesidad?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Volver a editar"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="nec-confirmacion-mensaje"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Volver a editar</button>
+                    <button type="button" class="btn btn-primary" id="nec-confirmar">Confirmar creación</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recurrentes -->
+    <div class="eb-section" th:unless="${sinDatos}">
+        <h2 class="eb-section__title" id="titulo-recurrentes">
+            <i class="bi bi-arrow-repeat eb-section__icon" aria-hidden="true"></i> Recurrentes
+        </h2>
+        <th:block th:each="necesidad : ${recurrentes}">
+            <div th:replace="~{fragments/cards/necesidad-card :: necesidadCard(${necesidad})}"></div>
+        </th:block>
+        <p th:if="${#lists.isEmpty(recurrentes)}" class="dt-empty-state">Todavía no registraste necesidades recurrentes.</p>
+    </div>
+
+    <!-- Extraordinarias -->
+    <div class="eb-section" th:unless="${sinDatos}">
+        <h2 class="eb-section__title" id="titulo-extraordinarias">
+            <i class="bi bi-exclamation-diamond eb-section__icon" aria-hidden="true"></i> Extraordinarias
+        </h2>
+        <th:block th:each="necesidad : ${extraordinarias}">
+            <div th:replace="~{fragments/cards/necesidad-card :: necesidadCard(${necesidad})}"></div>
+        </th:block>
+        <p th:if="${#lists.isEmpty(extraordinarias)}" class="dt-empty-state">Todavía no registraste necesidades extraordinarias.</p>
+    </div>
+</div>
+
+</body>
+</html>

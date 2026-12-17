@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout/app-shell :: shell(~{::title}, ~{::#adminRankingContent})}">
+<head>
+    <title>Ranking · Administrador</title>
+</head>
+<body>
+
+<div id="adminRankingContent">
+
+    <div th:replace="~{fragments/admin/page-header :: header(
+        'Ranking',
+        'Visualizá a los mejores colaboradores del mes'
+    )}"></div>
+
+    <!-- Top 3 del mes actual -->
+    <section class="mb-4" aria-label="Top 3 del mes actual">
+
+        <h2 class="dt-form-section-title"
+            th:text="'Top 3 · ' + ${#temporals.format(periodoActual, 'MMMM yyyy')}">
+            Top 3 · Agosto 2026
+        </h2>
+
+        <p th:if="${#lists.isEmpty(rankingActual)}" class="dt-empty-state">
+            Todavía no hay ranking disponible para este mes.
+        </p>
+
+        <div th:unless="${#lists.isEmpty(rankingActual)}"
+             class="dt-card-grid dt-ranking-top3">
+
+            <th:block th:each="donante, iter : ${rankingActual}">
+                <div th:if="${iter.index < 3}"
+                     class="dt-card dt-ranking-card">
+
+                    <span class="dt-ranking-card__posicion"
+                          th:text="${donante.posicion} + 'º'">
+                        1º
+                    </span>
+
+                    <h3 class="dt-ranking-card__nombre"
+                        th:text="${donante.nombre}">
+                        Nombre
+                    </h3>
+
+                    <p class="dt-ranking-card__misiones"
+                       th:text="${donante.cantidadMisionesCompletadas} + ' misiones completadas'">
+                        0 misiones completadas
+                    </p>
+
+                </div>
+            </th:block>
+
+        </div>
+    </section>
+
+
+    <!-- Historial -->
+    <section aria-label="Historial del ranking">
+
+        <h2 class="dt-form-section-title">
+            Historial
+        </h2>
+
+        <!-- Selector de mes: se envía solo al cambiar (ver interacciones.js) -->
+        <form th:action="@{/admin/ranking}" method="get" class="dt-form-actions mb-4">
+
+            <label for="periodo">
+                Seleccionar mes
+            </label>
+
+            <select id="periodo"
+                    name="periodo"
+                    class="dt-input"
+                    aria-describedby="periodoHint"
+                    onchange="this.form.submit()">
+
+                <option th:each="p : ${periodosDisponibles}"
+                        th:value="${p}"
+                        th:text="${#temporals.format(p, 'MMMM yyyy')}"
+                        th:selected="${p.equals(periodoSeleccionado)}">
+                    Agosto 2026
+                </option>
+
+            </select>
+
+            <noscript>
+                <button type="submit" class="btn btn-primary">Ver</button>
+            </noscript>
+
+        </form>
+
+        <!-- Ranking del período seleccionado -->
+        <p th:if="${#lists.isEmpty(historial)}" class="dt-empty-state">
+            Todavía no hay ranking disponible para este período.
+        </p>
+
+        <div th:unless="${#lists.isEmpty(historial)}"
+             class="dt-card dt-table-container p-0">
+
+            <div class="table-responsive">
+
+                <table class="dt-table dt-table--stack">
+
+                    <caption class="visually-hidden">
+                        Historial del ranking del período seleccionado
+                    </caption>
+
+                    <thead>
+                    <tr>
+                        <th scope="col">Puesto</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Misiones completadas</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="donante : ${historial}">
+
+                        <td data-label="Puesto" th:text="${donante.posicion} + 'º'">
+                            1º
+                        </td>
+
+                        <td data-label="Nombre" th:text="${donante.nombre}">
+                            Nombre
+                        </td>
+
+                        <td data-label="Misiones completadas" th:text="${donante.cantidadMisionesCompletadas}">
+                            0
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

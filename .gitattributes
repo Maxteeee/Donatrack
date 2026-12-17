@@ -1,0 +1,2 @@
+*.sh text eol=lf
+gateway/** text eol=lf
