@@ -4,8 +4,7 @@ DonaTrack es una plataforma para gestionar donaciones de bienes entre donantes y
 sociales. Registra lo que se dona, lo asigna a las necesidades de cada entidad, organiza las
 entregas con camiones y mantiene informadas a las personas involucradas.
 
-Fue desarrollado como trabajo práctico anual de Diseño de Sistemas de Información (UTN FRBA), con
-una arquitectura de microservicios en Java y Spring Boot.
+Está desarrollado con una arquitectura de microservicios en Java y Spring Boot
 
 ## Funcionalidades
 
